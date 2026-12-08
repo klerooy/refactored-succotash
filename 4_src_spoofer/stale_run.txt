@@ -1,0 +1,15 @@
+---- loading driver for stale cleanup ----
+     restore: disk kernel hook disarmed
+     restore: tpm kernel hook disarmed
+     restore: boot detour disarmed
+OK   restore: done
+---- direct NtQuerySystemInformation 0x4C probe ----
+solo cap=65536 tot=65552 st=0xC0000002 ret=0 f12=00010000 sig=面面
+gft n=29215
+after-gft cap=65536 tot=65552 st=0xC0000002 ret=0 f12=00010000 sig=面面
+cap=total-16 cap=131056 tot=131072 st=0xC0000002 ret=0 f12=0001FFF0 sig=面面
+---- gft probe ----
+qsi=00007FF8C82B6A90 gft=00007FF8C5ABC380
+NtQSI(0x4C) st=0xC0000002 ret=0  len=65536 sig=
+GetSystemFirmwareTable n=29215 sig=DSDT len=29215
+enum st=0xC0000002 ret=0 first=00000000 00000000

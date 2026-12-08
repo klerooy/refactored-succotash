@@ -1,0 +1,83 @@
+==== uid_test5 start ==== 
+==== A: before ==== 
+
+
+DeviceId        : 0
+FriendlyName    : TOSHIBA-TR732
+SerialNumber    : 40FG8495X5QM
+UniqueId        : 58CE38CE00EE673C
+UniqueIdFormat  : FCPH Name
+FirmwareVersion : SBFA13.1
+
+DeviceId        : 1
+FriendlyName    : XPG GAMMIX S79 BLADE
+SerialNumber    : 33D0_7C84_230B_BECA_7B8D_F319_2DC8_E969.
+UniqueId        : eui.0000000000000000707C18B1FEF525A5
+UniqueIdFormat  : SCSI Name String
+FirmwareVersion : 3.2.J.M3
+
+
+
+==== B: disable spaces controller ==== 
+disable done
+
+
+Status  : OK
+Problem : CM_PROB_NONE
+
+
+
+
+Время ожидания 4 сек., нажмите CTRL+C для выхода ...3210
+==== C: enable spaces controller ==== 
+enable done
+
+
+Status  : OK
+Problem : CM_PROB_NONE
+
+
+
+
+Время ожидания 6 сек., нажмите CTRL+C для выхода ...543210
+==== D: after re-enable ==== 
+
+
+DeviceId        : 0
+FriendlyName    : TOSHIBA-TR732
+SerialNumber    : 40FG8495X5QM
+UniqueId        : 58CE38CE00EE673C
+UniqueIdFormat  : FCPH Name
+FirmwareVersion : SBFA13.1
+
+DeviceId        : 1
+FriendlyName    : XPG GAMMIX S79 BLADE
+SerialNumber    : 33D0_7C84_230B_BECA_7B8D_F319_2DC8_E969.
+UniqueId        : eui.0000000000000000707C18B1FEF525A5
+UniqueIdFormat  : SCSI Name String
+FirmwareVersion : 3.2.J.M3
+
+
+
+==== E: Discover(3) ==== 
+discover3=0
+
+
+DeviceId       : 0
+FriendlyName   : TOSHIBA-TR732
+SerialNumber   : 40FG8495X5QM
+UniqueId       : 58CE38CE00EE673C
+UniqueIdFormat : FCPH Name
+
+DeviceId       : 1
+FriendlyName   : XPG GAMMIX S79 BLADE
+SerialNumber   : 33D0_7C84_230B_BECA_7B8D_F319_2DC8_E969.
+UniqueId       : eui.0000000000000000707C18B1FEF525A5
+UniqueIdFormat : SCSI Name String
+
+
+
+==== F: stat ==== 
+     disk: armed=1 calls=3459 queries=1230 planted=1230 patches=333 ok=865 pending=301 errors=64 completions=1230 pdo=2
+     tpm: armed=0
+uid_test5_done 

@@ -1,0 +1,14 @@
+*.obj
+*.exe
+*.dll
+*.lib
+*.exp
+*.pdb
+*.log
+*.ilk
+docs
+pasting
+offsets
+tests
+tools
+2_src_port/int_*.obj

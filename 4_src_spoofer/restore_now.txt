@@ -1,0 +1,66 @@
+==== restore now ==== 
+     admin: yes
+OK   driver: kernel image loaded and hidden (protocol 0x0001000a)
+     driver: disk armed=1 tpm armed=0 calls=4501 queries=1580 patches=438
+WARN module: staged ~53338bad.sys is still mapped; run `park` or Restart (Fast Startup preserves the kernel across Shutdown, so a power cycle will not clear it) before launching
+OK   drivers: no staged or known-conflict kernel driver
+     journals: disk=1 firmware=0 biosreg=0 nic=0 gpu=0 monitor=0 winid=0 volume=0 tpm=0 extra=0 hostname=0 gpt=0 pnp=0
+     restore: disk kernel hook disarmed
+     restore: tpm kernel hook disarmed
+     disk: kernel hook disarmed (0 rule(s), hits=438)
+OK   disk: cached identity restored in kernel RAM (17 run(s), 21374 range(s))
+OK   disk: restored 9 registry value(s), drift=0
+DBG  storage: blanket hr=0x00000000
+DBG  storage: put hr=0x00000000
+DBG  storage: exec hr=0x00000000
+OK   disk: storage cache refreshed; Get-PhysicalDisk is real again
+OK   restore: done
+restore_exit=0 
+     disk: armed=0 calls=4501 queries=1580 planted=1580 patches=438 ok=1087 pending=393 errors=100 completions=1580 pdo=0
+     tpm: armed=0
+
+
+DeviceId        : 0
+FriendlyName    : TOSHIBA-TR200
+SerialNumber    : 98TB7533K4FP
+UniqueId        : 58CE38CE00EE673C
+FirmwareVersion : SBFA13.1
+
+DeviceId        : 1
+FriendlyName    : XPG GAMMIX S70 BLADE
+SerialNumber    : 0000_0000_0000_0000_707C_18B1_FEF5_25A5.
+UniqueId        : eui.0000000000000000707C18B1FEF525A5
+FirmwareVersion : 3.2.J.M3
+
+
+
+
+
+Number       : 0
+FriendlyName : TOSHIBA-TR200
+SerialNumber : 98TB7533K4FP
+UniqueId     : 58CE38CE00EE673C
+
+Number       : 1
+FriendlyName : XPG GAMMIX S70 BLADE
+SerialNumber : 0000_0000_0000_0000_707C_18B1_FEF5_25A5.
+UniqueId     : eui.0000000000000000707C18B1FEF525A5
+
+
+
+
+
+DeviceID     : \\.\PHYSICALDRIVE1
+Model        : XPG GAMMIX S70 BLADE
+SerialNumber : 0000_0000_0000_0000_707C_18B1_FEF5_25A5.
+
+DeviceID     : \\.\PHYSICALDRIVE0
+Model        : TOSHIBA-TR200
+SerialNumber : 98TB7533K4FP
+
+
+
+==== final stat ==== 
+     disk: armed=0 calls=4501 queries=1580 planted=1580 patches=438 ok=1087 pending=393 errors=100 completions=1580 pdo=0
+     tpm: armed=0
+restore_now_done 

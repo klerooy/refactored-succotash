@@ -1,0 +1,69 @@
+==== cache probe start ==== 
+     disk: armed=1 calls=858 queries=500 planted=500 patches=110 ok=343 pending=137 errors=20 completions=500 pdo=2
+     tpm: armed=0
+==== 1: before (provider cache as-is) ==== 
+
+
+DeviceId     : 0
+FriendlyName : TOSHIBA-TR200
+SerialNumber : 98TB7533K4FP
+UniqueId     : 58CE38CE00EE673C
+
+DeviceId     : 1
+FriendlyName : XPG GAMMIX S70 BLADE
+SerialNumber : 0000_0000_0000_0000_707C_18B1_FEF5_25A5.
+UniqueId     : eui.0000000000000000707C18B1FEF525A5
+
+
+
+==== 2: kill WmiPrvSE only ==== 
+wmi killed
+
+
+DeviceId     : 0
+FriendlyName : TOSHIBA-TR200
+SerialNumber : 98TB7533K4FP
+UniqueId     : 58CE38CE00EE673C
+
+DeviceId     : 1
+FriendlyName : XPG GAMMIX S70 BLADE
+SerialNumber : 0000_0000_0000_0000_707C_18B1_FEF5_25A5.
+UniqueId     : eui.0000000000000000707C18B1FEF525A5
+
+
+
+==== 3: restart StorSvc ==== 
+storsvc restarted
+
+
+DeviceId     : 0
+FriendlyName : TOSHIBA-TR200
+SerialNumber : 98TB7533K4FP
+UniqueId     : 58CE38CE00EE673C
+
+DeviceId     : 1
+FriendlyName : XPG GAMMIX S70 BLADE
+SerialNumber : 0000_0000_0000_0000_707C_18B1_FEF5_25A5.
+UniqueId     : eui.0000000000000000707C18B1FEF525A5
+
+
+
+==== 4: Get-Disk (MSFT_Disk) ==== 
+
+
+Number       : 0
+FriendlyName : TOSHIBA-TR244
+SerialNumber : 47AP0390E6FW
+UniqueId     : 5B7FFC33CD41D577
+
+Number       : 1
+FriendlyName : XPG GAMMIX S55 BLADE
+SerialNumber : 25E3_30DD_E166_E115_6190_0FFA_24A1_B74B.
+UniqueId     : eui.25E330DDE166E11561900FFA24A1B74B
+
+
+
+==== 5: stat final ==== 
+     disk: armed=1 calls=1003 queries=561 planted=561 patches=139 ok=379 pending=157 errors=25 completions=561 pdo=2
+     tpm: armed=0
+cache_probe_done 

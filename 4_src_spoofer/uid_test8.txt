@@ -1,0 +1,110 @@
+==== uid_test8 start ==== 
+==== A: before ==== 
+
+Имя_службы: spaceport 
+        Тип                : 1  KERNEL_DRIVER  
+        Состояние          : 4  RUNNING 
+                                (STOPPABLE, NOT_PAUSABLE, IGNORES_SHUTDOWN)
+        Код_выхода_Win32   : 0  (0x0)
+        Код_выхода_службы  : 0  (0x0)
+        Контрольная_точка  : 0x0
+        Ожидание           : 0x0
+
+
+DeviceId UniqueId                            
+-------- --------                            
+0        58CE38CE00EE673C                    
+1        eui.0000000000000000707C18B1FEF525A5
+
+
+
+==== B: release userspace handles ==== 
+stopped services
+==== C: sc stop spaceport ==== 
+[SC] ControlService: ошибка: 1052:
+
+Команда неуместна для данной службы.
+
+stop_exit=1052 
+
+Время ожидания 4 сек., нажмите CTRL+C для выхода ...3210
+
+Имя_службы: spaceport 
+        Тип                : 1  KERNEL_DRIVER  
+        Состояние          : 4  RUNNING 
+                                (STOPPABLE, NOT_PAUSABLE, IGNORES_SHUTDOWN)
+        Код_выхода_Win32   : 0  (0x0)
+        Код_выхода_службы  : 0  (0x0)
+        Контрольная_точка  : 0x0
+        Ожидание           : 0x0
+
+
+
+Status  : OK
+Problem : CM_PROB_NONE
+
+
+
+==== D: sc start spaceport ==== 
+[SC] StartService: ошибка: 1056:
+
+Одна копия службы уже запущена.
+
+start_exit=1056 
+
+Время ожидания 4 сек., нажмите CTRL+C для выхода ...3210
+
+Имя_службы: spaceport 
+        Тип                : 1  KERNEL_DRIVER  
+        Состояние          : 4  RUNNING 
+                                (STOPPABLE, NOT_PAUSABLE, IGNORES_SHUTDOWN)
+        Код_выхода_Win32   : 0  (0x0)
+        Код_выхода_службы  : 0  (0x0)
+        Контрольная_точка  : 0x0
+        Ожидание           : 0x0
+
+
+
+Status  : OK
+Problem : CM_PROB_NONE
+
+
+
+==== E: restart device + scan ==== 
+╤ыєцхсэр  яЁюуЁрььр PnP (╠рщъЁюёюЇЄ)
+
+═х єфрыюё№ яхЁхчряєёЄшЄ№ єёЄЁющёЄтю:  ROOT\spaceport\0000
+╙ёЄЁющёЄтю юцшфрхЄ яхЁхчруЁєчъш ёшёЄхь√ фы  чртхЁ°хэш  яЁхф√фє∙хщ юяхЁрЎшш.
+
+▌Єр ъюьрэфр эх яюффхЁцштрхЄё  т ¤Єюь яЁюфєъЄх ╬╤.
+restart_exit=50 
+╤ыєцхсэр  яЁюуЁрььр PnP (╠рщъЁюёюЇЄ)
+
+╧юшёъ шчьхэхэшщ юсюЁєфютрэш  єёЄЁющёЄтр.
+╤ърэшЁютрэшх чртхЁ°хэю.
+
+scan_exit=0 
+
+Время ожидания 6 сек., нажмите CTRL+C для выхода ...543210
+==== F: restart services + Discover(3) ==== 
+discover3=0
+
+
+DeviceId        : 0
+FriendlyName    : TOSHIBA-TR732
+SerialNumber    : 40FG8495X5QM
+UniqueId        : 58CE38CE00EE673C
+FirmwareVersion : SBFA13.1
+
+DeviceId        : 1
+FriendlyName    : XPG GAMMIX S79 BLADE
+SerialNumber    : 33D0_7C84_230B_BECA_7B8D_F319_2DC8_E969.
+UniqueId        : eui.0000000000000000707C18B1FEF525A5
+FirmwareVersion : 3.2.J.M3
+
+
+
+==== G: stat ==== 
+     disk: armed=1 calls=3983 queries=1393 planted=1393 patches=414 ok=950 pending=355 errors=88 completions=1393 pdo=2
+     tpm: armed=0
+uid_test8_done 

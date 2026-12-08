@@ -1,0 +1,63 @@
+==== uid_test6 start ==== 
+==== A: before ==== 
+
+Name     Status
+----     ------
+smphost Running
+StorSvc Running
+
+
+
+
+DeviceId UniqueId                            
+-------- --------                            
+0        58CE38CE00EE673C                    
+1        eui.0000000000000000707C18B1FEF525A5
+
+
+
+==== B: stop StorSvc + smphost + kill WmiPrvSE ==== 
+StorSvc stop rc=True
+smphost stop rc=True
+
+Name     Status
+----     ------
+smphost Stopped
+StorSvc Stopped
+
+
+
+==== C: start StorSvc + smphost ==== 
+smphost start rc=True
+StorSvc start rc=True
+
+Name     Status
+----     ------
+smphost Running
+StorSvc Running
+
+
+
+
+==== D: Discover(3) fresh stack ==== 
+discover3=0
+
+
+DeviceId        : 0
+FriendlyName    : TOSHIBA-TR732
+SerialNumber    : 40FG8495X5QM
+UniqueId        : 58CE38CE00EE673C
+FirmwareVersion : SBFA13.1
+
+DeviceId        : 1
+FriendlyName    : XPG GAMMIX S79 BLADE
+SerialNumber    : 33D0_7C84_230B_BECA_7B8D_F319_2DC8_E969.
+UniqueId        : eui.0000000000000000707C18B1FEF525A5
+FirmwareVersion : 3.2.J.M3
+
+
+
+==== E: stat ==== 
+     disk: armed=1 calls=3614 queries=1279 planted=1279 patches=360 ok=890 pending=318 errors=71 completions=1279 pdo=2
+     tpm: armed=0
+uid_test6_done 

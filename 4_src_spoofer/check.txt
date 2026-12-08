@@ -1,0 +1,10 @@
+WARN diskcheck: \\.\PhysicalDrive0 ATA serial bytes are real
+WARN diskcheck: \\.\PhysicalDrive0 ATA model bytes are real
+WARN diskcheck: \\.\PhysicalDrive0 ATA WWID bytes are real
+WARN diskcheck: \\.\PhysicalDrive0 VPD 0x80 is "98TB7533K4FP", journal wants "71GJ3910V0SQ"
+WARN diskcheck: \\.\PhysicalDrive1 descriptor model is "XPG GAMMIX S70 BLADE", journal wants "XPG GAMMIX S67 BLADE"
+WARN diskcheck: \\.\PhysicalDrive1 descriptor rev is "3.2.J.M3", journal wants "5.3.Y.N0"
+WARN diskcheck: \\.\PhysicalDrive1 NVMe controller serial is real
+WARN diskcheck: \\.\PhysicalDrive1 NVMe controller model is real
+WARN diskcheck: \\.\PhysicalDrive1 NVMe EUI64 is real
+WARN diskcheck: 2 drive(s), 9 failure(s)

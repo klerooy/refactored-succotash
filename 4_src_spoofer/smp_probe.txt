@@ -1,0 +1,69 @@
+==== smp probe start ==== 
+     disk: armed=1 calls=1015 queries=563 planted=563 patches=139 ok=381 pending=157 errors=25 completions=563 pdo=2
+     tpm: armed=0
+==== 1: before ==== 
+
+
+DeviceId     : 0
+FriendlyName : TOSHIBA-TR200
+SerialNumber : 98TB7533K4FP
+UniqueId     : 58CE38CE00EE673C
+
+DeviceId     : 1
+FriendlyName : XPG GAMMIX S70 BLADE
+SerialNumber : 0000_0000_0000_0000_707C_18B1_FEF5_25A5.
+UniqueId     : eui.0000000000000000707C18B1FEF525A5
+
+
+
+==== 2: restart smphost ==== 
+Running
+==== 3: after smphost restart ==== 
+
+
+DeviceId     : 0
+FriendlyName : TOSHIBA-TR200
+SerialNumber : 98TB7533K4FP
+UniqueId     : 58CE38CE00EE673C
+
+DeviceId     : 1
+FriendlyName : XPG GAMMIX S70 BLADE
+SerialNumber : 0000_0000_0000_0000_707C_18B1_FEF5_25A5.
+UniqueId     : eui.0000000000000000707C18B1FEF525A5
+
+
+
+==== 4: Get-Disk ==== 
+
+
+Number       : 0
+FriendlyName : TOSHIBA-TR244
+SerialNumber : 47AP0390E6FW
+UniqueId     : 5B7FFC33CD41D577
+
+Number       : 1
+FriendlyName : XPG GAMMIX S55 BLADE
+SerialNumber : 25E3_30DD_E166_E115_6190_0FFA_24A1_B74B.
+UniqueId     : eui.25E330DDE166E11561900FFA24A1B74B
+
+
+
+==== 5: storage provider view ==== 
+
+
+DeviceId     : 0
+FriendlyName : TOSHIBA-TR200
+SerialNumber : 98TB7533K4FP
+UniqueId     : 58CE38CE00EE673C
+
+DeviceId     : 1
+FriendlyName : XPG GAMMIX S70 BLADE
+SerialNumber : 0000_0000_0000_0000_707C_18B1_FEF5_25A5.
+UniqueId     : eui.0000000000000000707C18B1FEF525A5
+
+
+
+==== 6: stat final ==== 
+     disk: armed=1 calls=1124 queries=604 planted=604 patches=147 ok=411 pending=165 errors=28 completions=604 pdo=2
+     tpm: armed=0
+smp_probe_done 

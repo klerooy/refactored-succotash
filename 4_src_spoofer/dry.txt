@@ -1,0 +1,16 @@
+     apply: disk=1 firmware=0 biosreg=0 nic=0 gpu=0 monitor=0 winid=0 volume=0 tpm=0 extra=0 traces=0 gameids=0 hostname=0 (kernel)
+DBG  disk \\.\PhysicalDrive0: bus=11 model="TOSHIBA-TR200" rev="SBFA13.1" serial="98TB7533K4FP"
+DBG  disk \\.\PhysicalDrive0: NAA 58CE38CE00EE673C
+DBG  disk \\.\PhysicalDrive0: ATA serial="98TB7533K4FP" fw="SBFA13.1" model="TOSHIBA-TR200" WWID=CE58EC38EE003C67
+DBG  disk \\.\PhysicalDrive0: VPD 0x80 "98TB7533K4FP"
+DBG  disk \\.\PhysicalDrive1: bus=17 model="XPG GAMMIX S70 BLADE" rev="3.2.J.M3" serial="0000_0000_0000_0000_707C_18B1_FEF5_25A5."
+DBG  disk \\.\PhysicalDrive1: StorageDeviceId eui.0000000000000000707C18B1FEF525A5
+DBG  disk \\.\PhysicalDrive1: NVMe controller SN="2Q032LAA6ETT        " MN="XPG GAMMIX S70 BLADE                    " FR="3.2.J.M3"
+DBG  disk \\.\PhysicalDrive1: NVMe namespace 1 NGUID=0000000000000000707C18B1FEF525A5 EUI64=707C181D03012BF1
+DBG  disk \\.\PhysicalDrive1: VPD 0x80 "0000_0000_0000_0000_707C_18B1_FEF5_25A5."
+OK   disk: 2 physical drive(s)
+     disk 0: model "TOSHIBA-TR200" -> "TOSHIBA-TR140" (kernel IOCTL hook + PnP cache)
+     disk 0: DEVICEMAP inquiry mirror would also be rewritten (serial/model/revision)
+     disk 1: model "XPG GAMMIX S70 BLADE" -> "XPG GAMMIX S59 BLADE" (kernel IOCTL hook + PnP cache)
+     disk 1: DEVICEMAP inquiry mirror would also be rewritten (serial/model/revision)
+OK   apply: done (dry run)

@@ -1,0 +1,24 @@
+==== disc probe start ==== 
+     disk: armed=1 calls=1566 queries=861 planted=861 patches=218 ok=607 pending=210 errors=44 completions=861 pdo=2
+     tpm: armed=0
+==== apply verbose (cache discover) ==== 
+ERR  apply: disk is already applied; run restore first
+apply_exit=1 
+==== Get-PhysicalDisk ==== 
+
+
+DeviceId     : 0
+FriendlyName : TOSHIBA-TR200
+SerialNumber : 98TB7533K4FP
+UniqueId     : 58CE38CE00EE673C
+
+DeviceId     : 1
+FriendlyName : XPG GAMMIX S70 BLADE
+SerialNumber : 0000_0000_0000_0000_707C_18B1_FEF5_25A5.
+UniqueId     : eui.0000000000000000707C18B1FEF525A5
+
+
+
+     disk: armed=1 calls=1571 queries=865 planted=865 patches=218 ok=611 pending=210 errors=44 completions=865 pdo=2
+     tpm: armed=0
+disc_probe_done 

@@ -1,0 +1,6 @@
+     restore: disk kernel hook disarmed
+     restore: tpm kernel hook disarmed
+     disk: kernel hook disarmed (0 rule(s), hits=0)
+OK   disk: cached identity restored in kernel RAM (47 run(s), 512 range(s))
+OK   disk: restored 10 registry value(s), drift=0
+OK   restore: done

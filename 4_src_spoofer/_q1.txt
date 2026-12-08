@@ -1,0 +1,79 @@
+=== stat A === 
+     disk: armed=1 calls=1256 queries=153 planted=112 patches=9 ok=89 pending=49 errors=15 completions=112
+     tpm: armed=0
+=== q1 all physical disks === 
+
+
+DeviceId            : 0
+SerialNumber        : 98BY1422D6LR
+UniqueId            : 52265DB93E223060
+FriendlyName        : TOSHIBA-TR641
+AdapterSerialNumber : 
+
+DeviceId            : 1
+SerialNumber        : 0000_0000_0000_0000_707C_18B1_FEF5_25A5.
+UniqueId            : eui.7E57DF0D8741E485F3EBEA176B95665A
+FriendlyName        : XPG GAMMIX S51 BLADE
+AdapterSerialNumber : 2Q032LAA6ETT        _0000
+
+
+
+=== stat B (delta from q1) === 
+     disk: armed=1 calls=1266 queries=157 planted=116 patches=9 ok=93 pending=49 errors=15 completions=116
+     tpm: armed=0
+=== q2 single disk id=1 === 
+
+
+DeviceId            : 1
+SerialNumber        : 0000_0000_0000_0000_707C_18B1_FEF5_25A5.
+UniqueId            : eui.7E57DF0D8741E485F3EBEA176B95665A
+AdapterSerialNumber : 2Q032LAA6ETT        _0000
+
+
+
+=== stat C (delta from q2) === 
+     disk: armed=1 calls=1276 queries=161 planted=120 patches=9 ok=97 pending=49 errors=15 completions=120
+     tpm: armed=0
+=== restart StorSvc + smphost === 
+=== stat D (delta from restart) === 
+     disk: armed=1 calls=1383 queries=185 planted=139 patches=9 ok=109 pending=56 errors=20 completions=139
+     tpm: armed=0
+=== q3 after restart === 
+
+
+DeviceId            : 0
+SerialNumber        : 98BY1422D6LR
+UniqueId            : 52265DB93E223060
+FriendlyName        : TOSHIBA-TR641
+AdapterSerialNumber : 
+
+DeviceId            : 1
+SerialNumber        : 0000_0000_0000_0000_707C_18B1_FEF5_25A5.
+UniqueId            : eui.7E57DF0D8741E485F3EBEA176B95665A
+FriendlyName        : XPG GAMMIX S51 BLADE
+AdapterSerialNumber : 2Q032LAA6ETT        _0000
+
+
+
+=== stat E (delta from q3) === 
+     disk: armed=1 calls=1393 queries=189 planted=143 patches=9 ok=113 pending=56 errors=20 completions=143
+     tpm: armed=0
+=== q4 MSFT_Disk === 
+
+
+Number       : 1
+SerialNumber : 7E57_DF0D_8741_E485_F3EB_EA17_6B95_665A.
+UniqueId     : eui.7E57DF0D8741E485F3EBEA176B95665A
+Model        : XPG GAMMIX S51 BLADE
+
+Number       : 2
+SerialNumber : 4150353336333810
+UniqueId     : USBSTOR\DISK&VEN_BR28&PROD_UDISK&REV_1.00\8&1AABEA9D&0&4150353336333810&0:DESKTOP-138284
+Model        : UDISK           
+
+
+
+=== stat F === 
+     disk: armed=1 calls=1444 queries=209 planted=163 patches=9 ok=125 pending=62 errors=22 completions=163
+     tpm: armed=0
+=== done === 

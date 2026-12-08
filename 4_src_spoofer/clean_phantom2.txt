@@ -1,0 +1,27 @@
+﻿==== start ====
+pnputil remove-device:
+╤ыєцхсэр  яЁюуЁрььр PnP (╠рщъЁюёюЇЄ)
+
+╙фрыхэшх єёЄЁющёЄтр:          SCSI\Disk&Ven_&Prod_TOSHIBA-TR246\5&221baba8&0&030000
+╙ёЄЁющёЄтю єёях°эю єфрыхэю.
+
+pnputil exit=0
+key exists before=False
+key exists after=False
+--- SCSI keys now ---
+Disk&Ven_&Prod_TOSHIBA-TR200
+Disk&Ven_NVMe&Prod_XPG_GAMMIX_S70_B
+
+Status  Present InstanceId                                                                        
+------  ------- ----------                                                                        
+OK         True SCSI\DISK&VEN_NVME&PROD_XPG_GAMMIX_S70_B\5&3A4A84B5&0&000000                      
+Unknown   False USBSTOR\DISK&VEN_BR28&PROD_UDISK&REV_1.00\8&25F6740B&0&4150353336333810&0         
+Unknown   False USBSTOR\DISK&VEN_BR28&PROD_UDISK&REV_1.00\8&241406A5&0&1748082716142996&0         
+Unknown   False USBSTOR\DISK&VEN_BR28&PROD_UDISK&REV_1.00\8&25F6740B&0&7039264003778479&0         
+Unknown   False USBSTOR\DISK&VEN_UFD_3.0&PROD_SILICON-POWER16G&REV_PMAP\P180298907108AB4A815C232&0
+Unknown   False USBSTOR\DISK&VEN_BR28&PROD_UDISK&REV_1.00\8&1AABEA9D&0&1748082716142996&0         
+OK         True SCSI\DISK&VEN_&PROD_TOSHIBA-TR200\5&221BABA8&0&030000                             
+
+
+
+==== done ====

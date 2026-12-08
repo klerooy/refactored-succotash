@@ -1,0 +1,170 @@
+==== stage3b start ==== 
+     admin: yes
+     driver: not loaded (run an elevated `apply` or `driver`; kernel is the default mode)
+OK   drivers: no staged or known-conflict kernel driver
+     journals: disk=1 firmware=0 biosreg=0 nic=0 gpu=0 monitor=0 winid=0 volume=0 tpm=0 extra=0 hostname=0 gpt=0 pnp=0
+==== restore ==== 
+OK   disk: restored 10 registry value(s), drift=0
+DBG  storage: blanket hr=0x00000000
+DBG  storage: put hr=0x00000000
+DBG  storage: exec hr=0x00000000
+OK   disk: storage cache refreshed; Get-PhysicalDisk is real again
+OK   restore: done
+==== apply disk-only ==== 
+OK   apply: identity seed rotated; the next fake identity is new
+     driver: channel suffix negotiated (12 chars)
+     driver: image C:\Users\adm\Downloads\RobRunCheat-main\4_src_spoofer\res\spoof_drv.sys
+     driver: vehicle preference auto (first found C:\Users\adm\Downloads\RobRunCheat-main\4_src_spoofer\..\byovd\PSKD64.SYS)
+     driver: ci.dll @ 0xfffff80637fb0000 CiPolicy RVA 0x53000 (vsz 0x14)
+     driver: ntoskrnl @ 0xfffff806a5c00000
+     driver: borrowed C:\Users\adm\Downloads\RobRunCheat-main\4_src_spoofer\..\byovd\PSKD64.SYS started as pci57f0d104
+OK   driver: PSKD64 answers; attempting the load through it
+     driver: image-validation callbacks -> zero-return thunk 0xfffff806a608dcf0 (DSE stays enabled)
+OK   driver: image-validation callbacks restored (DSE never off)
+OK   driver: kernel image loaded and hidden (protocol 0x0001000a)
+     apply: disk=1 firmware=0 biosreg=0 nic=0 gpu=0 monitor=0 winid=0 volume=0 tpm=0 extra=0 traces=0 gameids=0 hostname=0 (kernel)
+     disk: kernel hook disarmed (0 rule(s), hits=0)
+DBG  disk \\.\PhysicalDrive0: bus=11 model="TOSHIBA-TR200" rev="SBFA13.1" serial="98TB7533K4FP"
+DBG  disk \\.\PhysicalDrive0: NAA 58CE38CE00EE673C
+DBG  disk \\.\PhysicalDrive0: ATA serial="98TB7533K4FP" fw="SBFA13.1" model="TOSHIBA-TR200" WWID=CE58EC38EE003C67
+DBG  disk \\.\PhysicalDrive0: VPD 0x80 "98TB7533K4FP"
+DBG  disk \\.\PhysicalDrive1: bus=17 model="XPG GAMMIX S70 BLADE" rev="3.2.J.M3" serial="0000_0000_0000_0000_707C_18B1_FEF5_25A5."
+DBG  disk \\.\PhysicalDrive1: StorageDeviceId eui.0000000000000000707C18B1FEF525A5
+DBG  disk \\.\PhysicalDrive1: NVMe controller SN="2Q032LAA6ETT        " MN="XPG GAMMIX S70 BLADE                    " FR="3.2.J.M3"
+DBG  disk \\.\PhysicalDrive1: NVMe namespace 1 NGUID=0000000000000000707C18B1FEF525A5 EUI64=707C181D03012BF1
+DBG  disk \\.\PhysicalDrive1: VPD 0x80 "0000_0000_0000_0000_707C_18B1_FEF5_25A5."
+OK   disk: 2 physical drive(s)
+OK   disk: kernel hook armed (2 rule(s), hits=0)
+OK   disk 0: 2 PnP value(s) changed, model "TOSHIBA-TR200" -> "TOSHIBA-TR457"
+OK   disk 0: 3 DEVICEMAP value(s) changed (SerialNumber/Identifier/InquiryData)
+     disk 0: serial "98TB7533K4FP" -> "93XR2353A6ZP" (kernel IOCTL hook)
+OK   disk 1: 1 PnP value(s) changed, model "XPG GAMMIX S70 BLADE" -> "XPG GAMMIX S46 BLADE"
+OK   disk 1: 4 DEVICEMAP value(s) changed (SerialNumber/Identifier/InquiryData)
+     disk 1: serial "0000_0000_0000_0000_707C_18B1_FEF5_25A5." -> "085D_2101_CE70_4E10_DC84_45F0_B30C_82F6." (kernel IOCTL hook)
+DBG  storage: blanket hr=0x00000000
+DBG  storage: put hr=0x00000000
+DBG  storage: exec hr=0x00000000
+OK   disk: storage cache refreshed; Get-PhysicalDisk now reads the hook
+OK   disk: kernel hook armed; IOCTL_STORAGE_QUERY_PROPERTY, WMI and SetupAPI now agree on the replacement identity
+OK   wmi: restarted 2 provider host(s)
+     consistency: registry view vs raw hardware
+OK   consistency: SMBIOS cache matches raw firmware
+OK   consistency: CPU name matches CPUID
+OK   consistency: DEVICEMAP inquiry mirror matches the spoofed identity
+OK   consistency: WMI identity matches firmware (11 field(s))
+OK   consistency: 0 mismatch(es) - registry and hardware agree
+OK   apply: done
+apply_exit=0 
+     disk: armed=1 calls=51 queries=20 planted=20 patches=12 ok=11 pending=6 errors=3 completions=20 pdo=2
+     tpm: armed=0
+==== live props 2/3 (NAA must be fake) ==== 
+\\.\C: prop=1 got=32 [realWWN@none] [fakeWWN@none]
+0000 2000000020000000000020000102000003000000020001011100020000000100   ... ..... .....................
+
+\\.\C: prop=2 got=68 [realWWN@none] [fakeWWN@none]
+0000 100000004400000001000000030000000800000024003800000000006575692e  ....D...............$.8.....eui.
+0020 3038354432313031434537303445313044433834343546304233304338324636  085D2101CE704E10DC8445F0B30C82F6
+0040 00000000  ....
+
+\\.\C: prop=3 got=484 [realWWN@none] [fakeWWN@none]
+0000 01000000e4010000140000005800000000000000100000004400000001000000  ............X...........D.......
+0020 030000000800000024003800000000006575692e303835443231303143453730  ........$.8.....eui.085D2101CE70
+0040 344531304443383434354630423330433832463600000000280000008c010000  4E10DC8445F0B30C82F6....(.......
+0060 0000000100000000390000007a0000008b000000110000000000000000000000  ........9...z...................
+0080 00000000000000000000000000000000005850472047414d4d49582053343620  .................XPG GAMMIX S46 
+00a0 424c414445000000000000000000000000000000000000000000000000000000  BLADE...........................
+00c0 000000000000000000000000000000000000332e352e442e4a30000000000000  ..................3.5.D.J0......
+
+\\.\D: prop=1 got=32 [realWWN@none] [fakeWWN@none]
+0000 2000000020000000000002002100000001000000020001010b00020000000000   ... .......!...................
+
+\\.\D: prop=2 got=40 [realWWN@none] [fakeWWN@none]
+0000 100000002800000001000000010000000300000008001c00000000005e573b80  ....(.......................^W;.
+0020 f30909f300000000  ........
+
+\\.\D: prop=3 got=456 [realWWN@none] [fakeWWN@none]
+0000 01000000c8010000140000003c00000000000000100000002800000001000000  ............<...........(.......
+0020 010000000300000008001c00000000005e573b80f30909f30000000028000000  ................^W;.........(...
+0040 8c010000000000010000000028000000510000005a0000000b00000000000000  ............(...Q...Z...........
+0060 00000000544f53484942412d5452343537000000000000000000000000000000  ....TOSHIBA-TR457...............
+0080 000000000000000000000000004343505131362e330039335852323335334136  .............CCPQ16.3.93XR2353A6
+00a0 5a50000000000000000000000000000000000000000000000000000000000000  ZP..............................
+00c0 0000000000000000000000000000000000000000000000000000000000000000  ................................
+
+==== A: Get-PhysicalDisk after discover ==== 
+
+
+DeviceId     : 0
+FriendlyName : TOSHIBA-TR457
+SerialNumber : 93XR2353A6ZP
+UniqueId     : 58CE38CE00EE673C
+
+DeviceId     : 1
+FriendlyName : XPG GAMMIX S46 BLADE
+SerialNumber : 085D_2101_CE70_4E10_DC84_45F0_B30C_82F6.
+UniqueId     : eui.0000000000000000707C18B1FEF525A5
+
+
+
+==== B: restart smphost ==== 
+smphost restarted
+discover ret=0
+
+
+DeviceId     : 0
+FriendlyName : TOSHIBA-TR457
+SerialNumber : 93XR2353A6ZP
+UniqueId     : 58CE38CE00EE673C
+
+DeviceId     : 1
+FriendlyName : XPG GAMMIX S46 BLADE
+SerialNumber : 085D_2101_CE70_4E10_DC84_45F0_B30C_82F6.
+UniqueId     : eui.0000000000000000707C18B1FEF525A5
+
+
+
+==== C: UpdateHostStorageCache + discover ==== 
+host cache updated
+discover ret=0
+
+
+DeviceId     : 0
+FriendlyName : TOSHIBA-TR457
+SerialNumber : 93XR2353A6ZP
+UniqueId     : 58CE38CE00EE673C
+
+DeviceId     : 1
+FriendlyName : XPG GAMMIX S46 BLADE
+SerialNumber : 085D_2101_CE70_4E10_DC84_45F0_B30C_82F6.
+UniqueId     : eui.0000000000000000707C18B1FEF525A5
+
+
+
+==== D: restore and confirm real values return ==== 
+     restore: disk kernel hook disarmed
+     restore: tpm kernel hook disarmed
+     disk: kernel hook disarmed (0 rule(s), hits=34)
+OK   disk: cached identity restored in kernel RAM (0 run(s), 15646 range(s))
+OK   disk: restored 10 registry value(s), drift=0
+DBG  storage: blanket hr=0x00000000
+DBG  storage: put hr=0x00000000
+DBG  storage: exec hr=0x00000000
+OK   disk: storage cache refreshed; Get-PhysicalDisk is real again
+OK   restore: done
+
+
+DeviceId     : 0
+FriendlyName : TOSHIBA-TR200
+SerialNumber : 98TB7533K4FP
+UniqueId     : 58CE38CE00EE673C
+
+DeviceId     : 1
+FriendlyName : XPG GAMMIX S70 BLADE
+SerialNumber : 0000_0000_0000_0000_707C_18B1_FEF5_25A5.
+UniqueId     : eui.0000000000000000707C18B1FEF525A5
+
+
+
+     disk: armed=0 calls=189 queries=76 planted=76 patches=34 ok=49 pending=18 errors=9 completions=76 pdo=0
+     tpm: armed=0
+stage3b_done 

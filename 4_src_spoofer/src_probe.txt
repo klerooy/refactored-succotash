@@ -1,0 +1,135 @@
+==== src probe start ==== 
+     disk: armed=1 calls=1142 queries=612 planted=612 patches=147 ok=415 pending=169 errors=28 completions=612 pdo=2
+     tpm: armed=0
+==== A: Get-PhysicalDisk alone ==== 
+
+
+DeviceId     : 0
+FriendlyName : TOSHIBA-TR200
+SerialNumber : 98TB7533K4FP
+
+DeviceId     : 1
+FriendlyName : XPG GAMMIX S70 BLADE
+SerialNumber : 0000_0000_0000_0000_707C_18B1_FEF5_25A5.
+
+
+
+     disk: armed=1 calls=1148 queries=616 planted=616 patches=147 ok=419 pending=169 errors=28 completions=616 pdo=2
+     tpm: armed=0
+==== B: Get-Disk alone ==== 
+
+
+Number       : 0
+FriendlyName : TOSHIBA-TR244
+SerialNumber : 47AP0390E6FW
+
+Number       : 1
+FriendlyName : XPG GAMMIX S55 BLADE
+SerialNumber : 25E3_30DD_E166_E115_6190_0FFA_24A1_B74B.
+
+
+
+     disk: armed=1 calls=1186 queries=635 planted=635 patches=155 ok=431 pending=175 errors=29 completions=635 pdo=2
+     tpm: armed=0
+==== C: plain Get-CimInstance MSFT_PhysicalDisk ==== 
+
+
+DeviceId     : 0
+FriendlyName : TOSHIBA-TR200
+SerialNumber : 98TB7533K4FP
+
+DeviceId     : 1
+FriendlyName : XPG GAMMIX S70 BLADE
+SerialNumber : 0000_0000_0000_0000_707C_18B1_FEF5_25A5.
+
+
+
+     disk: armed=1 calls=1190 queries=639 planted=639 patches=155 ok=435 pending=175 errors=29 completions=639 pdo=2
+     tpm: armed=0
+==== D: modules ==== 
+
+Имя образа                     PID Модули                                      
+========================= ======== ============================================
+WmiPrvSE.exe                  3112 storagewmi.dll                              
+
+Имя образа                     PID Модули                                      
+========================= ======== ============================================
+svchost.exe                  14112 smphost.dll                                 
+
+Имя образа                     PID Модули                                      
+========================= ======== ============================================
+svchost.exe                   4744 storsvc.dll                                 
+==== E: storage registry probe ==== 
+
+HKEY_LOCAL_MACHINE\SYSTEM\CurrentControlSet\Services\disk\Enum
+    0    REG_SZ    SCSI\Disk&Ven_&Prod_TOSHIBA-TR200\5&221baba8&0&030000
+    Count    REG_DWORD    0x2
+    NextInstance    REG_DWORD    0x2
+    1    REG_SZ    SCSI\Disk&Ven_NVMe&Prod_XPG_GAMMIX_S70_B\5&3a4a84b5&0&000000
+
+
+HKEY_LOCAL_MACHINE\HARDWARE\DEVICEMAP\Scsi\Scsi Port 0
+    Interrupt    REG_DWORD    0x8
+    Dma64BitAddresses    REG_DWORD    0x1
+    Driver    REG_SZ    storahci
+
+HKEY_LOCAL_MACHINE\HARDWARE\DEVICEMAP\Scsi\Scsi Port 0\Scsi Bus 0
+
+HKEY_LOCAL_MACHINE\HARDWARE\DEVICEMAP\Scsi\Scsi Port 0\Scsi Bus 0\Initiator Id 255
+
+HKEY_LOCAL_MACHINE\HARDWARE\DEVICEMAP\Scsi\Scsi Port 0\Scsi Bus 1
+
+HKEY_LOCAL_MACHINE\HARDWARE\DEVICEMAP\Scsi\Scsi Port 0\Scsi Bus 1\Initiator Id 255
+
+HKEY_LOCAL_MACHINE\HARDWARE\DEVICEMAP\Scsi\Scsi Port 0\Scsi Bus 2
+
+HKEY_LOCAL_MACHINE\HARDWARE\DEVICEMAP\Scsi\Scsi Port 0\Scsi Bus 2\Initiator Id 255
+
+HKEY_LOCAL_MACHINE\HARDWARE\DEVICEMAP\Scsi\Scsi Port 0\Scsi Bus 3
+
+HKEY_LOCAL_MACHINE\HARDWARE\DEVICEMAP\Scsi\Scsi Port 0\Scsi Bus 3\Initiator Id 255
+
+HKEY_LOCAL_MACHINE\HARDWARE\DEVICEMAP\Scsi\Scsi Port 0\Scsi Bus 3\Target Id 0
+
+HKEY_LOCAL_MACHINE\HARDWARE\DEVICEMAP\Scsi\Scsi Port 0\Scsi Bus 3\Target Id 0\Logical Unit Id 0
+    InquiryData    REG_BINARY    00000002370000022020202020202020544F53484942412D545232343400202043555248
+    SerialNumber    REG_SZ    47AP0390E6FW        
+    Identifier    REG_SZ            TOSHIBA-TR244
+    DeviceType    REG_SZ    DiskPeripheral
+    DeviceIdentifierPage    REG_BINARY    0083000C0103000858CE38CE00EE673C
+
+HKEY_LOCAL_MACHINE\HARDWARE\DEVICEMAP\Scsi\Scsi Port 0\Scsi Bus 4
+
+HKEY_LOCAL_MACHINE\HARDWARE\DEVICEMAP\Scsi\Scsi Port 0\Scsi Bus 4\Initiator Id 255
+
+HKEY_LOCAL_MACHINE\HARDWARE\DEVICEMAP\Scsi\Scsi Port 0\Scsi Bus 5
+
+HKEY_LOCAL_MACHINE\HARDWARE\DEVICEMAP\Scsi\Scsi Port 0\Scsi Bus 5\Initiator Id 255
+
+HKEY_LOCAL_MACHINE\HARDWARE\DEVICEMAP\Scsi\Scsi Port 1
+    Interrupt    REG_DWORD    0x7
+    Dma64BitAddresses    REG_DWORD    0x1
+    Driver    REG_SZ    stornvme
+
+HKEY_LOCAL_MACHINE\HARDWARE\DEVICEMAP\Scsi\Scsi Port 1\Scsi Bus 0
+
+HKEY_LOCAL_MACHINE\HARDWARE\DEVICEMAP\Scsi\Scsi Port 1\Scsi Bus 0\Initiator Id 255
+
+HKEY_LOCAL_MACHINE\HARDWARE\DEVICEMAP\Scsi\Scsi Port 1\Scsi Bus 0\Target Id 0
+
+HKEY_LOCAL_MACHINE\HARDWARE\DEVICEMAP\Scsi\Scsi Port 1\Scsi Bus 0\Target Id 0\Logical Unit Id 0
+    InquiryData    REG_BINARY    00000612370000024E564D65202020205850472047414D4D49582053353520424A2E4D33
+    SerialNumber    REG_SZ    25E3_30DD_E166_E115_6190_0FFA_24A1_B74B.
+    Identifier    REG_SZ    NVMe    XPG GAMMIX S55 BJ.M3
+    DeviceType    REG_SZ    DiskPeripheral
+    DeviceIdentifierPage    REG_BINARY    00830028030800246575692E3235453333304444453136364531313536313930304646413234413142373442
+
+HKEY_LOCAL_MACHINE\HARDWARE\DEVICEMAP\Scsi\Scsi Port 2
+    Dma64BitAddresses    REG_DWORD    0x1
+    Driver    REG_SZ    Xvdd
+
+HKEY_LOCAL_MACHINE\HARDWARE\DEVICEMAP\Scsi\Scsi Port 2\Scsi Bus 0
+
+HKEY_LOCAL_MACHINE\HARDWARE\DEVICEMAP\Scsi\Scsi Port 2\Scsi Bus 0\Initiator Id 255
+
+src_probe_done 

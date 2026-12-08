@@ -1,0 +1,190 @@
+==== diskprobe 
+     diskprobe: read-only capture of descriptor, StorageDeviceId, NVMe Identify, ATA IDENTIFY and SCSI VPD 0x80/0x83
+DBG  disk \\.\PhysicalDrive0: bus=11 model="TOSHIBA-TR200" rev="SBFA13.1" serial="98TB7533K4FP"
+DBG  disk \\.\PhysicalDrive0: NAA 58CE38CE00EE673C
+DBG  disk \\.\PhysicalDrive0: ATA serial="98TB7533K4FP" fw="SBFA13.1" model="TOSHIBA-TR200" WWID=CE58EC38EE003C67
+DBG  disk \\.\PhysicalDrive0: VPD 0x80 "98TB7533K4FP"
+     \\.\PhysicalDrive0: bus=11
+       descriptor serial="98TB7533K4FP" model="TOSHIBA-TR200" rev="SBFA13.1"
+       ATA IDENTIFY serial="98TB7533K4FP" fw="SBFA13.1" model="TOSHIBA-TR200" WWID=CE58EC38EE003C67
+       NAA=58CE38CE00EE673C
+       VPD 0x80="98TB7533K4FP"
+DBG  disk \\.\PhysicalDrive1: bus=17 model="XPG GAMMIX S70 BLADE" rev="3.2.J.M3" serial="0000_0000_0000_0000_707C_18B1_FEF5_25A5."
+DBG  disk \\.\PhysicalDrive1: StorageDeviceId eui.0000000000000000707C18B1FEF525A5
+DBG  disk \\.\PhysicalDrive1: NVMe controller SN="2Q032LAA6ETT        " MN="XPG GAMMIX S70 BLADE                    " FR="3.2.J.M3"
+DBG  disk \\.\PhysicalDrive1: NVMe namespace 1 NGUID=0000000000000000707C18B1FEF525A5 EUI64=707C181D03012BF1
+DBG  disk \\.\PhysicalDrive1: VPD 0x80 "0000_0000_0000_0000_707C_18B1_FEF5_25A5."
+     \\.\PhysicalDrive1: bus=17
+       descriptor serial="0000_0000_0000_0000_707C_18B1_FEF5_25A5." model="XPG GAMMIX S70 BLADE" rev="3.2.J.M3"
+       NVMe Identify Controller SN="2Q032LAA6ETT" MN="XPG GAMMIX S70 BLADE" FR="3.2.J.M3"
+       NGUID=0000000000000000707C18B1FEF525A5
+       EUI64=707C181D03012BF1
+       NGUID text=0000_0000_0000_0000_707C_18B1_FEF5_25A5
+       VPD 0x80="0000_0000_0000_0000_707C_18B1_FEF5_25A5."
+DBG  disk \\.\PhysicalDrive2: bus=7 model="UDISK" rev="1.00" serial="4150353336333810"
+     \\.\PhysicalDrive2: bus=7
+       descriptor serial="4150353336333810" model="UDISK" rev="1.00"
+==== cycle 
+     cycle: hostname already applied - keeping the active name
+WARN drift SOFTWARE\Microsoft\Windows\CurrentVersion\WindowsUpdate\SusClientId (value changed outside the spoofer)
+WARN drift SOFTWARE\Microsoft\Windows\CurrentVersion\WindowsUpdate\SusClientIdValidation (value changed outside the spoofer)
+OK   extra: restored 52 value(s), drift=2
+OK   volume: restored 1 volume serial(s)
+OK   winid: restored 5 value(s), drift=0
+OK   monitor: restored 6 value(s), drift=0
+OK   nic: restored 1 value(s), drift=0
+OK   bios-registry: restored, drift=0
+OK   firmware: mssmbios cache restored
+OK   disk: restored 10 registry value(s), drift=0
+OK   restore: done
+OK   driver: PSKD64 answers; attempting the load through it
+OK   driver: kernel image loaded and hidden (protocol 0x0001000a)
+     apply: disk=1 firmware=1 biosreg=1 nic=1 gpu=0 monitor=1 winid=1 volume=1 tpm=1 extra=1 traces=1 gameids=1 hostname=0 (kernel)
+OK   traces: 0 item(s) cleaned total
+     traces: nothing found (clean machine or the game was never run)
+     gameids: Sentry Unity cache absent - it will be created with a fresh id
+     gameids: Sentry native cache absent - it will be created with a fresh id
+DBG  gameids: unity.player_session_count_h922449978 -> 0
+DBG  gameids: unity.player_sessionid_h1351336811 -> 6380015822545630375
+DBG  gameids: unity_connect.mega_session_id_h1802243016 -> 66729dc1-114f-4be5-a6af-4807ae49dd77
+     gameids: unity_connect.installation_id_h932087899 -> 8d51b602-3281-43bf-82c2-f0654d7e7d80
+DBG  gameids: unity_connect.session_id_h4145606137 -> c569f0df-a2a4-4990-9abf-5a1c4e2adf46
+OK   gameids: 5 cache item(s) reset
+     disk: kernel hook disarmed (0 rule(s), hits=0)
+OK   disk: kernel hook armed (3 rule(s), hits=0)
+OK   disk 0: 2 PnP value(s) changed, model "TOSHIBA-TR200" -> "TOSHIBA-TR641"
+OK   disk 0: 3 DEVICEMAP value(s) changed (SerialNumber/Identifier/InquiryData)
+     disk 0: serial "98TB7533K4FP" -> "98BY1422D6LR" (kernel IOCTL hook)
+OK   disk 1: 1 PnP value(s) changed, model "XPG GAMMIX S70 BLADE" -> "XPG GAMMIX S51 BLADE"
+OK   disk 1: 4 DEVICEMAP value(s) changed (SerialNumber/Identifier/InquiryData)
+     disk 1: serial "0000_0000_0000_0000_707C_18B1_FEF5_25A5." -> "7E57_DF0D_8741_E485_F3EB_EA17_6B95_665A." (kernel IOCTL hook)
+WARN disk 2: no PnP cache value matched "UDISK"; model and serial remain real
+WARN disk 2: DEVICEMAP did not match "UDISK"; the inquiry mirror keeps the real serial
+     disk 2: serial "4150353336333810" -> "1748082716142996" (kernel IOCTL hook)
+OK   disk: cached identity patched in kernel RAM (167 run(s), 15132 range(s), 189998104 bytes)
+     disk: 45 cached run(s) written through read-only pool pages
+OK   disk: kernel hook armed; IOCTL_STORAGE_QUERY_PROPERTY, WMI and SetupAPI now agree on the replacement identity
+OK   firmware: mssmbios cache updated (27 field(s))
+OK   firmware: kernel table patched (27 field(s), hits=27)
+OK   firmware: physical table and kernel cache patched; GetSystemFirmwareTable returns the replacement identity
+OK   bios-registry: BIOSVersion -> "5.H3"
+OK   bios-registry: BIOSReleaseDate -> "02/08/2019"
+OK   bios-registry: SystemProductName -> "MS-7C63"
+OK   bios-registry: SystemVersion -> "9.2"
+OK   bios-registry: SystemSKU -> "WKMDFCMVZMEXBHFYQXHAXD"
+OK   bios-registry: SystemFamily -> "LDDPMTTPZDESXEJKDSYMXH"
+OK   bios-registry: BaseBoardProduct -> "B284M PRO-VDH (MS-2C88)"
+OK   bios-registry: BaseBoardVersion -> "9.7"
+OK   bios-registry: SystemBiosVersion -> "5.H3"
+OK   nic Realtek PCIe GbE Family Controller: 345A607A0908 -> 345A601907AC
+OK   nic: 1 adapter(s) changed
+OK   monitor: 3 EDID block(s) replaced
+OK   winid: MachineGuid -> 31cc2af1-0442-4959-b5fa-5f3c1083a612
+OK   winid: SQM MachineId -> {31CC2AF1-0442-4959-B5FA-5F3C1083A612}
+OK   winid: ProductId -> 00330-67215-33144-AA913
+OK   volume C: serial 8542FB29 -> 8542FB29 (on-disk; active at next mount)
+     tpm: device absent (disabled in firmware) - skipping
+OK   extra: HwProfileGuid -> 33abae52-6e9f-4d64-9c97-e1a3d6ff19f3
+OK   extra: BuildGUID -> bdb02d41-6750-43f8-b999-c2d6744889d2
+OK   extra: SusClientId -> 4a05f530-2dbe-4a3e-9c1f-b019088f5d7a
+OK   extra: SusClientIdValidation rotated
+OK   extra: SystemInformation\BIOSVersion -> "5.H3"
+OK   extra: SystemInformation\BIOSReleaseDate -> "02/08/2019"
+OK   extra: SystemInformation\SystemProductName -> "MS-7C63"
+OK   extra: ComputerHardwareId -> {7be90199-4a08-4221-9e52-825c6b6963aa}
+OK   extra: ComputerHardwareIds -> 10 new GUIDs
+OK   extra: HardwareConfig\Current\SystemProductName -> "MS-7C63"
+OK   extra: HardwareConfig\Current\SystemVersion -> "9.2"
+OK   extra: HardwareConfig\Current\SystemSKU -> "WKMDFCMVZMEXBHFYQXHAXD"
+OK   extra: HardwareConfig\Current\SystemFamily -> "LDDPMTTPZDESXEJKDSYMXH"
+OK   extra: HardwareConfig\Current\BaseBoardProduct -> "B284M PRO-VDH (MS-2C88)"
+OK   extra: HardwareConfig\Current\BIOSVersion -> "5.H3"
+OK   extra: HardwareConfig\Current\BIOSReleaseDate -> "02/08/2019"
+OK   extra: HardwareConfig\Current\SystemBiosVersion [1] -> "5.H3"
+OK   extra: HardwareConfig\Current\ComputerIds\{1356e9d0-4430-5593-bcf5-b13fd92a2e59} rewritten
+OK   extra: HardwareConfig\Current\ComputerIds\{23dccf07-98d5-55b3-9306-cce51d229e77} rewritten
+OK   extra: HardwareConfig\Current\ComputerIds\{20e99c3c-4098-546b-93d3-9f4ac3ae8f8a} rewritten
+OK   extra: HardwareConfig\Current\ComputerIds\{145ba01f-4c60-5852-94c3-eeaeb815a4e8} rewritten
+OK   extra: HardwareConfig\Current\ComputerIds\{b5011d69-e978-5e7b-a27b-8eda48c135fa} rewritten
+OK   extra: HardwareConfig\Current\ComputerIds\{15e81670-2eca-50f0-822b-545bf16a4c53} rewritten
+OK   extra: HardwareConfig\Current\ComputerIds\{5f8c4b23-3d0d-569a-bba2-8411ad84f480} rewritten
+OK   extra: HardwareConfig\Current\ComputerIds\{e821e0e2-e11a-5e94-bf5d-ffe53c5e5048} rewritten
+OK   extra: HardwareConfig\Current\ComputerIds\{763302fd-6fca-53f7-97d2-ece0fe5f0b9d} rewritten
+OK   extra: HardwareConfig\Current\ComputerIds\{496c0b6d-4c81-59fa-96c1-2205736c4946} rewritten
+OK   extra: HardwareConfig\Current\ComputerIds\{bc32028f-2cb0-5891-a942-e011578a156b} rewritten
+OK   extra: HardwareConfig\profile\SystemManufacturer -> "Micro-Star International Co., Ltd."
+OK   extra: HardwareConfig\profile\SystemProductName -> "MS-7C63"
+OK   extra: HardwareConfig\profile\SystemVersion -> "9.2"
+OK   extra: HardwareConfig\profile\SystemSKU -> "WKMDFCMVZMEXBHFYQXHAXD"
+OK   extra: HardwareConfig\profile\SystemFamily -> "LDDPMTTPZDESXEJKDSYMXH"
+OK   extra: HardwareConfig\profile\BaseBoardManufacturer -> "Micro-Star International Co., Ltd."
+OK   extra: HardwareConfig\profile\BaseBoardProduct -> "B284M PRO-VDH (MS-2C88)"
+OK   extra: HardwareConfig\profile\BIOSVendor -> "American Megatrends International, LLC."
+OK   extra: HardwareConfig\profile\BIOSVersion -> "5.H3"
+OK   extra: HardwareConfig\profile\BIOSReleaseDate -> "02/08/2019"
+OK   extra: HardwareConfig\profile\SystemBiosVersion [1] -> "5.H3"
+OK   extra: HardwareConfig\profile\ComputerIds\{c377b61f-5d40-5240-b50a-7eee978d746b} rewritten
+OK   extra: HardwareConfig\profile\ComputerIds\{902a3cfe-db5b-55d4-922b-4f84e39a6989} rewritten
+OK   extra: HardwareConfig\profile\ComputerIds\{2cc08ee6-da0a-5ac0-8967-28b441a1bca6} rewritten
+OK   extra: HardwareConfig\profile\ComputerIds\{86c56ed9-7e24-5d39-882f-956bb3844adb} rewritten
+OK   extra: HardwareConfig\profile\ComputerIds\{5c37b92e-b1e4-5588-88b4-764a00539bc1} rewritten
+OK   extra: HardwareConfig\profile\ComputerIds\{43f01d3c-afc3-5f70-b0d7-f33e10f63d38} rewritten
+OK   extra: HardwareConfig\profile\ComputerIds\{3bbedb2d-2c81-511e-a271-ac0e2ee89152} rewritten
+OK   extra: HardwareConfig\profile\ComputerIds\{85901b68-3535-52e2-8bc2-e0bcf902a095} rewritten
+OK   extra: HardwareConfig\profile\ComputerIds\{43e54f95-550c-5e1f-a04f-ff555e5013b4} rewritten
+OK   extra: HardwareConfig\profile\ComputerIds\{8b72b66c-6786-5948-8706-a2f28f3314bd} rewritten
+OK   extra: HardwareConfig\profile\ComputerIds\{76ae82f3-6e64-5e37-865e-aa31a2f10d8b} rewritten
+OK   extra: HardwareConfig\profile\ComputerIds\{1b3dc956-d16c-514e-87a0-8c74a096db62} rewritten
+OK   extra: HardwareConfig\profile\ComputerIds\{7fbc5de5-d280-5d62-8741-11013abaeab2} rewritten
+     extra: stealth - ProcessorNameString mirror skipped (it would disagree with CPUID)
+OK   wmi: restarted 2 provider host(s)
+     consistency: registry view vs raw hardware
+OK   consistency: SMBIOS cache matches raw firmware
+OK   consistency: CPU name matches CPUID
+OK   consistency: DEVICEMAP inquiry mirror matches the spoofed identity
+OK   consistency: WMI identity matches firmware (11 field(s))
+OK   consistency: 0 mismatch(es) - registry and hardware agree
+OK   apply: done
+     preflight: vectors 0x3eef (kernel)
+ERR  preflight: staged kernel module ~687c2f06.sys is still mapped - run `park` (or Restart, not Shutdown: Fast Startup keeps the old kernel session) before launching the game; --allow-resident overrides this for a diagnostic
+OK   drivers: no staged or known-conflict kernel driver
+     preflight: kernel disk calls=113 queries=13 patches=7 armed=1 tpm=0
+OK   preflight: disk descriptor hook is armed
+OK   disk: SPOOFED=10 ORIGINAL=0 CHANGED=0
+OK   firmware: SPOOFED=1 ORIGINAL=0 CHANGED=0
+OK   bios-registry: SPOOFED=9 ORIGINAL=0 CHANGED=0
+OK   nic: SPOOFED=1 ORIGINAL=0 CHANGED=0
+OK   monitor: SPOOFED=6 ORIGINAL=0 CHANGED=0
+OK   winid: SPOOFED=5 ORIGINAL=0 CHANGED=0
+OK   volume: SPOOFED=1 ORIGINAL=0 CHANGED=0 UNREADABLE=0 PENDING=0
+     tpm: absent (disabled in firmware) - skipped
+OK   extra: SPOOFED=52 ORIGINAL=0 CHANGED=0
+WARN traces: HKCU PlayerPrefs still present
+WARN traces: RESIDUAL=1
+OK   gameids: RESIDUAL=0
+OK   hostname: SPOOFED=3 ORIGINAL=0 CHANGED=0
+OK   preflight: Unity deviceUniqueIdentifier differs from the pre-apply id
+     residual: identifiers that remain hardware-derived
+WARN residual: firmware BIOS vendor="American Megatrends International, LLC." version="5.H3" date="02/08/2019"
+WARN residual: firmware system mfr="Micro-Star International Co., Ltd." product="MS-7C63" serial="HUBWYSKZQNSJXYYTRDZYLJ" uuid="BE6D9B30-25C1-5D45-B78B-D0212C885DFA"
+WARN residual: firmware board mfr="Micro-Star International Co., Ltd." product="B284M PRO-VDH (MS-2C88)" serial="HSJKDPXARFLRJRGNVCWWAL"
+     residual: mssmbios cache identity matches firmware (Windows may blank placeholders)
+WARN residual: \\.\PhysicalDrive0 model="TOSHIBA-TR641" rev="BVTZ02.7" serial="98BY1422D6LR" (IOCTL_STORAGE_QUERY_PROPERTY)
+WARN residual: \\.\PhysicalDrive1 model="XPG GAMMIX S51 BLADE" rev="4.5.M.L8" serial="7E57_DF0D_8741_E485_F3EB_EA17_6B95_665A." (IOCTL_STORAGE_QUERY_PROPERTY)
+WARN residual: \\.\PhysicalDrive2 model="UDHVB" rev="8.33" serial="1748082716142996" (IOCTL_STORAGE_QUERY_PROPERTY)
+WARN residual: CPUID vendor="AuthenticAMD" brand="AMD Ryzen 7 5700X 8-Core Processor             " registry name="AMD Ryzen 7 5700X 8-Core Processor             " identifier="AMD64 Family 25 Model 33 Stepping 2"
+     residual: report complete (read-only)
+     consistency: registry view vs raw hardware
+OK   consistency: SMBIOS cache matches raw firmware
+OK   consistency: CPU name matches CPUID
+OK   consistency: DEVICEMAP inquiry mirror matches the spoofed identity
+OK   consistency: WMI identity matches firmware (11 field(s))
+OK   consistency: 0 mismatch(es) - registry and hardware agree
+ERR  preflight: NOT READY (2 problem(s)) - do not launch the game
+cycle_exit=1 
+==== stat 
+     disk: armed=1 calls=137 queries=27 planted=11 patches=21 ok=18 pending=9 errors=0 completions=11
+     tpm: armed=0
+==== diskcheck 
+OK   diskcheck: 3 drive(s), 0 failure(s)
+check_exit=0 

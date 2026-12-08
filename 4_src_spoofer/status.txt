@@ -1,0 +1,8 @@
+     admin: yes
+OK   driver: kernel image loaded and hidden (protocol 0x0001000a)
+     driver: disk armed=1 tpm armed=0 calls=407 queries=216 patches=2
+WARN module: staged ~41cc9aee.sys is still mapped; run `park` or Restart (Fast Startup preserves the kernel across Shutdown, so a power cycle will not clear it) before launching
+OK   drivers: no staged or known-conflict kernel driver
+     journals: disk=1 firmware=0 biosreg=0 nic=0 gpu=0 monitor=0 winid=0 volume=0 tpm=0 extra=0 hostname=0 gpt=0 pnp=0
+     disk: armed=1 calls=407 queries=216 planted=0 patches=2 ok=1 pending=1 errors=0 completions=2
+     tpm: armed=0

@@ -1,0 +1,2 @@
+     disk: armed=1 calls=85 queries=48 patches=2 ok=1 pending=1 errors=0 completions=2
+     tpm: armed=0

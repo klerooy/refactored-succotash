@@ -1,0 +1,68 @@
+==== uid_test3 start ==== 
+==== A: pids before ==== 
+
+  Id ProcessName StartTime          
+  -- ----------- ---------          
+1096 WmiPrvSE    07.12.2026 17:33:40
+8388 WmiPrvSE    07.12.2026 17:55:50
+
+
+
+
+DeviceId UniqueId                             FirmwareVersion
+-------- --------                             ---------------
+0        58CE38CE00EE673C                     GFLS95.5       
+1        eui.0000000000000000707C18B1FEF525A5 3.2.J.M3       
+
+
+
+==== B: kill all WmiPrvSE (provider host), re-query ==== 
+
+DeviceId UniqueId                             FirmwareVersion
+-------- --------                             ---------------
+0        58CE38CE00EE673C                     GFLS95.5       
+1        eui.0000000000000000707C18B1FEF525A5 3.2.J.M3       
+
+
+
+==== C: restart smphost ==== 
+restart ok
+
+Name     Status
+----     ------
+smphost Running
+
+
+
+==== D: discover + query after smphost restart ==== 
+discover=0
+
+
+DeviceId        : 0
+FriendlyName    : TOSHIBA-TR732
+SerialNumber    : 40FG8495X5QM
+UniqueId        : 58CE38CE00EE673C
+FirmwareVersion : SBFA13.1
+FruId           : 98TB7533K4FP
+
+DeviceId        : 1
+FriendlyName    : XPG GAMMIX S79 BLADE
+SerialNumber    : 33D0_7C84_230B_BECA_7B8D_F319_2DC8_E969.
+UniqueId        : eui.0000000000000000707C18B1FEF525A5
+FirmwareVersion : 3.2.J.M3
+FruId           : 2Q032LAA6ETT
+
+
+
+==== E: pids after ==== 
+
+  Id ProcessName StartTime          
+  -- ----------- ---------          
+7856 WmiPrvSE    07.12.2026 17:57:24
+
+
+
+==== F: stat ==== 
+     disk: armed=1 calls=3157 queries=1104 planted=1104 patches=290 ok=780 pending=270 errors=54 completions=1104 pdo=2
+     tpm: armed=0
+uid_test3_done 

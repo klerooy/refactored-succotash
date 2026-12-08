@@ -1,0 +1,1 @@
+powershell -NoProfile -ExecutionPolicy Bypass -File _acpitest.ps1 > acpitest.txt 2>&1

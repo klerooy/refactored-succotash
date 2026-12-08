@@ -1,0 +1,124 @@
+==== hook test 2 08.12.2026 15:51:22,43 ==== 
+==== restore prior state ==== 
+     restore: disk kernel hook disarmed
+     restore: tpm kernel hook disarmed
+     restore: boot detour disarmed
+OK   restore: done
+restore_exit=0 
+     admin: yes
+OK   driver: kernel image loaded and hidden (protocol 0x0001000b)
+     driver: disk armed=0 tpm armed=0 calls=122 queries=67 patches=57
+WARN module: staged ~0ad7427f.sys is still mapped; run `park` or Restart (Fast Startup preserves the kernel across Shutdown, so a power cycle will not clear it) before launching
+OK   drivers: no staged or known-conflict kernel driver
+     journals: disk=0 firmware=0 biosreg=0 nic=0 gpu=0 monitor=0 winid=0 volume=0 tpm=0 extra=0 hostname=0 gpt=0 pnp=0 efi=0 boot=0 acpi=0 gpu-uuid=0
+==== arm disk hook (no pool sweep) ==== 
+     driver: channel already answers
+     apply: disk=1 firmware=0 biosreg=0 nic=0 gpu=0 monitor=0 winid=0 volume=0 tpm=0 extra=0 traces=0 gameids=0 hostname=0 gpt=0 pnp=0 efi=0 boot=1 acpi=1 gpu-uuid=1 (kernel)
+     disk: kernel hook disarmed (0 rule(s), hits=57)
+DBG  disk \\.\PhysicalDrive0: bus=11 model="TOSHIBA-TR200" rev="SBFA13.1" serial="98TB7533K4FP"
+DBG  disk \\.\PhysicalDrive0: NAA 58CE38CE00EE673C
+DBG  disk \\.\PhysicalDrive0: ATA serial="98TB7533K4FP" fw="SBFA13.1" model="TOSHIBA-TR200" WWID=CE58EC38EE003C67
+DBG  disk \\.\PhysicalDrive0: VPD 0x80 "98TB7533K4FP"
+DBG  disk \\.\PhysicalDrive1: bus=17 model="XPG GAMMIX S70 BLADE" rev="3.2.J.M3" serial="0000_0000_0000_0000_707C_18B1_FEF5_25A5."
+DBG  disk \\.\PhysicalDrive1: StorageDeviceId eui.0000000000000000707C18B1FEF525A5
+DBG  disk \\.\PhysicalDrive1: NVMe controller SN="2Q032LAA6ETT        " MN="XPG GAMMIX S70 BLADE                    " FR="3.2.J.M3"
+DBG  disk \\.\PhysicalDrive1: NVMe namespace 1 NGUID=0000000000000000707C18B1FEF525A5 EUI64=707C181D03012BF1
+DBG  disk \\.\PhysicalDrive1: VPD 0x80 "0000_0000_0000_0000_707C_18B1_FEF5_25A5."
+OK   disk: 2 physical drive(s)
+OK   disk: kernel hook armed (2 rule(s), hits=57)
+OK   disk 0: 1 PnP value(s) changed, model "TOSHIBA-TR200" -> "TOSHIBA-TR124"
+OK   disk 0: 3 DEVICEMAP value(s) changed (SerialNumber/Identifier/InquiryData)
+     disk 0: serial "98TB7533K4FP" -> "11SK5344A0QJ" (kernel IOCTL hook)
+OK   disk 1: 1 PnP value(s) changed, model "XPG GAMMIX S70 BLADE" -> "XPG GAMMIX S85 BLADE"
+OK   disk 1: 4 DEVICEMAP value(s) changed (SerialNumber/Identifier/InquiryData)
+     disk 1: serial "0000_0000_0000_0000_707C_18B1_FEF5_25A5." -> "3712_E9DC_FC77_DC1C_AE41_FBCC_E73A_613E." (kernel IOCTL hook)
+DBG  storage: blanket hr=0x00000000
+DBG  storage: put hr=0x00000000
+DBG  storage: exec hr=0x00000000
+OK   disk: storage cache refreshed; Get-PhysicalDisk now reads the hook
+OK   disk: kernel hook armed; IOCTL_STORAGE_QUERY_PROPERTY, WMI and SetupAPI now agree on the replacement identity
+     gpu-uuid: skipped by --no-gpu-uuid
+OK   wmi: restarted 1 provider host(s)
+     consistency: registry view vs raw hardware
+OK   consistency: SMBIOS cache matches raw firmware
+OK   consistency: CPU name matches CPUID
+OK   consistency: DEVICEMAP inquiry mirror matches the spoofed identity
+OK   consistency: WMI identity matches firmware (11 field(s))
+OK   consistency: 0 mismatch(es) - registry and hardware agree
+OK   apply: done
+apply_exit=0 
+     disk: armed=1 calls=173 queries=87 planted=87 patches=69 ok=28 pending=31 errors=28 completions=87 pdo=2
+     tpm: armed=0
+     space: hooked=1 calls=28 sysbuf=28 nosysbuf=0 patches=22 ok=28 err=0 planted=28 pending=0 completions=28
+     space code 0x00e71004: calls=1 outlen=4116 patched=0
+     space code 0x00e71804: calls=6 outlen=364 patched=0
+     space code 0x00e70008: calls=1 outlen=6928 patched=0
+     space code 0x00e70404: calls=1 outlen=4116 patched=0
+     space code 0x00e70408: calls=2 outlen=7216 patched=16
+     space code 0x00e7041c: calls=2 outlen=0 patched=0
+     space code 0x00e70004: calls=1 outlen=4116 patched=0
+==== volume-forwarded properties 0,2,3,20,27,28 ==== 
+probe_exit=0 
+==== \\.\C:
+\\.\C:                 prop=0  got=396
+   bus=17 vendor="" product="XPG GAMMIX S85 BLADE" rev="1.5.N.B1" serial="3712_E9DC_FC77_DC1C_AE41_FBCC_E73A_613E."
+\\.\C:                 prop=2  got=68
+   devid: 100000004400000001000000030000000800000024003800000000006575692e3337313245394443464337374443314341453431464243434537334136313345
+\\.\C:                 prop=3  got=484
+   raw: 01000000e4010000140000005800000000000000100000004400000001000000030000000800000024003800000000006575692e333731324539444346433737
+\\.\C:                 prop=20 IOCTL FAILED err=1
+\\.\C:                 prop=27 IOCTL FAILED err=1
+\\.\C:                 prop=28 IOCTL FAILED err=1
+==== hold 30s to expose any late double-free (07.12 took ~23s) ==== 
+     disk: armed=1 calls=183 queries=95 planted=95 patches=77 ok=31 pending=36 errors=28 completions=95 pdo=2
+     tpm: armed=0
+     space: hooked=1 calls=28 sysbuf=28 nosysbuf=0 patches=22 ok=28 err=0 planted=28 pending=0 completions=28
+     space code 0x00e71004: calls=1 outlen=4116 patched=0
+     space code 0x00e71804: calls=6 outlen=364 patched=0
+     space code 0x00e70008: calls=1 outlen=6928 patched=0
+     space code 0x00e70404: calls=1 outlen=4116 patched=0
+     space code 0x00e70408: calls=2 outlen=7216 patched=16
+     space code 0x00e7041c: calls=2 outlen=0 patched=0
+     space code 0x00e70004: calls=1 outlen=4116 patched=0
+OK   diskcheck: 2 drive(s), 0 failure(s)
+check_exit=0 
+==== raw NVMe disk properties ==== 
+probe2_exit=0 
+==== \\.\PhysicalDrive1
+\\.\PhysicalDrive1     prop=0  got=396
+   bus=17 vendor="" product="XPG GAMMIX S85 BLADE" rev="1.5.N.B1" serial="3712_E9DC_FC77_DC1C_AE41_FBCC_E73A_613E."
+\\.\PhysicalDrive1     prop=2  got=68
+   devid: 100000004400000001000000030000000800000024003800000000006575692e3337313245394443464337374443314341453431464243434537334136313345
+\\.\PhysicalDrive1     prop=3  got=484
+   raw: 01000000e4010000140000005800000000000000100000004400000001000000030000000800000024003800000000006575692e333731324539444346433737
+\\.\PhysicalDrive1     prop=20 IOCTL FAILED err=1
+     disk: armed=1 calls=222 queries=122 planted=122 patches=106 ok=35 pending=48 errors=39 completions=122 pdo=2
+     tpm: armed=0
+     space: hooked=1 calls=28 sysbuf=28 nosysbuf=0 patches=22 ok=28 err=0 planted=28 pending=0 completions=28
+     space code 0x00e71004: calls=1 outlen=4116 patched=0
+     space code 0x00e71804: calls=6 outlen=364 patched=0
+     space code 0x00e70008: calls=1 outlen=6928 patched=0
+     space code 0x00e70404: calls=1 outlen=4116 patched=0
+     space code 0x00e70408: calls=2 outlen=7216 patched=16
+     space code 0x00e7041c: calls=2 outlen=0 patched=0
+     space code 0x00e70004: calls=1 outlen=4116 patched=0
+==== restore / disarm ==== 
+     restore: disk kernel hook disarmed
+     restore: tpm kernel hook disarmed
+     restore: boot detour disarmed
+     disk: kernel hook disarmed (0 rule(s), hits=106)
+OK   disk: cached identity restored in kernel RAM (0 run(s), 512 range(s))
+OK   disk: restored 9 registry value(s), drift=0
+DBG  storage: blanket hr=0x00000000
+DBG  storage: put hr=0x00000000
+DBG  storage: exec hr=0x00000000
+OK   disk: storage cache refreshed; Get-PhysicalDisk is real again
+OK   restore: done
+restore2_exit=0 
+     admin: yes
+OK   driver: kernel image loaded and hidden (protocol 0x0001000b)
+     driver: disk armed=0 tpm armed=0 calls=222 queries=122 patches=106
+WARN module: staged ~0ad7427f.sys is still mapped; run `park` or Restart (Fast Startup preserves the kernel across Shutdown, so a power cycle will not clear it) before launching
+OK   drivers: no staged or known-conflict kernel driver
+     journals: disk=0 firmware=0 biosreg=0 nic=0 gpu=0 monitor=0 winid=0 volume=0 tpm=0 extra=0 hostname=0 gpt=0 pnp=0 efi=0 boot=0 acpi=0 gpu-uuid=0
+hooktest2_done 

@@ -1,0 +1,127 @@
+==== stage1 start ==== 
+==== step 1: restore ==== 
+WARN drift SYSTEM\CurrentControlSet\Enum\SCSI\Disk&Ven_&Prod_TOSHIBA-TR200\5&221baba8&0&030000\FriendlyName (value changed outside the spoofer)
+WARN drift SYSTEM\CurrentControlSet\Enum\SCSI\Disk&Ven_&Prod_TOSHIBA-TR246\5&221baba8&0&030000\FriendlyName (value changed outside the spoofer)
+WARN drift SYSTEM\CurrentControlSet\Enum\SCSI\Disk&Ven_NVMe&Prod_XPG_GAMMIX_S70_B\5&3a4a84b5&0&000000\FriendlyName (value changed outside the spoofer)
+OK   disk: restored 10 registry value(s), drift=3
+OK   restore: done
+restore_exit=0 
+==== step 2: status ==== 
+     admin: yes
+     driver: not loaded (run an elevated `apply` or `driver`; kernel is the default mode)
+OK   drivers: no staged or known-conflict kernel driver
+     journals: disk=0 firmware=0 biosreg=0 nic=0 gpu=0 monitor=0 winid=0 volume=0 tpm=0 extra=0 hostname=0 gpt=0 pnp=0
+==== step 3: apply disk-only, no pnp, no ram ==== 
+OK   apply: identity seed rotated; the next fake identity is new
+     driver: channel suffix negotiated (12 chars)
+     driver: image C:\Users\adm\Downloads\RobRunCheat-main\4_src_spoofer\res\spoof_drv.sys
+     driver: vehicle preference auto (first found C:\Users\adm\Downloads\RobRunCheat-main\4_src_spoofer\..\byovd\PSKD64.SYS)
+     driver: ci.dll @ 0xfffff8066e960000 CiPolicy RVA 0x53000 (vsz 0x14)
+     driver: ntoskrnl @ 0xfffff806dc400000
+     driver: borrowed C:\Users\adm\Downloads\RobRunCheat-main\4_src_spoofer\..\byovd\PSKD64.SYS started as pci5b04594c
+OK   driver: PSKD64 answers; attempting the load through it
+     driver: image-validation callbacks -> zero-return thunk 0xfffff806dc88dcf0 (DSE stays enabled)
+OK   driver: image-validation callbacks restored (DSE never off)
+OK   driver: kernel image loaded and hidden (protocol 0x0001000a)
+     apply: disk=1 firmware=0 biosreg=0 nic=0 gpu=0 monitor=0 winid=0 volume=0 tpm=0 extra=0 traces=0 gameids=0 hostname=0 (kernel)
+     disk: kernel hook disarmed (0 rule(s), hits=0)
+DBG  disk \\.\PhysicalDrive0: bus=11 model="TOSHIBA-TR200" rev="SBFA13.1" serial="98TB7533K4FP"
+DBG  disk \\.\PhysicalDrive0: NAA 58CE38CE00EE673C
+DBG  disk \\.\PhysicalDrive0: ATA serial="98TB7533K4FP" fw="SBFA13.1" model="TOSHIBA-TR200" WWID=CE58EC38EE003C67
+DBG  disk \\.\PhysicalDrive0: VPD 0x80 "98TB7533K4FP"
+DBG  disk \\.\PhysicalDrive1: bus=17 model="XPG GAMMIX S70 BLADE" rev="3.2.J.M3" serial="0000_0000_0000_0000_707C_18B1_FEF5_25A5."
+DBG  disk \\.\PhysicalDrive1: StorageDeviceId eui.0000000000000000707C18B1FEF525A5
+DBG  disk \\.\PhysicalDrive1: NVMe controller SN="2Q032LAA6ETT        " MN="XPG GAMMIX S70 BLADE                    " FR="3.2.J.M3"
+DBG  disk \\.\PhysicalDrive1: NVMe namespace 1 NGUID=0000000000000000707C18B1FEF525A5 EUI64=707C181D03012BF1
+DBG  disk \\.\PhysicalDrive1: VPD 0x80 "0000_0000_0000_0000_707C_18B1_FEF5_25A5."
+DBG  disk \\.\PhysicalDrive2: bus=7 model="UDISK" rev="1.00" serial="4150353336333810"
+OK   disk: 3 physical drive(s)
+OK   disk: kernel hook armed (3 rule(s), hits=0)
+OK   disk 0: 2 PnP value(s) changed, model "TOSHIBA-TR200" -> "TOSHIBA-TR438"
+OK   disk 0: 3 DEVICEMAP value(s) changed (SerialNumber/Identifier/InquiryData)
+     disk 0: serial "98TB7533K4FP" -> "28TF0830P3VQ" (kernel IOCTL hook)
+OK   disk 1: 1 PnP value(s) changed, model "XPG GAMMIX S70 BLADE" -> "XPG GAMMIX S29 BLADE"
+OK   disk 1: 4 DEVICEMAP value(s) changed (SerialNumber/Identifier/InquiryData)
+     disk 1: serial "0000_0000_0000_0000_707C_18B1_FEF5_25A5." -> "EA21_009F_48B7_D826_00C2_6AB1_98B7_5F9D." (kernel IOCTL hook)
+WARN disk 2: no PnP cache value matched "UDISK"; model and serial remain real
+WARN disk 2: DEVICEMAP did not match "UDISK"; the inquiry mirror keeps the real serial
+     disk 2: serial "4150353336333810" -> "1310190361334348" (kernel IOCTL hook)
+OK   disk: kernel hook armed; IOCTL_STORAGE_QUERY_PROPERTY, WMI and SetupAPI now agree on the replacement identity
+OK   wmi: restarted 2 provider host(s)
+     consistency: registry view vs raw hardware
+OK   consistency: SMBIOS cache matches raw firmware
+OK   consistency: CPU name matches CPUID
+WARN consistency: MISMATCH disk FriendlyName "TOSHIBA-TR438" != hardware "TOSHIBA-TR200"
+WARN consistency: MISMATCH disk FriendlyName "XPG GAMMIX S29 BLADE" != hardware "XPG GAMMIX S70 BLADE"
+WARN consistency: MISMATCH disk PnP model != IOCTL descriptor (disk tamper)
+OK   consistency: DEVICEMAP inquiry mirror matches the spoofed identity
+OK   consistency: WMI identity matches firmware (11 field(s))
+WARN consistency: 1 mismatch(es) - EAC can see these as tampering
+ERR  apply: 1 registry/hardware mismatch(es) remain after the kernel pass - do not launch the game
+ERR  apply: finished with errors
+apply_exit=1 
+==== step 4: diskcheck ==== 
+WARN diskcheck: \\.\PhysicalDrive0 descriptor serial is "98TB7533K4FP", journal wants "28TF0830P3VQ"
+WARN diskcheck: \\.\PhysicalDrive0 descriptor model is "TOSHIBA-TR200", journal wants "TOSHIBA-TR438"
+WARN diskcheck: \\.\PhysicalDrive0 descriptor rev is "SBFA13.1", journal wants "RCNQ97.9"
+WARN diskcheck: \\.\PhysicalDrive0 ATA serial bytes are real
+WARN diskcheck: \\.\PhysicalDrive0 ATA model bytes are real
+WARN diskcheck: \\.\PhysicalDrive0 ATA WWID bytes are real
+WARN diskcheck: \\.\PhysicalDrive0 NAA/WWID is real
+WARN diskcheck: \\.\PhysicalDrive0 VPD 0x80 is "98TB7533K4FP", journal wants "28TF0830P3VQ"
+WARN diskcheck: \\.\PhysicalDrive1 descriptor serial is "0000_0000_0000_0000_707C_18B1_FEF5_25A5.", journal wants "EA21_009F_48B7_D826_00C2_6AB1_98B7_5F9D."
+WARN diskcheck: \\.\PhysicalDrive1 descriptor model is "XPG GAMMIX S70 BLADE", journal wants "XPG GAMMIX S29 BLADE"
+WARN diskcheck: \\.\PhysicalDrive1 descriptor rev is "3.2.J.M3", journal wants "1.2.R.L1"
+WARN diskcheck: \\.\PhysicalDrive1 NVMe controller serial is real
+WARN diskcheck: \\.\PhysicalDrive1 NVMe controller model is real
+WARN diskcheck: \\.\PhysicalDrive1 NVMe NGUID is real
+WARN diskcheck: \\.\PhysicalDrive1 NVMe EUI64 is real
+WARN diskcheck: \\.\PhysicalDrive1 VPD 0x80 is "0000_0000_0000_0000_707C_18B1_FEF5_25A5.", journal wants "EA21_009F_48B7_D826_00C2_6AB1_98B7_5F9D."
+WARN diskcheck: \\.\PhysicalDrive2 descriptor serial is "4150353336333810", journal wants "1310190361334348"
+WARN diskcheck: \\.\PhysicalDrive2 descriptor model is "UDISK", journal wants "UDTEY"
+WARN diskcheck: \\.\PhysicalDrive2 descriptor rev is "1.00", journal wants "0.40"
+WARN diskcheck: 3 drive(s), 19 failure(s)
+check_exit=1 
+==== step 5: stat ==== 
+     disk: armed=1 calls=45 queries=38 planted=0 patches=0 ok=0 pending=0 errors=0 completions=0
+     tpm: armed=0
+==== step 6: Get-PhysicalDisk ==== 
+
+
+DeviceId     : 0
+FriendlyName : TOSHIBA-TR200
+SerialNumber : 98TB7533K4FP
+UniqueId     : 58CE38CE00EE673C
+BusType      : SATA
+
+DeviceId     : 1
+FriendlyName : XPG GAMMIX S70 BLADE
+SerialNumber : 0000_0000_0000_0000_707C_18B1_FEF5_25A5.
+UniqueId     : eui.0000000000000000707C18B1FEF525A5
+BusType      : NVMe
+
+
+
+wmi_exit=0 
+==== step 7: MSFT_PhysicalDisk ==== 
+
+
+DeviceId            : 0
+FriendlyName        : TOSHIBA-TR200
+SerialNumber        : 98TB7533K4FP
+UniqueId            : 58CE38CE00EE673C
+AdapterSerialNumber : 
+
+DeviceId            : 1
+FriendlyName        : XPG GAMMIX S70 BLADE
+SerialNumber        : 0000_0000_0000_0000_707C_18B1_FEF5_25A5.
+UniqueId            : eui.0000000000000000707C18B1FEF525A5
+AdapterSerialNumber : 2Q032LAA6ETT        _0000
+
+
+
+msft_exit=0 
+==== step 8: stat after wmi ==== 
+     disk: armed=1 calls=88 queries=54 planted=0 patches=0 ok=0 pending=0 errors=0 completions=0
+     tpm: armed=0
+stage1_done 

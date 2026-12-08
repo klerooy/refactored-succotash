@@ -1,0 +1,279 @@
+==== status before recovery ==== 
+     admin: yes
+     driver: not loaded (run an elevated `apply` or `driver`; kernel is the default mode)
+OK   drivers: no staged or known-conflict kernel driver
+     journals: disk=1 firmware=1 biosreg=1 nic=1 gpu=0 monitor=1 winid=1 volume=1 tpm=0 extra=1 hostname=1 gpt=0 pnp=0 efi=0 boot=1 acpi=1 gpu-uuid=0
+==== restore --force (loads a non-park image to settle ACPI) ==== 
+OK   driver: PSKD64 answers; attempting the load through it
+OK   driver: kernel image loaded and hidden (protocol 0x0001000b)
+     restore: disk kernel hook disarmed
+     restore: tpm kernel hook disarmed
+     restore: boot detour disarmed
+WARN drift SOFTWARE\Microsoft\Windows\CurrentVersion\WindowsUpdate\SusClientId (value changed outside the spoofer)
+WARN drift SOFTWARE\Microsoft\Windows\CurrentVersion\WindowsUpdate\SusClientIdValidation (value changed outside the spoofer)
+OK   extra: restored 52 value(s), drift=2
+OK   hostname: restored 3 value(s), drift=0
+WARN hostname: reboot required for full effect
+OK   volume: restored 1 volume serial(s)
+OK   winid: restored 5 value(s), drift=0
+OK   monitor: restored 6 value(s), drift=0
+OK   nic: restored 1 value(s), drift=0
+OK   bios-registry: restored, drift=0
+     firmware: kernel table reverted (27 field(s), hits=27)
+OK   firmware: mssmbios cache restored
+OK   boot: detour removed
+OK   acpi: 4 table header(s) restored
+     disk: kernel hook disarmed (0 rule(s), hits=0)
+OK   disk: cached identity restored in kernel RAM (4 run(s), 512 range(s))
+OK   disk: restored 9 registry value(s), drift=0
+DBG  storage: blanket hr=0x00000000
+DBG  storage: put hr=0x00000000
+DBG  storage: exec hr=0x00000000
+OK   disk: storage cache refreshed; Get-PhysicalDisk is real again
+OK   restore: done
+restore_exit=0 
+     admin: yes
+OK   driver: kernel image loaded and hidden (protocol 0x0001000b)
+     driver: disk armed=0 tpm armed=0 calls=0 queries=0 patches=0
+WARN module: staged ~1adea6c1.sys is still mapped; run `park` or Restart (Fast Startup preserves the kernel across Shutdown, so a power cycle will not clear it) before launching
+OK   drivers: no staged or known-conflict kernel driver
+     journals: disk=0 firmware=0 biosreg=0 nic=0 gpu=0 monitor=0 winid=0 volume=0 tpm=0 extra=0 hostname=0 gpt=0 pnp=0 efi=0 boot=0 acpi=0 gpu-uuid=0
+==== apply resident (no park) ==== 
+OK   apply: identity seed rotated; the next fake identity is new
+     apply: disk=1 firmware=1 biosreg=1 nic=1 gpu=0 monitor=1 winid=1 volume=1 tpm=1 extra=1 traces=1 gameids=1 hostname=1 gpt=0 pnp=0 efi=1 boot=1 acpi=1 gpu-uuid=1 (kernel)
+OK   traces: 0 item(s) cleaned total
+     traces: nothing found (clean machine or the game was never run)
+     gameids: Sentry Unity cache absent - it will be created with a fresh id
+     gameids: Sentry native cache absent - it will be created with a fresh id
+DBG  gameids: unity.player_session_count_h922449978 -> 0
+DBG  gameids: unity.player_sessionid_h1351336811 -> 1733907542700284775
+DBG  gameids: unity_connect.mega_session_id_h1802243016 -> 32aa5490-372b-4729-8bd7-a2606e30bc3f
+     gameids: unity_connect.installation_id_h932087899 -> 7037ed4f-1873-4668-a49c-3829806ef573
+DBG  gameids: unity_connect.session_id_h4145606137 -> f54c80a3-7da4-46fc-ad49-8889d7e58a56
+OK   gameids: 5 cache item(s) reset
+     disk: kernel hook disarmed (0 rule(s), hits=0)
+OK   disk: kernel hook armed (2 rule(s), hits=0)
+OK   disk 0: 1 PnP value(s) changed, model "TOSHIBA-TR200" -> "TOSHIBA-TR515"
+OK   disk 0: 3 DEVICEMAP value(s) changed (SerialNumber/Identifier/InquiryData)
+     disk 0: serial "98TB7533K4FP" -> "52VE8481H0EM" (kernel IOCTL hook)
+OK   disk 1: 1 PnP value(s) changed, model "XPG GAMMIX S70 BLADE" -> "XPG GAMMIX S30 BLADE"
+OK   disk 1: 4 DEVICEMAP value(s) changed (SerialNumber/Identifier/InquiryData)
+     disk 1: serial "0000_0000_0000_0000_707C_18B1_FEF5_25A5." -> "EE64_8CA7_31C1_9B4C_2020_C9F3_E3CE_BA2F." (kernel IOCTL hook)
+DBG  storage: blanket hr=0x00000000
+DBG  storage: put hr=0x00000000
+DBG  storage: exec hr=0x00000000
+OK   disk: storage cache refreshed; Get-PhysicalDisk now reads the hook
+OK   disk: cached identity patched in kernel RAM (4 run(s), 512 range(s), 16070256 bytes)
+     disk: 125 cached run(s) left untouched (read-only page or unverified pool owner)
+OK   disk: kernel hook armed; IOCTL_STORAGE_QUERY_PROPERTY, WMI and SetupAPI now agree on the replacement identity
+OK   firmware: mssmbios cache updated (27 field(s))
+OK   firmware: kernel table patched (27 field(s), hits=27)
+OK   firmware: physical table and kernel cache patched; GetSystemFirmwareTable returns the replacement identity
+OK   bios-registry: BIOSVersion -> "2.U7"
+OK   bios-registry: BIOSReleaseDate -> "09/18/2023"
+OK   bios-registry: SystemProductName -> "MS-5C47"
+OK   bios-registry: SystemVersion -> "8.4"
+OK   bios-registry: SystemSKU -> "RPLFJBLXVRAWQXFWPRPWJN"
+OK   bios-registry: SystemFamily -> "ASRTYGVPBDGNRXCTZYRRMA"
+OK   bios-registry: BaseBoardProduct -> "B348M PRO-VDH (MS-8C63)"
+OK   bios-registry: BaseBoardVersion -> "0.5"
+OK   bios-registry: SystemBiosVersion -> "2.U7"
+OK   nic Realtek PCIe GbE Family Controller: 345A6057B207 -> 345A60076636
+OK   nic: 1 adapter(s) changed
+OK   monitor: 3 EDID block(s) replaced
+OK   winid: MachineGuid -> aedea87b-aba3-43ab-a0c2-575b5730bed5
+OK   winid: SQM MachineId -> {AEDEA87B-ABA3-43AB-A0C2-575B5730BED5}
+OK   winid: ProductId -> 00330-63840-80869-AA731
+OK   volume C: serial 07B8F0E3 -> 0CC4A39B (on-disk; active at next mount)
+DBG  tpm: device absent; no cached quote/attestation value
+     tpm: device absent (disabled in firmware) - skipping
+     efi: OfflineUniqueIDRandomSeed is absent (EAC has not provisioned it); nothing to rewrite
+DBG  boot: kernel read returned through no detour (jump not taken)
+     boot: rewrite self-test hits=1 off=72 n=256 named=0 guid=1 armed=1 old_set=1 -> 2C33992EFA7A40AA
+OK   boot: Boot0000 GPT GUID 2C33992EFA7A40AA... (detour armed, hooks=2, hits=0, read user=1 kernel=1)
+OK   acpi: 4 table header(s) rewritten, checksums valid
+DBG  acpi: detours export(armed=1 stage 0xB0) ntcls4c(armed=1 stage 0xB0)
+WARN acpi: cached copies not found (stage 0x74, scanned=0 allocs=0)
+OK   acpi: GetSystemFirmwareTable now returns the new ids (the API copy matches the patched tables)
+     acpi: API detour verified in-kernel (NtQuerySystemInformation already returns the new ids)
+OK   acpi: API copy rewritten for 4/4 table(s)
+DBG  gpu-uuid: sweep detail img(ch=1 stage=0xC2 hits=0 bytes=114548736) pool(ch=1 stage=0x74 hits=0 bytes=0 ranges=0 skip=0 ro_write=0)
+DBG  gpu-uuid: sweep detail img(ch=1 stage=0xC2 hits=0 bytes=114548736) pool(ch=1 stage=0x74 hits=0 bytes=0 ranges=0 skip=0 ro_write=0)
+WARN gpu-uuid: UUID not present in nvlddmkm image or pool (stage 0x74, hits=0 scanned=114548736 ranges=0); vector left unspoofed
+OK   extra: HwProfileGuid -> eac6309e-e303-4d73-9347-d94407729e4d
+OK   extra: BuildGUID -> f2f12c6f-887b-4301-9c1d-553ce27f6509
+OK   extra: SusClientId -> eb91bcf9-f3c5-4807-8a2d-aa1f8a3f02f2
+OK   extra: SusClientIdValidation rotated
+OK   extra: SystemInformation\BIOSVersion -> "2.U7"
+OK   extra: SystemInformation\BIOSReleaseDate -> "09/18/2023"
+OK   extra: SystemInformation\SystemProductName -> "MS-5C47"
+OK   extra: ComputerHardwareId -> {6a8aae78-8144-499b-bcdd-58d89c7d739e}
+OK   extra: ComputerHardwareIds -> 10 new GUIDs
+OK   extra: HardwareConfig\Current\SystemProductName -> "MS-5C47"
+OK   extra: HardwareConfig\Current\SystemVersion -> "8.4"
+OK   extra: HardwareConfig\Current\SystemSKU -> "RPLFJBLXVRAWQXFWPRPWJN"
+OK   extra: HardwareConfig\Current\SystemFamily -> "ASRTYGVPBDGNRXCTZYRRMA"
+OK   extra: HardwareConfig\Current\BaseBoardProduct -> "B348M PRO-VDH (MS-8C63)"
+OK   extra: HardwareConfig\Current\BIOSVersion -> "2.U7"
+OK   extra: HardwareConfig\Current\BIOSReleaseDate -> "09/18/2023"
+OK   extra: HardwareConfig\Current\SystemBiosVersion [1] -> "2.U7"
+OK   extra: HardwareConfig\Current\ComputerIds\{1356e9d0-4430-5593-bcf5-b13fd92a2e59} rewritten
+OK   extra: HardwareConfig\Current\ComputerIds\{23dccf07-98d5-55b3-9306-cce51d229e77} rewritten
+OK   extra: HardwareConfig\Current\ComputerIds\{20e99c3c-4098-546b-93d3-9f4ac3ae8f8a} rewritten
+OK   extra: HardwareConfig\Current\ComputerIds\{145ba01f-4c60-5852-94c3-eeaeb815a4e8} rewritten
+OK   extra: HardwareConfig\Current\ComputerIds\{b5011d69-e978-5e7b-a27b-8eda48c135fa} rewritten
+OK   extra: HardwareConfig\Current\ComputerIds\{15e81670-2eca-50f0-822b-545bf16a4c53} rewritten
+OK   extra: HardwareConfig\Current\ComputerIds\{5f8c4b23-3d0d-569a-bba2-8411ad84f480} rewritten
+OK   extra: HardwareConfig\Current\ComputerIds\{e821e0e2-e11a-5e94-bf5d-ffe53c5e5048} rewritten
+OK   extra: HardwareConfig\Current\ComputerIds\{763302fd-6fca-53f7-97d2-ece0fe5f0b9d} rewritten
+OK   extra: HardwareConfig\Current\ComputerIds\{496c0b6d-4c81-59fa-96c1-2205736c4946} rewritten
+OK   extra: HardwareConfig\Current\ComputerIds\{bc32028f-2cb0-5891-a942-e011578a156b} rewritten
+OK   extra: HardwareConfig\profile\SystemManufacturer -> "Micro-Star International Co., Ltd."
+OK   extra: HardwareConfig\profile\SystemProductName -> "MS-5C47"
+OK   extra: HardwareConfig\profile\SystemVersion -> "8.4"
+OK   extra: HardwareConfig\profile\SystemSKU -> "RPLFJBLXVRAWQXFWPRPWJN"
+OK   extra: HardwareConfig\profile\SystemFamily -> "ASRTYGVPBDGNRXCTZYRRMA"
+OK   extra: HardwareConfig\profile\BaseBoardManufacturer -> "Micro-Star International Co., Ltd."
+OK   extra: HardwareConfig\profile\BaseBoardProduct -> "B348M PRO-VDH (MS-8C63)"
+OK   extra: HardwareConfig\profile\BIOSVendor -> "American Megatrends International, LLC."
+OK   extra: HardwareConfig\profile\BIOSVersion -> "2.U7"
+OK   extra: HardwareConfig\profile\BIOSReleaseDate -> "09/18/2023"
+OK   extra: HardwareConfig\profile\SystemBiosVersion [1] -> "2.U7"
+OK   extra: HardwareConfig\profile\ComputerIds\{c377b61f-5d40-5240-b50a-7eee978d746b} rewritten
+OK   extra: HardwareConfig\profile\ComputerIds\{902a3cfe-db5b-55d4-922b-4f84e39a6989} rewritten
+OK   extra: HardwareConfig\profile\ComputerIds\{2cc08ee6-da0a-5ac0-8967-28b441a1bca6} rewritten
+OK   extra: HardwareConfig\profile\ComputerIds\{86c56ed9-7e24-5d39-882f-956bb3844adb} rewritten
+OK   extra: HardwareConfig\profile\ComputerIds\{5c37b92e-b1e4-5588-88b4-764a00539bc1} rewritten
+OK   extra: HardwareConfig\profile\ComputerIds\{43f01d3c-afc3-5f70-b0d7-f33e10f63d38} rewritten
+OK   extra: HardwareConfig\profile\ComputerIds\{3bbedb2d-2c81-511e-a271-ac0e2ee89152} rewritten
+OK   extra: HardwareConfig\profile\ComputerIds\{85901b68-3535-52e2-8bc2-e0bcf902a095} rewritten
+OK   extra: HardwareConfig\profile\ComputerIds\{43e54f95-550c-5e1f-a04f-ff555e5013b4} rewritten
+OK   extra: HardwareConfig\profile\ComputerIds\{8b72b66c-6786-5948-8706-a2f28f3314bd} rewritten
+OK   extra: HardwareConfig\profile\ComputerIds\{76ae82f3-6e64-5e37-865e-aa31a2f10d8b} rewritten
+OK   extra: HardwareConfig\profile\ComputerIds\{1b3dc956-d16c-514e-87a0-8c74a096db62} rewritten
+OK   extra: HardwareConfig\profile\ComputerIds\{7fbc5de5-d280-5d62-8741-11013abaeab2} rewritten
+     extra: stealth - ProcessorNameString mirror skipped (it would disagree with CPUID)
+OK   hostname: "LAPTOP-499295" -> "LAPTOP-989370"
+WARN hostname: REBOOT REQUIRED for full effect
+OK   wmi: restarted 3 provider host(s)
+     consistency: registry view vs raw hardware
+OK   consistency: SMBIOS cache matches raw firmware
+OK   consistency: CPU name matches CPUID
+OK   consistency: DEVICEMAP inquiry mirror matches the spoofed identity
+OK   consistency: WMI identity matches firmware (11 field(s))
+OK   consistency: 0 mismatch(es) - registry and hardware agree
+OK   apply: done
+apply_exit=0 
+==== stat ==== 
+     disk: armed=1 calls=82 queries=32 planted=32 patches=30 ok=11 pending=18 errors=3 completions=32 pdo=2
+     tpm: armed=0
+     space: hooked=1 calls=14 sysbuf=14 nosysbuf=0 patches=11 ok=14 err=0 planted=14 pending=0 completions=14
+     space code 0x00e71004: calls=1 outlen=4116 patched=0
+     space code 0x00e71804: calls=6 outlen=364 patched=0
+     space code 0x00e70008: calls=1 outlen=6928 patched=0
+     space code 0x00e70404: calls=1 outlen=4116 patched=0
+     space code 0x00e70408: calls=2 outlen=7216 patched=17
+     space code 0x00e7041c: calls=2 outlen=0 patched=0
+     space code 0x00e70004: calls=1 outlen=4116 patched=0
+==== diskcheck ==== 
+OK   diskcheck: 2 drive(s), 0 failure(s)
+check_exit=0 
+==== consistency ==== 
+     consistency: registry view vs raw hardware
+OK   consistency: SMBIOS cache matches raw firmware
+OK   consistency: CPU name matches CPUID
+OK   consistency: DEVICEMAP inquiry mirror matches the spoofed identity
+OK   consistency: WMI identity matches firmware (11 field(s))
+OK   consistency: 0 mismatch(es) - registry and hardware agree
+==== identity views ==== 
+
+
+DeviceId     : 0
+FriendlyName : TOSHIBA-TR515
+SerialNumber : 52VE8481H0EM
+UniqueId     : 52A99EA794F47ED3
+
+DeviceId     : 1
+FriendlyName : XPG GAMMIX S30 BLADE
+SerialNumber : EE64_8CA7_31C1_9B4C_2020_C9F3_E3CE_BA2F.
+UniqueId     : eui.EE648CA731C19B4C2020C9F3E3CEBA2F
+
+
+
+
+
+Number       : 0
+FriendlyName : TOSHIBA-TR515
+SerialNumber : 52VE8481H0EM
+UniqueId     : 52A99EA794F47ED3
+
+Number       : 1
+FriendlyName : XPG GAMMIX S30 BLADE
+SerialNumber : EE64_8CA7_31C1_9B4C_2020_C9F3_E3CE_BA2F.
+UniqueId     : eui.EE648CA731C19B4C2020C9F3E3CEBA2F
+
+
+
+
+
+DeviceID     : \\.\PHYSICALDRIVE1
+Model        : XPG GAMMIX S30 BLADE
+SerialNumber : EE64_8CA7_31C1_9B4C_2020_C9F3_E3CE_BA2F.
+
+DeviceID     : \\.\PHYSICALDRIVE0
+Model        : TOSHIBA-TR515
+SerialNumber : 52VE8481H0EM
+
+
+
+==== preflight (resident override) ==== 
+     preflight: vectors 0xf3eef (kernel)
+OK   drivers: no staged or known-conflict kernel driver
+     preflight: kernel disk calls=187 queries=84 patches=70 armed=1 tpm=0
+OK   preflight: disk descriptor hook is armed
+OK   disk: SPOOFED=9 ORIGINAL=0 CHANGED=0
+OK   firmware: SPOOFED=1 ORIGINAL=0 CHANGED=0
+OK   bios-registry: SPOOFED=9 ORIGINAL=0 CHANGED=0
+OK   nic: SPOOFED=1 ORIGINAL=0 CHANGED=0
+OK   monitor: SPOOFED=6 ORIGINAL=0 CHANGED=0
+OK   winid: SPOOFED=5 ORIGINAL=0 CHANGED=0
+WARN volume C: mounted serial 07B8F0E3 != on-disk 0CC4A39B; reboot required
+WARN volume: SPOOFED=1 ORIGINAL=0 CHANGED=0 UNREADABLE=0 PENDING=1
+     tpm: absent (disabled in firmware) - skipped
+OK   extra: SPOOFED=52 ORIGINAL=0 CHANGED=0
+WARN traces: HKCU PlayerPrefs still present
+WARN traces: RESIDUAL=1
+OK   gameids: RESIDUAL=0
+OK   hostname: SPOOFED=3 ORIGINAL=0 CHANGED=0
+WARN hostname: active "LAPTOP-499295" != configured "LAPTOP-989370"; reboot required
+     efi: seed absent (EAC has not provisioned it) - skipped
+DBG  boot: probe hooks=2 nt(stage=0xA0 calls=2 patches=1) ex(stage=0xA0 calls=1 patches=1) nt_rva=009E4120
+OK   boot: SPOOFED (Boot0000 GUID, hits=1)
+OK   acpi: SPOOFED=4 ORIGINAL/CHANGED=0 ABSENT=2
+     gpu-uuid: no adapter UUID - skipped
+OK   preflight: Unity deviceUniqueIdentifier differs from the pre-apply id
+     residual: identifiers that remain hardware-derived
+WARN residual: firmware BIOS vendor="American Megatrends International, LLC." version="2.U7" date="09/18/2023"
+WARN residual: firmware system mfr="Micro-Star International Co., Ltd." product="MS-5C47" serial="LYWSEQAFVBFSCLUVBJJMHB" uuid="6BF7C398-FF0B-7A42-BE0B-6891AA658EAF"
+WARN residual: firmware board mfr="Micro-Star International Co., Ltd." product="B348M PRO-VDH (MS-8C63)" serial="BHMMXHDLRWRSLWHBSWVDVV"
+     residual: mssmbios cache identity matches firmware (Windows may blank placeholders)
+WARN residual: \\.\PhysicalDrive0 model="TOSHIBA-TR515" rev="DUWX92.6" serial="52VE8481H0EM" (IOCTL_STORAGE_QUERY_PROPERTY)
+WARN residual: \\.\PhysicalDrive1 model="XPG GAMMIX S30 BLADE" rev="1.0.X.F0" serial="EE64_8CA7_31C1_9B4C_2020_C9F3_E3CE_BA2F." (IOCTL_STORAGE_QUERY_PROPERTY)
+WARN residual: CPUID vendor="AuthenticAMD" brand="AMD Ryzen 7 5700X 8-Core Processor             " registry name="AMD Ryzen 7 5700X 8-Core Processor             " identifier="AMD64 Family 25 Model 33 Stepping 2"
+     residual: report complete (read-only)
+     consistency: registry view vs raw hardware
+OK   consistency: SMBIOS cache matches raw firmware
+OK   consistency: CPU name matches CPUID
+OK   consistency: DEVICEMAP inquiry mirror matches the spoofed identity
+OK   consistency: WMI identity matches firmware (11 field(s))
+OK   consistency: 0 mismatch(es) - registry and hardware agree
+ERR  preflight: NOT READY (3 problem(s)) - do not launch the game
+preflight_exit=1 
+==== final status ==== 
+     admin: yes
+OK   driver: kernel image loaded and hidden (protocol 0x0001000b)
+     driver: disk armed=1 tpm armed=0 calls=191 queries=88 patches=82
+WARN module: staged ~1adea6c1.sys is still mapped; run `park` or Restart (Fast Startup preserves the kernel across Shutdown, so a power cycle will not clear it) before launching
+OK   drivers: no staged or known-conflict kernel driver
+     journals: disk=1 firmware=1 biosreg=1 nic=1 gpu=0 monitor=1 winid=1 volume=1 tpm=0 extra=1 hostname=1 gpt=0 pnp=0 efi=0 boot=1 acpi=1 gpu-uuid=0
+recover_done 

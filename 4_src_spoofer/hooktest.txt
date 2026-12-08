@@ -1,0 +1,100 @@
+==== hook test 08.12.2026 18:01:24,86 ==== 
+==== restore any prior state ==== 
+     restore: disk kernel hook disarmed
+     restore: tpm kernel hook disarmed
+     restore: boot detour disarmed
+OK   restore: done
+restore_exit=0 
+     admin: yes
+OK   driver: kernel image loaded and hidden (protocol 0x0001000b)
+     driver: disk armed=0 tpm armed=0 calls=0 queries=0 patches=0
+WARN module: staged ~dfabc9c8.sys is still mapped; run `park` or Restart (Fast Startup preserves the kernel across Shutdown, so a power cycle will not clear it) before launching
+OK   drivers: no staged or known-conflict kernel driver
+     journals: disk=0 firmware=0 biosreg=0 nic=0 gpu=0 monitor=0 winid=0 volume=0 tpm=0 extra=0 hostname=0 gpt=0 pnp=0 efi=0 boot=0 acpi=0 gpu-uuid=0
+==== arm disk hook only (no pool sweep) ==== 
+OK   apply: identity seed rotated; the next fake identity is new
+     driver: channel already answers
+     apply: disk=1 firmware=0 biosreg=0 nic=0 gpu=0 monitor=0 winid=0 volume=0 tpm=0 extra=0 traces=0 gameids=0 hostname=0 gpt=0 pnp=0 efi=0 boot=1 acpi=1 gpu-uuid=1 (kernel)
+     disk: kernel hook disarmed (0 rule(s), hits=0)
+DBG  disk \\.\PhysicalDrive0: bus=11 model="TOSHIBA-TR200" rev="SBFA13.1" serial="98TB7533K4FP"
+DBG  disk \\.\PhysicalDrive0: NAA 58CE38CE00EE673C
+DBG  disk \\.\PhysicalDrive0: ATA serial="98TB7533K4FP" fw="SBFA13.1" model="TOSHIBA-TR200" WWID=CE58EC38EE003C67
+DBG  disk \\.\PhysicalDrive0: VPD 0x80 "98TB7533K4FP"
+DBG  disk \\.\PhysicalDrive1: bus=17 model="XPG GAMMIX S70 BLADE" rev="3.2.J.M3" serial="0000_0000_0000_0000_707C_18B1_FEF5_25A5."
+DBG  disk \\.\PhysicalDrive1: StorageDeviceId eui.0000000000000000707C18B1FEF525A5
+DBG  disk \\.\PhysicalDrive1: NVMe controller SN="2Q032LAA6ETT        " MN="XPG GAMMIX S70 BLADE                    " FR="3.2.J.M3"
+DBG  disk \\.\PhysicalDrive1: NVMe namespace 1 NGUID=0000000000000000707C18B1FEF525A5 EUI64=707C181D03012BF1
+DBG  disk \\.\PhysicalDrive1: VPD 0x80 "0000_0000_0000_0000_707C_18B1_FEF5_25A5."
+OK   disk: 2 physical drive(s)
+OK   disk: kernel hook armed (2 rule(s), hits=0)
+OK   disk 0: 1 PnP value(s) changed, model "TOSHIBA-TR200" -> "TOSHIBA-TR811"
+OK   disk 0: 3 DEVICEMAP value(s) changed (SerialNumber/Identifier/InquiryData)
+     disk 0: serial "98TB7533K4FP" -> "00JR6291J3VN" (kernel IOCTL hook)
+OK   disk 1: 1 PnP value(s) changed, model "XPG GAMMIX S70 BLADE" -> "XPG GAMMIX S66 BLADE"
+OK   disk 1: 4 DEVICEMAP value(s) changed (SerialNumber/Identifier/InquiryData)
+     disk 1: serial "0000_0000_0000_0000_707C_18B1_FEF5_25A5." -> "AD84_1076_6DB0_3C13_F16C_0BD4_93D4_E1D2." (kernel IOCTL hook)
+DBG  storage: blanket hr=0x00000000
+DBG  storage: put hr=0x00000000
+DBG  storage: exec hr=0x00000000
+OK   disk: storage cache refreshed; Get-PhysicalDisk now reads the hook
+OK   disk: kernel hook armed; IOCTL_STORAGE_QUERY_PROPERTY, WMI and SetupAPI now agree on the replacement identity
+     gpu-uuid: skipped by --no-gpu-uuid
+OK   wmi: restarted 1 provider host(s)
+     consistency: registry view vs raw hardware
+OK   consistency: SMBIOS cache matches raw firmware
+OK   consistency: CPU name matches CPUID
+OK   consistency: DEVICEMAP inquiry mirror matches the spoofed identity
+OK   consistency: WMI identity matches firmware (11 field(s))
+OK   consistency: 0 mismatch(es) - registry and hardware agree
+OK   apply: done
+apply_exit=0 
+     disk: armed=1 calls=51 queries=20 planted=20 patches=12 ok=11 pending=6 errors=3 completions=20 pdo=2
+     tpm: armed=0
+     space: hooked=1 calls=14 sysbuf=14 nosysbuf=0 patches=11 ok=14 err=0 planted=14 pending=0 completions=14
+     space code 0x00e71004: calls=1 outlen=4116 patched=0
+     space code 0x00e71804: calls=6 outlen=364 patched=0
+     space code 0x00e70008: calls=1 outlen=6928 patched=0
+     space code 0x00e70404: calls=1 outlen=4116 patched=0
+     space code 0x00e70408: calls=2 outlen=7216 patched=17
+     space code 0x00e7041c: calls=2 outlen=0 patched=0
+     space code 0x00e70004: calls=1 outlen=4116 patched=0
+==== diskcheck with the hook armed ==== 
+OK   diskcheck: 2 drive(s), 0 failure(s)
+check_exit=0 
+==== volume-forwarded queries (probe has a 20s kill guard) ==== 
+==== \\.\C:
+\\.\C:                 prop=0  got=396
+   bus=17 vendor="" product="XPG GAMMIX S66 BLADE" rev="5.5.E.W4" serial="AD84_1076_6DB0_3C13_F16C_0BD4_93D4_E1D2."
+==== diskcheck after the volume queries ==== 
+OK   diskcheck: 2 drive(s), 0 failure(s)
+check2_exit=0 
+     disk: armed=1 calls=124 queries=69 planted=69 patches=57 ok=18 pending=26 errors=25 completions=69 pdo=2
+     tpm: armed=0
+     space: hooked=1 calls=14 sysbuf=14 nosysbuf=0 patches=11 ok=14 err=0 planted=14 pending=0 completions=14
+     space code 0x00e71004: calls=1 outlen=4116 patched=0
+     space code 0x00e71804: calls=6 outlen=364 patched=0
+     space code 0x00e70008: calls=1 outlen=6928 patched=0
+     space code 0x00e70404: calls=1 outlen=4116 patched=0
+     space code 0x00e70408: calls=2 outlen=7216 patched=17
+     space code 0x00e7041c: calls=2 outlen=0 patched=0
+     space code 0x00e70004: calls=1 outlen=4116 patched=0
+==== restore / disarm ==== 
+     restore: disk kernel hook disarmed
+     restore: tpm kernel hook disarmed
+     restore: boot detour disarmed
+     disk: kernel hook disarmed (0 rule(s), hits=57)
+OK   disk: cached identity restored in kernel RAM (0 run(s), 610 range(s))
+OK   disk: restored 9 registry value(s), drift=0
+DBG  storage: blanket hr=0x00000000
+DBG  storage: put hr=0x00000000
+DBG  storage: exec hr=0x00000000
+OK   disk: storage cache refreshed; Get-PhysicalDisk is real again
+OK   restore: done
+restore2_exit=0 
+     admin: yes
+OK   driver: kernel image loaded and hidden (protocol 0x0001000b)
+     driver: disk armed=0 tpm armed=0 calls=124 queries=69 patches=57
+WARN module: staged ~dfabc9c8.sys is still mapped; run `park` or Restart (Fast Startup preserves the kernel across Shutdown, so a power cycle will not clear it) before launching
+OK   drivers: no staged or known-conflict kernel driver
+     journals: disk=0 firmware=0 biosreg=0 nic=0 gpu=0 monitor=0 winid=0 volume=0 tpm=0 extra=0 hostname=0 gpt=0 pnp=0 efi=0 boot=0 acpi=0 gpu-uuid=0
+hooktest_done 

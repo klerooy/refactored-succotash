@@ -1,0 +1,9 @@
+[1/5] kernel exports
+wrote ntoskrnl.def with 3360 exports
+   Создается библиотека ntoskrnl.lib и объект ntoskrnl.exp
+[2/5] compile
+spoof_drv.c
+[3/5] link
+[4/5] verify imports
+[5/5] stage for the embedded build
+BUILD_OK > spoof_drv.sys

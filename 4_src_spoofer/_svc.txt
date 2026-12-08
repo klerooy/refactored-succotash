@@ -1,0 +1,11 @@
+
+Имя_службы: StorSvc 
+        Тип                : 10  WIN32_OWN_PROCESS  
+        Состояние          : 2  START_PENDING 
+                                (NOT_STOPPABLE, NOT_PAUSABLE, IGNORES_SHUTDOWN)
+        Код_выхода_Win32   : 0  (0x0)
+        Код_выхода_службы  : 0  (0x0)
+        Контрольная_точка  : 0x0
+        Ожидание           : 0x7d0
+        ID_процесса        : 19108
+        Флаги              : 

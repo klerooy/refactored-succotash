@@ -1,0 +1,47 @@
+==== discover3 start ==== 
+
+
+DeviceId     : 0
+SerialNumber : 25PF8096U7CR
+UniqueId     : 58CE38CE00EE673C
+
+DeviceId     : 1
+SerialNumber : 5E7E_A341_347A_6062_50D9_0058_FC66_A270.
+UniqueId     : eui.0000000000000000707C18B1FEF525A5
+
+
+
+==== Discover level 3 ==== 
+level=3 ret=0
+
+DeviceId UniqueId                            
+-------- --------                            
+0        58CE38CE00EE673C                    
+1        eui.0000000000000000707C18B1FEF525A5
+
+
+
+level=2 ret=0
+
+DeviceId UniqueId                            
+-------- --------                            
+0        58CE38CE00EE673C                    
+1        eui.0000000000000000707C18B1FEF525A5
+
+
+
+==== Update-StorageProviderCache Level3 ==== 
+ok
+
+
+DeviceId     : 0
+SerialNumber : 25PF8096U7CR
+UniqueId     : 58CE38CE00EE673C
+
+DeviceId     : 1
+SerialNumber : 5E7E_A341_347A_6062_50D9_0058_FC66_A270.
+UniqueId     : eui.0000000000000000707C18B1FEF525A5
+
+
+
+discover3_done 

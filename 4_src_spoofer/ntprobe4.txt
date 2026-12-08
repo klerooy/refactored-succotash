@@ -1,0 +1,15 @@
+top decode runs (all sections):
+  run=643 rva=0015BABC in .edata
+
+descriptor pointers to 0015BABC:
+  none found in raw writable data
+
+table=0015BABC
+ssn=0x16e ent=03820381 fn=004DDAF4 sec=.text
+  body: 05 74 35 8B 05 53 A1 AE 00 48 8D 4C 24 78 4C 8B 8C 24 80 00 00 00 48 8B D3 44 8B 05 38 85 AE 00
+ssn=0x36 ent=01120111 fn=0026DACD sec=.text
+  body: 89 04 24 48 8D 15 E9 35 D9 FF 41 B9 03 00 00 00 49 03 EB 48 89 54 24 10 4C 89 4C 24 18 8D 71 C4
+ssn=0x17 ent=00D400D3 fn=0022FAC9 sec=.text
+  body: 07 01 00 00 41 B8 00 00 00 80 49 8D 53 18 48 8B CF E8 91 01 00 00 48 8B D8 48 85 ED 0F 85 D6 00
+ssn=0x7 ent=00B400B3 fn=0020FAC7 sec=.text
+  body: B0 00 00 00 8B C3 66 0F 38 82 84 24 A8 00 00 00 0F 01 3A 4D 2B C4 4C 89 84 24 88 00 00 00 75 96

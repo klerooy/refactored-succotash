@@ -1,0 +1,22 @@
+     diskprobe: read-only capture of descriptor, StorageDeviceId, NVMe Identify, ATA IDENTIFY and SCSI VPD 0x80/0x83
+DBG  disk \\.\PhysicalDrive0: bus=11 model="TOSHIBA-TR178" rev="CEAK69.0" serial="71GJ3910V0SQ"
+DBG  disk \\.\PhysicalDrive0: NAA 50FFC24C00CACD38
+DBG  disk \\.\PhysicalDrive0: ATA serial="98TB7533K4FP" fw="SBFA13.1" model="TOSHIBA-TR200" WWID=CE58EC38EE003C67
+DBG  disk \\.\PhysicalDrive0: VPD 0x80 "98TB7533K4FP"
+     \\.\PhysicalDrive0: bus=11
+       descriptor serial="71GJ3910V0SQ" model="TOSHIBA-TR178" rev="CEAK69.0"
+       ATA IDENTIFY serial="98TB7533K4FP" fw="SBFA13.1" model="TOSHIBA-TR200" WWID=CE58EC38EE003C67
+       NAA=50FFC24C00CACD38
+       VPD 0x80="98TB7533K4FP"
+DBG  disk \\.\PhysicalDrive1: bus=17 model="XPG GAMMIX S70 BLADE" rev="3.2.J.M3" serial="2B3B_C46C_B928_941E_4DA2_2D94_153B_A124."
+DBG  disk \\.\PhysicalDrive1: StorageDeviceId eui.2B3BC46CB928941E4DA22D94153BA124
+DBG  disk \\.\PhysicalDrive1: NVMe controller SN="2Q032LAA6ETT        " MN="XPG GAMMIX S70 BLADE                    " FR="3.2.J.M3"
+DBG  disk \\.\PhysicalDrive1: NVMe namespace 1 NGUID=2B3BC46CB928941E4DA22D94153BA124 EUI64=707C181D03012BF1
+DBG  disk \\.\PhysicalDrive1: VPD 0x80 "2B3B_C46C_B928_941E_4DA2_2D94_153B_A124."
+     \\.\PhysicalDrive1: bus=17
+       descriptor serial="2B3B_C46C_B928_941E_4DA2_2D94_153B_A124." model="XPG GAMMIX S70 BLADE" rev="3.2.J.M3"
+       NVMe Identify Controller SN="2Q032LAA6ETT" MN="XPG GAMMIX S70 BLADE" FR="3.2.J.M3"
+       NGUID=2B3BC46CB928941E4DA22D94153BA124
+       EUI64=707C181D03012BF1
+       NGUID text=2B3B_C46C_B928_941E_4DA2_2D94_153B_A124
+       VPD 0x80="2B3B_C46C_B928_941E_4DA2_2D94_153B_A124."

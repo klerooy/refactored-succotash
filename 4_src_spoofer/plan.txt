@@ -1,0 +1,34 @@
+     \\.\PhysicalDrive0: bus=11
+       serial "98TB7533K4FP" -> "72SZ9861D1LV"
+       model  "TOSHIBA-TR200" -> "TOSHIBA-TR140"
+       rev    "SBFA13.1" -> "PVHL20.1"
+       NAA    58CE38CE00EE673C -> 59553196CBC8520F
+       vectors=8
+         vec[0] tag=2 len=20
+         vec[1] tag=2 len=8
+         vec[2] tag=2 len=40
+         vec[3] tag=2 len=8
+         vec[4] tag=6 len=8
+         vec[5] tag=7 len=12
+         vec[6] tag=8 len=16
+         vec[7] tag=8 len=16
+     \\.\PhysicalDrive1: bus=17
+       serial "0000_0000_0000_0000_707C_18B1_FEF5_25A5." -> "18F8_D62B_8E57_E33F_341E_522B_CA64_4689."
+       model  "XPG GAMMIX S70 BLADE" -> "XPG GAMMIX S59 BLADE"
+       rev    "3.2.J.M3" -> "6.8.N.B2"
+       NGUID  0000_0000_0000_0000_707C_18B1_FEF5_25A5 -> 18F8_D62B_8E57_E33F_341E_522B_CA64_4689
+       EUI64  707C181D03012BF1 -> 0EF601C6F776D89F
+       vectors=12
+         vec[0] tag=3 len=20
+         vec[1] tag=3 len=40
+         vec[2] tag=3 len=8
+         vec[3] tag=4 len=16
+         vec[4] tag=5 len=8
+         vec[5] tag=7 len=40
+         vec[6] tag=8 len=32
+         vec[7] tag=8 len=32
+         vec[8] tag=8 len=39
+         vec[9] tag=8 len=39
+         vec[10] tag=8 len=36
+         vec[11] tag=8 len=36
+OK   diskplan: 2 rule(s) ready

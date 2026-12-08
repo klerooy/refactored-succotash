@@ -1,0 +1,111 @@
+
+==== C17: read-only scan of the new surfaces ====
+     boot: Boot0000 GPT partition GUID 85F3BD4FEB86C346...
+     acpi: DSDT ALASKA/A M I .. (29215 bytes)
+     acpi: APIC ALASKA/A M I .. (350 bytes)
+     acpi: HPET ALASKA/A M I... (56 bytes)
+     acpi: IVRS AMD  ./AmdTable (208 bytes)
+     gpu-uuid: GPU-f37a7da9-d1c4-7265-64fe-0109f382968a
+
+==== C18: Boot0000 GUID before apply ====
+     boot: Boot0000 GPT partition GUID 85F3BD4FEB86C346...
+
+==== C19: targeted apply - boot + acpi + gpu-uuid only ====
+OK   restore: done
+OK   driver: PSKD64 answers; attempting the load through it
+OK   driver: kernel image loaded and hidden (protocol 0x0001000b)
+     apply: disk=0 firmware=0 biosreg=0 nic=0 gpu=0 monitor=0 winid=0 volume=0 tpm=0 extra=0 traces=0 gameids=0 hostname=0 gpt=0 pnp=0 efi=0 boot=1 acpi=1 gpu-uuid=1 (kernel)
+DBG  boot: kernel read returned through no detour (jump not taken)
+     boot: rewrite self-test hits=1 off=72 n=256 named=0 guid=1 armed=1 old_set=1 -> 8C723E8BF6C54166
+OK   boot: Boot0000 GPT GUID 8C723E8BF6C54166... (detour armed, hooks=2, hits=0, read user=1 kernel=1)
+OK   acpi: 4 table header(s) rewritten, checksums valid
+DBG  acpi: detours export(armed=1 stage 0xB0) ntcls4c(armed=1 stage 0xB0)
+     acpi: cached table copies patched (hits=11, allocs=14175)
+OK   acpi: GetSystemFirmwareTable now returns the new ids (the API copy matches the patched tables)
+     acpi: API detour verified in-kernel (NtQuerySystemInformation already returns the new ids)
+OK   acpi: API copy rewritten for 4/4 table(s)
+OK   gpu-uuid: GPU-f37a7da9-d1c4-7265-64fe-0109f382968a -> GPU-036ede32-85d0-4a9d-972c-73dd85728867 (pool copies=4)
+     gpu-uuid: NVML now reports GPU-036ede32-85d0-4a9d-972c-73dd85728867
+OK   wmi: restarted 3 provider host(s)
+     consistency: registry view vs raw hardware
+OK   consistency: SMBIOS cache matches raw firmware
+OK   consistency: CPU name matches CPUID
+     consistency: DEVICEMAP check skipped (no disk journal)
+OK   consistency: WMI identity matches firmware (11 field(s))
+OK   consistency: 0 mismatch(es) - registry and hardware agree
+OK   apply: done
+
+C19: expect a "boot:" line with the detour armed, an "acpi:" line with
+     table headers rewritten plus "API detour verified in-kernel", and a
+     "gpu-uuid:" line with old -> new.
+     A "not installed"/"skipped" line is a FAIL for that vector
+     (0xA4 no export/signature, 0xA5 prologue, 0xA6 pool, 0xA7 rel32,
+     0xA8 the jump did not stick; ACPI: 0xB3 no hook, 0xB4 write failed).
+
+==== C20: verify the three vectors ====
+WARN disk: not applied (no journal)
+WARN firmware: not applied (no journal)
+     bios-registry: already in sync - skipped
+WARN nic: not applied (no journal)
+WARN monitor: not applied (no journal)
+WARN winid: not applied (no journal)
+WARN volume: not applied (no journal)
+     tpm: absent (disabled in firmware) - skipped
+     extra: no optional registry keys - skipped
+WARN traces: HKCU PlayerPrefs still present
+WARN traces: residual C:\Users\adm\AppData\Local\Temp\Kefir
+WARN traces: residual HKLM\Software\Wow6432Node\EasyAntiCheat_EOS
+WARN traces: residual HKLM\SYSTEM\CurrentControlSet\Services\EasyAntiCheat_EOS
+WARN traces: residual C:\Program Files (x86)\EasyAntiCheat_EOS
+WARN traces: RESIDUAL=5
+OK   gameids: RESIDUAL=0
+WARN hostname: not applied (no journal)
+     efi: seed absent (EAC has not provisioned it) - skipped
+DBG  boot: probe hooks=2 nt(stage=0xA0 calls=2 patches=1) ex(stage=0xA0 calls=1 patches=1) nt_rva=009E4120
+OK   boot: SPOOFED (Boot0000 GUID, hits=1)
+OK   acpi: SPOOFED=4 ORIGINAL/CHANGED=0 ABSENT=2
+OK   gpu-uuid: SPOOFED (GPU-036ede32-85d0-4a9d-972c-73dd85728867)
+
+C20: expect "boot: SPOOFED", "acpi: SPOOFED=n ORIGINAL/CHANGED=0",
+     "gpu-uuid: SPOOFED".
+
+==== C21: Boot0000 GUID after apply (detour view) ====
+     boot: Boot0000 GPT partition GUID 8C723E8BF6C54166...
+
+C21: must differ from the C18 value and stay 16 hex digits + "...".
+
+==== C22: ACPI OEM ids after apply ====
+     acpi: DSDT MSI_NB/MS-70032 (29215 bytes)
+     acpi: APIC MSI_NB/MS-70032 (350 bytes)
+     acpi: HPET MSI_NB/MS-70032 (56 bytes)
+     acpi: IVRS MSI_NB/MS-70032 (208 bytes)
+
+C22: every present table must show MSI_NB and an MS-7 table id, with no
+     "bad checksum".
+
+==== C23: restore the three volatile patches ====
+     restore: disk kernel hook disarmed
+     restore: tpm kernel hook disarmed
+     restore: boot detour disarmed
+OK   boot: detour removed
+OK   acpi: 4 table header(s) restored
+OK   gpu-uuid: 1 cached UUID copy set(s) restored
+OK   restore: done
+
+C23: expect "boot: detour removed", "acpi: ... restored" (or
+     "journal dropped" when no image was loaded) and no error line.
+
+==== C24: journals cleared ====
+     journals: disk=0 firmware=0 biosreg=0 nic=0 gpu=0 monitor=0 winid=0 volume=0 tpm=0 extra=0 hostname=0 gpt=0 pnp=0 efi=0 boot=0 acpi=0 gpu-uuid=0
+
+C24: boot=0 acpi=0 gpu-uuid=0.  Any 1 means restore failed; do not run
+     _play.bat until it is 0 (apply refuses a vector with a live journal).
+
+Next: _play.bat, then the C10 session on a fresh Steam account.
+test_exit=0 
+     admin: yes
+OK   driver: kernel image loaded and hidden (protocol 0x0001000b)
+     driver: disk armed=0 tpm armed=0 calls=0 queries=0 patches=0
+WARN module: staged ~3787635b.sys is still mapped; run `park` or Restart (Fast Startup preserves the kernel across Shutdown, so a power cycle will not clear it) before launching
+OK   drivers: no staged or known-conflict kernel driver
+     journals: disk=0 firmware=0 biosreg=0 nic=0 gpu=0 monitor=0 winid=0 volume=0 tpm=0 extra=0 hostname=0 gpt=0 pnp=0 efi=0 boot=0 acpi=0 gpu-uuid=0

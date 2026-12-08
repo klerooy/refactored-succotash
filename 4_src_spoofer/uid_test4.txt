@@ -1,0 +1,73 @@
+==== uid_test4 start ==== 
+==== A: before ==== 
+
+
+DeviceId        : 0
+FriendlyName    : TOSHIBA-TR732
+SerialNumber    : 40FG8495X5QM
+UniqueId        : 58CE38CE00EE673C
+FirmwareVersion : SBFA13.1
+
+DeviceId        : 1
+FriendlyName    : XPG GAMMIX S79 BLADE
+SerialNumber    : 33D0_7C84_230B_BECA_7B8D_F319_2DC8_E969.
+UniqueId        : eui.0000000000000000707C18B1FEF525A5
+FirmwareVersion : 3.2.J.M3
+
+
+
+==== B: restart spaces controller ==== 
+Служебная программа PnP (Майкрософт)
+
+Перезапуск устройства:         ROOT\spaceport\0000
+Необходимо перезагрузить систему для завершения операций конфигурации!
+
+restart_exit=3010 
+
+‚аҐ¬п ®¦Ё¤ ­Ёп 10 бҐЄ., ­ ¦¬ЁвҐ CTRL+C ¤«п ўле®¤  ... 9 8 7 6 5 4 3 2 1 0
+==== C: after controller restart ==== 
+
+
+Status  : OK
+Problem : CM_PROB_NONE
+
+
+
+
+
+DeviceId        : 0
+FriendlyName    : TOSHIBA-TR732
+SerialNumber    : 40FG8495X5QM
+UniqueId        : 58CE38CE00EE673C
+FirmwareVersion : SBFA13.1
+
+DeviceId        : 1
+FriendlyName    : XPG GAMMIX S79 BLADE
+SerialNumber    : 33D0_7C84_230B_BECA_7B8D_F319_2DC8_E969.
+UniqueId        : eui.0000000000000000707C18B1FEF525A5
+FirmwareVersion : 3.2.J.M3
+
+
+
+==== D: Discover(2) ==== 
+discover=0
+
+
+DeviceId        : 0
+FriendlyName    : TOSHIBA-TR732
+SerialNumber    : 40FG8495X5QM
+UniqueId        : 58CE38CE00EE673C
+FirmwareVersion : SBFA13.1
+
+DeviceId        : 1
+FriendlyName    : XPG GAMMIX S79 BLADE
+SerialNumber    : 33D0_7C84_230B_BECA_7B8D_F319_2DC8_E969.
+UniqueId        : eui.0000000000000000707C18B1FEF525A5
+FirmwareVersion : 3.2.J.M3
+
+
+
+==== E: stat ==== 
+     disk: armed=1 calls=3372 queries=1192 planted=1192 patches=327 ok=835 pending=296 errors=61 completions=1192 pdo=2
+     tpm: armed=0
+uid_test4_done 

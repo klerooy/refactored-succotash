@@ -1,0 +1,3 @@
+==== \\.\C:
+\\.\C:                 prop=0  got=396
+   bus=17 vendor="" product="XPG GAMMIX S66 BLADE" rev="5.5.E.W4" serial="AD84_1076_6DB0_3C13_F16C_0BD4_93D4_E1D2."

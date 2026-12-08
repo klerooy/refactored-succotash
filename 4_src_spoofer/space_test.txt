@@ -1,0 +1,171 @@
+==== space_test start (07.12.2026 18:38:12,05) ==== 
+==== step 0: status ==== 
+     admin: yes
+     driver: not loaded (run an elevated `apply` or `driver`; kernel is the default mode)
+OK   drivers: no staged or known-conflict kernel driver
+     journals: disk=0 firmware=0 biosreg=0 nic=0 gpu=0 monitor=0 winid=0 volume=0 tpm=0 extra=0 hostname=0 gpt=0 pnp=0
+==== step 1: restore (clean journals) ==== 
+OK   restore: done
+restore_exit=0 
+==== step 2: apply disk+space hook, no ram ==== 
+OK   apply: identity seed rotated; the next fake identity is new
+     driver: channel suffix negotiated (12 chars)
+     driver: image C:\Users\adm\Downloads\RobRunCheat-main\4_src_spoofer\res\spoof_drv.sys
+     driver: vehicle preference auto (first found C:\Users\adm\Downloads\RobRunCheat-main\4_src_spoofer\..\byovd\PSKD64.SYS)
+     driver: ci.dll @ 0xfffff80607860000 CiPolicy RVA 0x53000 (vsz 0x14)
+     driver: ntoskrnl @ 0xfffff80675400000
+     driver: borrowed C:\Users\adm\Downloads\RobRunCheat-main\4_src_spoofer\..\byovd\PSKD64.SYS started as pci4c7d9fcc
+OK   driver: PSKD64 answers; attempting the load through it
+     driver: image-validation callbacks -> zero-return thunk 0xfffff8067588dcf0 (DSE stays enabled)
+OK   driver: image-validation callbacks restored (DSE never off)
+OK   driver: kernel image loaded and hidden (protocol 0x0001000a)
+     apply: disk=1 firmware=0 biosreg=0 nic=0 gpu=0 monitor=0 winid=0 volume=0 tpm=0 extra=0 traces=0 gameids=0 hostname=0 (kernel)
+     disk: kernel hook disarmed (0 rule(s), hits=0)
+DBG  disk \\.\PhysicalDrive0: bus=11 model="TOSHIBA-TR200" rev="SBFA13.1" serial="98TB7533K4FP"
+DBG  disk \\.\PhysicalDrive0: NAA 58CE38CE00EE673C
+DBG  disk \\.\PhysicalDrive0: ATA serial="98TB7533K4FP" fw="SBFA13.1" model="TOSHIBA-TR200" WWID=CE58EC38EE003C67
+DBG  disk \\.\PhysicalDrive0: VPD 0x80 "98TB7533K4FP"
+DBG  disk \\.\PhysicalDrive1: bus=17 model="XPG GAMMIX S70 BLADE" rev="3.2.J.M3" serial="0000_0000_0000_0000_707C_18B1_FEF5_25A5."
+DBG  disk \\.\PhysicalDrive1: StorageDeviceId eui.0000000000000000707C18B1FEF525A5
+DBG  disk \\.\PhysicalDrive1: NVMe controller SN="2Q032LAA6ETT        " MN="XPG GAMMIX S70 BLADE                    " FR="3.2.J.M3"
+DBG  disk \\.\PhysicalDrive1: NVMe namespace 1 NGUID=0000000000000000707C18B1FEF525A5 EUI64=707C181D03012BF1
+DBG  disk \\.\PhysicalDrive1: VPD 0x80 "0000_0000_0000_0000_707C_18B1_FEF5_25A5."
+OK   disk: 2 physical drive(s)
+OK   disk: kernel hook armed (2 rule(s), hits=0)
+OK   disk 0: 1 PnP value(s) changed, model "TOSHIBA-TR200" -> "TOSHIBA-TR827"
+OK   disk 0: 3 DEVICEMAP value(s) changed (SerialNumber/Identifier/InquiryData)
+     disk 0: serial "98TB7533K4FP" -> "05PP1511X7EG" (kernel IOCTL hook)
+OK   disk 1: 1 PnP value(s) changed, model "XPG GAMMIX S70 BLADE" -> "XPG GAMMIX S32 BLADE"
+OK   disk 1: 4 DEVICEMAP value(s) changed (SerialNumber/Identifier/InquiryData)
+     disk 1: serial "0000_0000_0000_0000_707C_18B1_FEF5_25A5." -> "F627_7E9F_2C63_4DB3_5D69_A050_346C_F0EB." (kernel IOCTL hook)
+DBG  storage: blanket hr=0x00000000
+DBG  storage: put hr=0x00000000
+DBG  storage: exec hr=0x00000000
+OK   disk: storage cache refreshed; Get-PhysicalDisk now reads the hook
+OK   disk: kernel hook armed; IOCTL_STORAGE_QUERY_PROPERTY, WMI and SetupAPI now agree on the replacement identity
+OK   wmi: restarted 3 provider host(s)
+     consistency: registry view vs raw hardware
+OK   consistency: SMBIOS cache matches raw firmware
+OK   consistency: CPU name matches CPUID
+OK   consistency: DEVICEMAP inquiry mirror matches the spoofed identity
+OK   consistency: WMI identity matches firmware (11 field(s))
+OK   consistency: 0 mismatch(es) - registry and hardware agree
+OK   apply: done
+apply_exit=0 
+==== step 3: stat (disk + space counters) ==== 
+     disk: armed=1 calls=55 queries=24 planted=24 patches=12 ok=13 pending=8 errors=3 completions=24 pdo=2
+     tpm: armed=0
+     space: hooked=1 calls=16 sysbuf=16 nosysbuf=0 patches=11 ok=16 err=0 planted=16 pending=0 completions=16
+     space code 0x00e71804: calls=8 outlen=364 patched=0
+     space code 0x00e71004: calls=1 outlen=4116 patched=0
+     space code 0x00e70008: calls=1 outlen=6928 patched=0
+     space code 0x00e70404: calls=1 outlen=4116 patched=0
+     space code 0x00e70408: calls=2 outlen=7216 patched=16
+     space code 0x00e7041c: calls=2 outlen=0 patched=0
+     space code 0x00e70004: calls=1 outlen=4116 patched=0
+==== step 4: Get-PhysicalDisk ==== 
+
+
+DeviceId        : 0
+FriendlyName    : TOSHIBA-TR827
+SerialNumber    : 05PP1511X7EG
+UniqueId        : 53CC72ECE6854500
+UniqueIdFormat  : FCPH Name
+FirmwareVersion : XYMU59.3
+FruId           : 05PP1511X7EG
+
+DeviceId        : 1
+FriendlyName    : XPG GAMMIX S32 BLADE
+SerialNumber    : F627_7E9F_2C63_4DB3_5D69_A050_346C_F0EB.
+UniqueId        : eui.F6277E9F2C634DB35D69A050346CF0EB
+UniqueIdFormat  : SCSI Name String
+FirmwareVersion : 7.4.Y.C1
+FruId           : 2Q032LAA6ETT
+
+
+
+==== step 5: MSFT_PhysicalDisk ==== 
+
+
+DeviceId        : 0
+UniqueId        : 53CC72ECE6854500
+UniqueIdFormat  : 3
+FruId           : 05PP1511X7EG
+FirmwareVersion : XYMU59.3
+
+DeviceId        : 1
+UniqueId        : eui.F6277E9F2C634DB35D69A050346CF0EB
+UniqueIdFormat  : 8
+FruId           : 2Q032LAA6ETT
+FirmwareVersion : 7.4.Y.C1
+
+
+
+==== step 6: Get-Disk ==== 
+
+
+Number       : 0
+FriendlyName : TOSHIBA-TR827
+SerialNumber : 05PP1511X7EG
+UniqueId     : 53CC72ECE6854500
+
+Number       : 1
+FriendlyName : XPG GAMMIX S32 BLADE
+SerialNumber : F627_7E9F_2C63_4DB3_5D69_A050_346C_F0EB.
+UniqueId     : eui.F6277E9F2C634DB35D69A050346CF0EB
+
+
+
+==== step 7: diskcheck ==== 
+OK   diskcheck: 2 drive(s), 0 failure(s)
+check_exit=0 
+==== step 8: Discover(2) then re-read ==== 
+discover2=0
+
+DeviceId UniqueId                             UniqueIdFormat  
+-------- --------                             --------------  
+0        53CC72ECE6854500                     FCPH Name       
+1        eui.F6277E9F2C634DB35D69A050346CF0EB SCSI Name String
+
+
+
+==== step 9: stat after discover ==== 
+     disk: armed=1 calls=279 queries=141 planted=141 patches=48 ok=94 pending=29 errors=18 completions=140 pdo=2
+     tpm: armed=0
+     space: hooked=1 calls=45 sysbuf=45 nosysbuf=0 patches=39 ok=45 err=0 planted=45 pending=0 completions=45
+     space code 0x00e71804: calls=20 outlen=364 patched=0
+     space code 0x00e71004: calls=2 outlen=4116 patched=0
+     space code 0x00e70008: calls=2 outlen=6928 patched=0
+     space code 0x00e70404: calls=5 outlen=4116 patched=0
+     space code 0x00e70408: calls=10 outlen=7216 patched=58
+     space code 0x00e7041c: calls=4 outlen=0 patched=0
+     space code 0x00e70004: calls=2 outlen=4116 patched=0
+==== step 10: restore ==== 
+     restore: disk kernel hook disarmed
+     restore: tpm kernel hook disarmed
+     disk: kernel hook disarmed (0 rule(s), hits=48)
+OK   disk: cached identity restored in kernel RAM (7 run(s), 14476 range(s))
+WARN drift HARDWARE\DEVICEMAP\Scsi\Scsi Port 0\Scsi Bus 3\Target Id 0\Logical Unit Id 0\Identifier (value changed outside the spoofer)
+WARN drift HARDWARE\DEVICEMAP\Scsi\Scsi Port 0\Scsi Bus 3\Target Id 0\Logical Unit Id 0\InquiryData (value changed outside the spoofer)
+OK   disk: restored 9 registry value(s), drift=2
+DBG  storage: blanket hr=0x00000000
+DBG  storage: put hr=0x00000000
+DBG  storage: exec hr=0x00000000
+OK   disk: storage cache refreshed; Get-PhysicalDisk is real again
+OK   restore: done
+restore2_exit=0 
+
+
+DeviceId     : 0
+FriendlyName : TOSHIBA-TR200
+SerialNumber : 98TB7533K4FP
+UniqueId     : 58CE38CE00EE673C
+
+DeviceId     : 1
+FriendlyName : XPG GAMMIX S70 BLADE
+SerialNumber : 0000_0000_0000_0000_707C_18B1_FEF5_25A5.
+UniqueId     : eui.0000000000000000707C18B1FEF525A5
+
+
+
+space_test_done 

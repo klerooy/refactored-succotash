@@ -1,0 +1,41 @@
+==== cache4 start ==== 
+     disk: armed=1 calls=1352 queries=723 planted=723 patches=167 ok=508 pending=183 errors=32 completions=723 pdo=2
+     tpm: armed=0
+==== disarm ==== 
+     restore: disk kernel hook disarmed
+     restore: tpm kernel hook disarmed
+     disk: kernel hook disarmed (0 rule(s), hits=167)
+OK   disk: cached identity restored in kernel RAM (0 run(s), 512 range(s))
+OK   disk: restored 10 registry value(s), drift=0
+OK   restore: done
+
+
+DeviceId     : 0
+SerialNumber : 47AP0390E6FW
+
+
+
+level=2 ret=0
+level=2 -> 98TB7533K4FP
+level=1 ret=0
+level=1 -> 98TB7533K4FP
+level=0 ret=0
+level=0 -> 98TB7533K4FP
+==== final ==== 
+
+
+DeviceId     : 0
+FriendlyName : TOSHIBA-TR200
+SerialNumber : 98TB7533K4FP
+UniqueId     : 58CE38CE00EE673C
+
+DeviceId     : 1
+FriendlyName : XPG GAMMIX S70 BLADE
+SerialNumber : 0000_0000_0000_0000_707C_18B1_FEF5_25A5.
+UniqueId     : eui.0000000000000000707C18B1FEF525A5
+
+
+
+     disk: armed=0 calls=1352 queries=723 planted=723 patches=167 ok=508 pending=183 errors=32 completions=723 pdo=0
+     tpm: armed=0
+cache4_done 

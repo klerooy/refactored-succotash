@@ -1,0 +1,52 @@
+==== uid_test9 start ==== 
+==== stat A ==== 
+     disk: armed=1 calls=4008 queries=1395 planted=1395 patches=414 ok=952 pending=355 errors=88 completions=1395 pdo=2
+     tpm: armed=0
+==== Discover(2) provider ==== 
+r=0
+
+DeviceId UniqueId                             FirmwareVersion
+-------- --------                             ---------------
+0        58CE38CE00EE673C                     SBFA13.1       
+1        eui.0000000000000000707C18B1FEF525A5 3.2.J.M3       
+
+
+
+==== stat B ==== 
+     disk: armed=1 calls=4062 queries=1417 planted=1417 patches=420 ok=966 pending=360 errors=91 completions=1417 pdo=2
+     tpm: armed=0
+==== Discover(3) provider ==== 
+r=0
+
+DeviceId UniqueId                             FirmwareVersion
+-------- --------                             ---------------
+0        58CE38CE00EE673C                     SBFA13.1       
+1        eui.0000000000000000707C18B1FEF525A5 3.2.J.M3       
+
+
+
+==== stat C ==== 
+     disk: armed=1 calls=4116 queries=1439 planted=1439 patches=426 ok=980 pending=365 errors=94 completions=1439 pdo=2
+     tpm: armed=0
+==== Discover(3) RootObject=subsystem ==== 
+r=0
+
+DeviceId UniqueId                             FirmwareVersion
+-------- --------                             ---------------
+0        58CE38CE00EE673C                     SBFA13.1       
+1        eui.0000000000000000707C18B1FEF525A5 3.2.J.M3       
+
+
+
+==== stat D ==== 
+     disk: armed=1 calls=4170 queries=1461 planted=1461 patches=432 ok=994 pending=370 errors=97 completions=1461 pdo=2
+     tpm: armed=0
+==== subsystem current cache level ==== 
+
+
+FriendlyName      : Windows Storage on ADMIN
+CurrentCacheLevel : 0
+
+
+
+uid_test9_done 

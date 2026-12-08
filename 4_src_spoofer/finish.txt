@@ -1,0 +1,86 @@
+==== finish: restore after interrupted postboot ==== 
+WARN stat: no kernel image loaded - nothing to show
+==== restore --force ==== 
+WARN drift SYSTEM\CurrentControlSet\Enum\SCSI\Disk&Ven_&Prod_TOSHIBA-TR200\5&221baba8&0&030000\FriendlyName (value changed outside the spoofer)
+WARN drift SYSTEM\CurrentControlSet\Enum\SCSI\Disk&Ven_&Prod_TOSHIBA-TR246\5&221baba8&0&030000\FriendlyName (value changed outside the spoofer)
+WARN drift SYSTEM\CurrentControlSet\Enum\SCSI\Disk&Ven_NVMe&Prod_XPG_GAMMIX_S70_B\5&3a4a84b5&0&000000\FriendlyName (value changed outside the spoofer)
+OK   disk: restored 10 registry value(s), drift=3
+DBG  storage: blanket hr=0x00000000
+DBG  storage: put hr=0x00000000
+DBG  storage: exec hr=0x00000000
+OK   disk: storage cache refreshed; Get-PhysicalDisk is real again
+OK   restore: done
+restore_exit=0 
+==== status ==== 
+     admin: yes
+     driver: not loaded (run an elevated `apply` or `driver`; kernel is the default mode)
+OK   drivers: no staged or known-conflict kernel driver
+     journals: disk=0 firmware=0 biosreg=0 nic=0 gpu=0 monitor=0 winid=0 volume=0 tpm=0 extra=0 hostname=0 gpt=0 pnp=0
+==== WMI after restore ==== 
+
+
+DeviceId     : 0
+FriendlyName : TOSHIBA-TR200
+SerialNumber : 98TB7533K4FP
+UniqueId     : 58CE38CE00EE673C
+
+DeviceId     : 1
+FriendlyName : XPG GAMMIX S70 BLADE
+SerialNumber : 0000_0000_0000_0000_707C_18B1_FEF5_25A5.
+UniqueId     : eui.0000000000000000707C18B1FEF525A5
+
+
+
+
+
+Number       : 0
+FriendlyName : TOSHIBA-TR200
+SerialNumber : 98TB7533K4FP
+UniqueId     : 58CE38CE00EE673C
+
+Number       : 1
+FriendlyName : XPG GAMMIX S70 BLADE
+SerialNumber : 0000_0000_0000_0000_707C_18B1_FEF5_25A5.
+UniqueId     : eui.0000000000000000707C18B1FEF525A5
+
+
+
+
+
+DeviceID     : \\.\PHYSICALDRIVE1
+Model        : XPG GAMMIX S70 BLADE
+SerialNumber : 0000_0000_0000_0000_707C_18B1_FEF5_25A5.
+
+DeviceID     : \\.\PHYSICALDRIVE0
+Model        : TOSHIBA-TR200
+SerialNumber : 98TB7533K4FP
+
+
+
+==== diskprobe (must be real) ==== 
+     diskprobe: read-only capture of descriptor, StorageDeviceId, NVMe Identify, ATA IDENTIFY and SCSI VPD 0x80/0x83
+DBG  disk \\.\PhysicalDrive0: bus=11 model="TOSHIBA-TR200" rev="SBFA13.1" serial="98TB7533K4FP"
+DBG  disk \\.\PhysicalDrive0: NAA 58CE38CE00EE673C
+DBG  disk \\.\PhysicalDrive0: ATA serial="98TB7533K4FP" fw="SBFA13.1" model="TOSHIBA-TR200" WWID=CE58EC38EE003C67
+DBG  disk \\.\PhysicalDrive0: VPD 0x80 "98TB7533K4FP"
+     \\.\PhysicalDrive0: bus=11
+       descriptor serial="98TB7533K4FP" model="TOSHIBA-TR200" rev="SBFA13.1"
+       ATA IDENTIFY serial="98TB7533K4FP" fw="SBFA13.1" model="TOSHIBA-TR200" WWID=CE58EC38EE003C67
+       NAA=58CE38CE00EE673C
+       VPD 0x80="98TB7533K4FP"
+DBG  disk \\.\PhysicalDrive1: bus=17 model="XPG GAMMIX S70 BLADE" rev="3.2.J.M3" serial="0000_0000_0000_0000_707C_18B1_FEF5_25A5."
+DBG  disk \\.\PhysicalDrive1: StorageDeviceId eui.0000000000000000707C18B1FEF525A5
+DBG  disk \\.\PhysicalDrive1: NVMe controller SN="2Q032LAA6ETT        " MN="XPG GAMMIX S70 BLADE                    " FR="3.2.J.M3"
+DBG  disk \\.\PhysicalDrive1: NVMe namespace 1 NGUID=0000000000000000707C18B1FEF525A5 EUI64=707C181D03012BF1
+DBG  disk \\.\PhysicalDrive1: VPD 0x80 "0000_0000_0000_0000_707C_18B1_FEF5_25A5."
+     \\.\PhysicalDrive1: bus=17
+       descriptor serial="0000_0000_0000_0000_707C_18B1_FEF5_25A5." model="XPG GAMMIX S70 BLADE" rev="3.2.J.M3"
+       NVMe Identify Controller SN="2Q032LAA6ETT" MN="XPG GAMMIX S70 BLADE" FR="3.2.J.M3"
+       NGUID=0000000000000000707C18B1FEF525A5
+       EUI64=707C181D03012BF1
+       NGUID text=0000_0000_0000_0000_707C_18B1_FEF5_25A5
+       VPD 0x80="0000_0000_0000_0000_707C_18B1_FEF5_25A5."
+probe_exit=0 
+==== stat final ==== 
+WARN stat: no kernel image loaded - nothing to show
+finish_done 

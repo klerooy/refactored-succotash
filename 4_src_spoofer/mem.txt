@@ -1,0 +1,13 @@
+﻿svc StorSvc state=Running pid=14700
+svc smphost state=Running pid=13884
+svc Winmgmt state=Running pid=3844
+proc WmiPrvSE pid=9428
+targets: 3844,9428,13884,14700
+  pid 3844: dump 53609469 bytes
+    no pattern found
+  pid 9428: dump 46459884 bytes
+    no pattern found
+  pid 13884: dump 61212653 bytes
+    no pattern found
+  pid 14700: dump 49205023 bytes
+    no pattern found

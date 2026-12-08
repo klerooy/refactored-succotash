@@ -1,0 +1,48 @@
+OK   apply: identity seed rotated; the next fake identity is new
+     driver: channel suffix negotiated (12 chars)
+     driver: image C:\Users\adm\Downloads\RobRunCheat-main\4_src_spoofer\res\spoof_drv.sys
+     driver: vehicle preference auto (first found C:\Users\adm\Downloads\RobRunCheat-main\4_src_spoofer\..\byovd\PSKD64.SYS)
+     driver: ci.dll @ 0xfffff8071f0b0000 CiPolicy RVA 0x53000 (vsz 0x14)
+     driver: ntoskrnl @ 0xfffff8078cc00000
+     driver: borrowed C:\Users\adm\Downloads\RobRunCheat-main\4_src_spoofer\..\byovd\PSKD64.SYS started as pcia4349a7a
+OK   driver: PSKD64 answers; attempting the load through it
+     driver: image-validation callbacks -> zero-return thunk 0xfffff8078d08dcf0 (DSE stays enabled)
+OK   driver: image-validation callbacks restored (DSE never off)
+OK   driver: kernel image loaded in park mode (protocol 0x0001000a)
+     driver: park mode - service key kbda4349aba kept until `park` unloads the image
+     apply: disk=1 firmware=0 biosreg=0 nic=0 gpu=0 monitor=0 winid=0 volume=0 tpm=0 extra=0 traces=0 gameids=0 hostname=0 (kernel)
+     disk: kernel hook disarmed (0 rule(s), hits=0)
+DBG  disk \\.\PhysicalDrive0: bus=11 model="TOSHIBA-TR200" rev="SBFA13.1" serial="98TB7533K4FP"
+DBG  disk \\.\PhysicalDrive0: NAA 58CE38CE00EE673C
+DBG  disk \\.\PhysicalDrive0: ATA serial="98TB7533K4FP" fw="SBFA13.1" model="TOSHIBA-TR200" WWID=CE58EC38EE003C67
+DBG  disk \\.\PhysicalDrive0: VPD 0x80 "98TB7533K4FP"
+DBG  disk \\.\PhysicalDrive1: bus=17 model="XPG GAMMIX S70 BLADE" rev="3.2.J.M3" serial="0000_0000_0000_0000_707C_18B1_FEF5_25A5."
+DBG  disk \\.\PhysicalDrive1: StorageDeviceId eui.0000000000000000707C18B1FEF525A5
+DBG  disk \\.\PhysicalDrive1: NVMe controller SN="2Q032LAA6ETT        " MN="XPG GAMMIX S70 BLADE                    " FR="3.2.J.M3"
+DBG  disk \\.\PhysicalDrive1: NVMe namespace 1 NGUID=0000000000000000707C18B1FEF525A5 EUI64=707C181D03012BF1
+DBG  disk \\.\PhysicalDrive1: VPD 0x80 "0000_0000_0000_0000_707C_18B1_FEF5_25A5."
+OK   disk: 2 physical drive(s)
+OK   disk: kernel hook armed (2 rule(s), hits=0)
+OK   disk 0: 2 PnP value(s) changed, model "TOSHIBA-TR200" -> "TOSHIBA-TR289"
+OK   disk 0: 3 DEVICEMAP value(s) changed (SerialNumber/Identifier/InquiryData)
+     disk 0: serial "98TB7533K4FP" -> "25YK5777Q6AZ" (kernel IOCTL hook)
+OK   disk 1: 1 PnP value(s) changed, model "XPG GAMMIX S70 BLADE" -> "XPG GAMMIX S49 BLADE"
+OK   disk 1: 4 DEVICEMAP value(s) changed (SerialNumber/Identifier/InquiryData)
+     disk 1: serial "0000_0000_0000_0000_707C_18B1_FEF5_25A5." -> "6F50_C99E_426A_656B_FF6E_F39D_AD0B_98D0." (kernel IOCTL hook)
+OK   disk: cached identity patched in kernel RAM (47 run(s), 512 range(s), 16171104 bytes)
+OK   disk: kernel hook armed; IOCTL_STORAGE_QUERY_PROPERTY, WMI and SetupAPI now agree on the replacement identity
+OK   wmi: restarted 2 provider host(s)
+     consistency: registry view vs raw hardware
+OK   consistency: SMBIOS cache matches raw firmware
+OK   consistency: CPU name matches CPUID
+OK   consistency: DEVICEMAP inquiry mirror matches the spoofed identity
+WARN consistency: WMI Win32_ComputerSystemProduct.UUID="FFFFFFFF-FFFF-FFFF-FFFF-FFFFFFFFFFFF" != firmware "00000000-0000-0000-0000-000000000000"
+WARN consistency: MISMATCH WMI identity != firmware (stale WMI provider or surviving original)
+WARN consistency: 1 mismatch(es) - EAC can see these as tampering
+ERR  apply: 1 registry/hardware mismatch(es) remain after the kernel pass - do not launch the game
+     park: load marks entry=0x2 tick=0x12 legacy@tick=set dev=0x0 section=0xffffbd096f5517a0 unload=0xfffff8071c403240 refs=present
+     park: load refs=2
+OK   park: kernel image unloaded, service key and staging file removed; PsLoadedModuleList is clean
+WARN park: \\.\PhysicalDrive1 returns the original model "XPG GAMMIX S70 BLADE" (journal wants "XPG GAMMIX S49 BLADE")
+OK   apply: kernel image parked - no staged module remains; disk descriptor keeps the cached-instance identity, registry and on-disk values stay spoofed
+ERR  apply: finished with errors

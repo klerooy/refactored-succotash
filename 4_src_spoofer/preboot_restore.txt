@@ -1,0 +1,13 @@
+     restore: disk kernel hook disarmed
+     restore: tpm kernel hook disarmed
+     disk: kernel hook disarmed (0 rule(s), hits=0)
+OK   disk: cached identity restored in kernel RAM (0 run(s), 512 range(s))
+OK   disk: restored 10 registry value(s), drift=0
+OK   restore: done
+restore_exit=0 
+     admin: yes
+OK   driver: kernel image loaded and hidden (protocol 0x0001000a)
+     driver: disk armed=0 tpm armed=0 calls=2106 queries=837 patches=0
+WARN module: staged ~47efdba5.sys is still mapped; run `park` or Restart (Fast Startup preserves the kernel across Shutdown, so a power cycle will not clear it) before launching
+OK   drivers: no staged or known-conflict kernel driver
+     journals: disk=0 firmware=0 biosreg=0 nic=0 gpu=0 monitor=0 winid=0 volume=0 tpm=0 extra=0 hostname=0 gpt=0 pnp=0

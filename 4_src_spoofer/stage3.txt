@@ -1,0 +1,286 @@
+==== stage3 start (fresh boot) ==== 
+==== step 0: status ==== 
+     admin: yes
+     driver: not loaded (run an elevated `apply` or `driver`; kernel is the default mode)
+OK   drivers: no staged or known-conflict kernel driver
+     journals: disk=0 firmware=0 biosreg=0 nic=0 gpu=0 monitor=0 winid=0 volume=0 tpm=0 extra=0 hostname=0 gpt=0 pnp=0
+==== step 1: restore ==== 
+OK   restore: done
+restore_exit=0 
+==== step 2: apply disk-only, no pnp, no ram ==== 
+OK   apply: identity seed rotated; the next fake identity is new
+     driver: channel suffix negotiated (12 chars)
+     driver: image C:\Users\adm\Downloads\RobRunCheat-main\4_src_spoofer\res\spoof_drv.sys
+     driver: vehicle preference auto (first found C:\Users\adm\Downloads\RobRunCheat-main\4_src_spoofer\..\byovd\PSKD64.SYS)
+     driver: ci.dll @ 0xfffff80763d30000 CiPolicy RVA 0x53000 (vsz 0x14)
+     driver: ntoskrnl @ 0xfffff807d1800000
+     driver: borrowed C:\Users\adm\Downloads\RobRunCheat-main\4_src_spoofer\..\byovd\PSKD64.SYS started as pciecbc3d3e
+OK   driver: PSKD64 answers; attempting the load through it
+     driver: image-validation callbacks -> zero-return thunk 0xfffff807d1c8dcf0 (DSE stays enabled)
+OK   driver: image-validation callbacks restored (DSE never off)
+OK   driver: kernel image loaded and hidden (protocol 0x0001000a)
+     apply: disk=1 firmware=0 biosreg=0 nic=0 gpu=0 monitor=0 winid=0 volume=0 tpm=0 extra=0 traces=0 gameids=0 hostname=0 (kernel)
+     disk: kernel hook disarmed (0 rule(s), hits=0)
+DBG  disk \\.\PhysicalDrive0: bus=11 model="TOSHIBA-TR200" rev="SBFA13.1" serial="98TB7533K4FP"
+DBG  disk \\.\PhysicalDrive0: NAA 58CE38CE00EE673C
+DBG  disk \\.\PhysicalDrive0: ATA serial="98TB7533K4FP" fw="SBFA13.1" model="TOSHIBA-TR200" WWID=CE58EC38EE003C67
+DBG  disk \\.\PhysicalDrive0: VPD 0x80 "98TB7533K4FP"
+DBG  disk \\.\PhysicalDrive1: bus=17 model="XPG GAMMIX S70 BLADE" rev="3.2.J.M3" serial="0000_0000_0000_0000_707C_18B1_FEF5_25A5."
+DBG  disk \\.\PhysicalDrive1: StorageDeviceId eui.0000000000000000707C18B1FEF525A5
+DBG  disk \\.\PhysicalDrive1: NVMe controller SN="2Q032LAA6ETT        " MN="XPG GAMMIX S70 BLADE                    " FR="3.2.J.M3"
+DBG  disk \\.\PhysicalDrive1: NVMe namespace 1 NGUID=0000000000000000707C18B1FEF525A5 EUI64=707C181D03012BF1
+DBG  disk \\.\PhysicalDrive1: VPD 0x80 "0000_0000_0000_0000_707C_18B1_FEF5_25A5."
+OK   disk: 2 physical drive(s)
+OK   disk: kernel hook armed (2 rule(s), hits=0)
+OK   disk 0: 2 PnP value(s) changed, model "TOSHIBA-TR200" -> "TOSHIBA-TR913"
+OK   disk 0: 3 DEVICEMAP value(s) changed (SerialNumber/Identifier/InquiryData)
+     disk 0: serial "98TB7533K4FP" -> "25PF8096U7CR" (kernel IOCTL hook)
+OK   disk 1: 1 PnP value(s) changed, model "XPG GAMMIX S70 BLADE" -> "XPG GAMMIX S41 BLADE"
+OK   disk 1: 4 DEVICEMAP value(s) changed (SerialNumber/Identifier/InquiryData)
+     disk 1: serial "0000_0000_0000_0000_707C_18B1_FEF5_25A5." -> "5E7E_A341_347A_6062_50D9_0058_FC66_A270." (kernel IOCTL hook)
+DBG  storage: blanket hr=0x00000000
+DBG  storage: put hr=0x00000000
+DBG  storage: exec hr=0x00000000
+OK   disk: storage cache refreshed; Get-PhysicalDisk now reads the hook
+OK   disk: kernel hook armed; IOCTL_STORAGE_QUERY_PROPERTY, WMI and SetupAPI now agree on the replacement identity
+OK   wmi: restarted 2 provider host(s)
+     consistency: registry view vs raw hardware
+OK   consistency: SMBIOS cache matches raw firmware
+OK   consistency: CPU name matches CPUID
+OK   consistency: DEVICEMAP inquiry mirror matches the spoofed identity
+OK   consistency: WMI identity matches firmware (11 field(s))
+OK   consistency: 0 mismatch(es) - registry and hardware agree
+OK   apply: done
+apply_exit=0 
+==== step 3: stat ==== 
+     disk: armed=1 calls=55 queries=24 planted=24 patches=12 ok=13 pending=8 errors=3 completions=24 pdo=2
+     tpm: armed=0
+==== step 4: dump (gate diagnostics, right after arm) ==== 
+     dump: 1280 byte(s) from the last query
+     0000 44 44 4d 50 00 00 00 00 28 00 00 00 28 00 00 00 
+     0010 00 00 00 00 00 00 00 00 c0 d8 8e 1f 8c 01 00 00 
+     0020 00 00 00 00 39 00 00 00 7a 00 00 00 8b 00 00 00 
+     0030 02 00 00 00 28 00 00 00 01 00 00 00 02 00 00 00 
+     0040 28 00 00 00 8c 01 00 00 00 00 00 01 00 00 00 00 
+     0050 39 00 00 00 7a 00 00 00 8b 00 00 00 11 00 00 00 
+     0060 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 
+     0070 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 
+     0080 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 
+     0090 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 
+     00a0 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 
+     00b0 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 
+     00c0 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 
+     00d0 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 
+     00e0 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 
+     00f0 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 
+     0100 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 
+     0110 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 
+     0120 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 
+     0130 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 
+     0140 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 
+     0150 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 
+     0160 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 
+     0170 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 
+     0180 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 
+     0190 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 
+     01a0 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 
+     01b0 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 
+     01c0 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 
+     01d0 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 
+     01e0 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 
+     01f0 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 
+     0200 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 
+     0210 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 
+     0220 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 
+     0230 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 
+     0240 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 
+     0250 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 
+     0260 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 
+     0270 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 
+     0280 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 
+     0290 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 
+     02a0 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 
+     02b0 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 
+     02c0 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 
+     02d0 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 
+     02e0 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 
+     02f0 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 
+     0300 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 
+     0310 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 
+     0320 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 
+     0330 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 
+     0340 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 
+     0350 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 
+     0360 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 
+     0370 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 
+     0380 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 
+     0390 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 
+     03a0 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 
+     03b0 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 
+     03c0 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 
+     03d0 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 
+     03e0 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 
+     03f0 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 
+     0400 47 41 54 45 02 00 00 00 18 00 00 00 00 00 00 00 
+     0410 01 00 00 00 00 00 00 00 01 00 00 00 02 00 00 00 
+     0420 60 b0 19 10 8e 98 ff ff 10 6e 17 10 8e 98 ff ff 
+     0430 01 00 00 00 07 00 00 00 18 00 00 00 00 00 00 00 
+     0440 5c 00 44 00 72 00 69 00 76 00 65 00 72 00 5c 00 
+     0450 64 00 69 00 73 00 6b 00 00 00 00 00 00 00 00 00 
+     0460 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 
+     0470 60 c0 1a 10 8e 98 ff ff 10 6e 17 10 8e 98 ff ff 
+     0480 01 00 00 00 07 00 00 00 18 00 00 00 00 00 00 00 
+     0490 5c 00 44 00 72 00 69 00 76 00 65 00 72 00 5c 00 
+     04a0 64 00 69 00 73 00 6b 00 00 00 00 00 00 00 00 00 
+     04b0 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 
+     04c0 10 6e 17 10 8e 98 ff ff 18 00 00 00 00 00 00 00 
+     04d0 5c 00 44 00 72 00 69 00 76 00 65 00 72 00 5c 00 
+     04e0 64 00 69 00 73 00 6b 00 00 00 20 d2 07 f8 ff ff 
+     04f0 60 c0 c8 b9 8d d5 ff ff 89 60 1c d2 07 f8 ff ff 
+==== step 5: diskcheck ==== 
+OK   diskcheck: 2 drive(s), 0 failure(s)
+check_exit=0 
+==== step 5b: raw vs volume property query (C:/D: must match) ==== 
+\\.\PhysicalDrive0 -> got=396 size=396 model='TOSHIBA-TR913' rev='ZYSS83.5' serial='25PF8096U7CR'
+\\.\PhysicalDrive1 -> got=396 size=396 model='XPG GAMMIX S41 BLADE' rev='4.9.K.B7' serial='5E7E_A341_347A_6062_50D9_0058_FC66_A270.'
+\\.\GLOBALROOT\Device\Harddisk0\DR0 -> got=396 size=396 model='TOSHIBA-TR913' rev='ZYSS83.5' serial='25PF8096U7CR'
+\\.\GLOBALROOT\Device\Harddisk1\DR1 -> got=396 size=396 model='XPG GAMMIX S41 BLADE' rev='4.9.K.B7' serial='5E7E_A341_347A_6062_50D9_0058_FC66_A270.'
+\\.\C: -> got=396 size=396 model='XPG GAMMIX S41 BLADE' rev='4.9.K.B7' serial='5E7E_A341_347A_6062_50D9_0058_FC66_A270.'
+\\.\D: -> got=396 size=396 model='TOSHIBA-TR913' rev='ZYSS83.5' serial='25PF8096U7CR'
+==== step 6: Get-PhysicalDisk ==== 
+
+
+DeviceId            : 0
+FriendlyName        : TOSHIBA-TR913
+SerialNumber        : 25PF8096U7CR
+UniqueId            : 58CE38CE00EE673C
+BusType             : SATA
+AdapterSerialNumber : 
+
+DeviceId            : 1
+FriendlyName        : XPG GAMMIX S41 BLADE
+SerialNumber        : 5E7E_A341_347A_6062_50D9_0058_FC66_A270.
+UniqueId            : eui.0000000000000000707C18B1FEF525A5
+BusType             : NVMe
+AdapterSerialNumber : 2Q032LAA6ETT        _0000
+
+
+
+wmi_exit=0 
+==== step 7: MSFT_PhysicalDisk ==== 
+
+
+DeviceId            : 0
+FriendlyName        : TOSHIBA-TR913
+SerialNumber        : 25PF8096U7CR
+UniqueId            : 58CE38CE00EE673C
+AdapterSerialNumber : 
+
+DeviceId            : 1
+FriendlyName        : XPG GAMMIX S41 BLADE
+SerialNumber        : 5E7E_A341_347A_6062_50D9_0058_FC66_A270.
+UniqueId            : eui.0000000000000000707C18B1FEF525A5
+AdapterSerialNumber : 2Q032LAA6ETT        _0000
+
+
+
+msft_exit=0 
+==== step 8: Win32_DiskDrive (raw-disk path) ==== 
+
+
+DeviceID     : \\.\PHYSICALDRIVE1
+Model        : XPG GAMMIX S41 BLADE
+SerialNumber : 5E7E_A341_347A_6062_50D9_0058_FC66_A270.
+
+DeviceID     : \\.\PHYSICALDRIVE0
+Model        : TOSHIBA-TR913
+SerialNumber : 25PF8096U7CR
+
+
+
+cim_exit=0 
+==== step 9: stat + dump final ==== 
+     disk: armed=1 calls=141 queries=69 planted=69 patches=57 ok=30 pending=24 errors=15 completions=69 pdo=2
+     tpm: armed=0
+     dump: 1280 byte(s) from the last query
+     0000 44 44 4d 50 00 00 00 00 28 00 00 00 28 00 00 00 
+     0010 00 00 00 00 00 00 00 00 c0 d8 8e 1f 8c 01 00 00 
+     0020 00 00 00 00 39 00 00 00 7a 00 00 00 8b 00 00 00 
+     0030 02 00 00 00 28 00 00 00 01 00 00 00 02 00 00 00 
+     0040 28 00 00 00 8c 01 00 00 00 00 00 01 00 00 00 00 
+     0050 39 00 00 00 7a 00 00 00 8b 00 00 00 11 00 00 00 
+     0060 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 
+     0070 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 
+     0080 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 
+     0090 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 
+     00a0 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 
+     00b0 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 
+     00c0 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 
+     00d0 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 
+     00e0 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 
+     00f0 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 
+     0100 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 
+     0110 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 
+     0120 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 
+     0130 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 
+     0140 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 
+     0150 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 
+     0160 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 
+     0170 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 
+     0180 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 
+     0190 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 
+     01a0 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 
+     01b0 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 
+     01c0 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 
+     01d0 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 
+     01e0 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 
+     01f0 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 
+     0200 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 
+     0210 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 
+     0220 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 
+     0230 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 
+     0240 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 
+     0250 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 
+     0260 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 
+     0270 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 
+     0280 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 
+     0290 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 
+     02a0 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 
+     02b0 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 
+     02c0 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 
+     02d0 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 
+     02e0 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 
+     02f0 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 
+     0300 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 
+     0310 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 
+     0320 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 
+     0330 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 
+     0340 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 
+     0350 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 
+     0360 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 
+     0370 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 
+     0380 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 
+     0390 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 
+     03a0 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 
+     03b0 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 
+     03c0 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 
+     03d0 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 
+     03e0 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 
+     03f0 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 
+     0400 47 41 54 45 02 00 00 00 45 00 00 00 00 00 00 00 
+     0410 01 00 00 00 00 00 00 00 01 00 00 00 02 00 00 00 
+     0420 60 b0 19 10 8e 98 ff ff 10 6e 17 10 8e 98 ff ff 
+     0430 01 00 00 00 07 00 00 00 18 00 00 00 00 00 00 00 
+     0440 5c 00 44 00 72 00 69 00 76 00 65 00 72 00 5c 00 
+     0450 64 00 69 00 73 00 6b 00 00 00 00 00 00 00 00 00 
+     0460 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 
+     0470 60 c0 1a 10 8e 98 ff ff 10 6e 17 10 8e 98 ff ff 
+     0480 01 00 00 00 07 00 00 00 18 00 00 00 00 00 00 00 
+     0490 5c 00 44 00 72 00 69 00 76 00 65 00 72 00 5c 00 
+     04a0 64 00 69 00 73 00 6b 00 00 00 00 00 00 00 00 00 
+     04b0 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 
+     04c0 10 6e 17 10 8e 98 ff ff 18 00 00 00 00 00 00 00 
+     04d0 5c 00 44 00 72 00 69 00 76 00 65 00 72 00 5c 00 
+     04e0 64 00 69 00 73 00 6b 00 00 00 20 d2 07 f8 ff ff 
+     04f0 60 b0 96 b8 8d d5 ff ff 89 60 1c d2 07 f8 ff ff 
+stage3_done 

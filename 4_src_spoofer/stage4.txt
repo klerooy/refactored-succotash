@@ -1,0 +1,119 @@
+==== stage4 start (pool sweep only, hook disarmed) ==== 
+==== step 1: restore ==== 
+     restore: disk kernel hook disarmed
+     restore: tpm kernel hook disarmed
+     disk: kernel hook disarmed (0 rule(s), hits=75)
+OK   disk: cached identity restored in kernel RAM (0 run(s), 512 range(s))
+OK   disk: restored 10 registry value(s), drift=0
+DBG  storage: blanket hr=0x00000000
+DBG  storage: put hr=0x00000000
+DBG  storage: exec hr=0x00000000
+OK   disk: storage cache refreshed; Get-PhysicalDisk is real again
+OK   restore: done
+restore_exit=0 
+==== step 2: apply registry-only-in-kernel, no hook, no ram ==== 
+OK   apply: identity seed rotated; the next fake identity is new
+     driver: channel already answers
+     apply: disk=1 firmware=0 biosreg=0 nic=0 gpu=0 monitor=0 winid=0 volume=0 tpm=0 extra=0 traces=0 gameids=0 hostname=0 (kernel)
+     disk: kernel hook disarmed (0 rule(s), hits=75)
+DBG  disk \\.\PhysicalDrive0: bus=11 model="TOSHIBA-TR200" rev="SBFA13.1" serial="98TB7533K4FP"
+DBG  disk \\.\PhysicalDrive0: NAA 58CE38CE00EE673C
+DBG  disk \\.\PhysicalDrive0: ATA serial="98TB7533K4FP" fw="SBFA13.1" model="TOSHIBA-TR200" WWID=CE58EC38EE003C67
+DBG  disk \\.\PhysicalDrive0: VPD 0x80 "98TB7533K4FP"
+DBG  disk \\.\PhysicalDrive1: bus=17 model="XPG GAMMIX S70 BLADE" rev="3.2.J.M3" serial="0000_0000_0000_0000_707C_18B1_FEF5_25A5."
+DBG  disk \\.\PhysicalDrive1: StorageDeviceId eui.0000000000000000707C18B1FEF525A5
+DBG  disk \\.\PhysicalDrive1: NVMe controller SN="2Q032LAA6ETT        " MN="XPG GAMMIX S70 BLADE                    " FR="3.2.J.M3"
+DBG  disk \\.\PhysicalDrive1: NVMe namespace 1 NGUID=0000000000000000707C18B1FEF525A5 EUI64=707C181D03012BF1
+DBG  disk \\.\PhysicalDrive1: VPD 0x80 "0000_0000_0000_0000_707C_18B1_FEF5_25A5."
+OK   disk: 2 physical drive(s)
+     disk: --no-hook - IOCTL descriptor hook stays disarmed
+OK   disk 0: 2 PnP value(s) changed, model "TOSHIBA-TR200" -> "TOSHIBA-TR498"
+OK   disk 0: 3 DEVICEMAP value(s) changed (SerialNumber/Identifier/InquiryData)
+     disk 0: serial "98TB7533K4FP" -> "40RK5806R3VE" (kernel IOCTL hook)
+OK   disk 1: 1 PnP value(s) changed, model "XPG GAMMIX S70 BLADE" -> "XPG GAMMIX S42 BLADE"
+OK   disk 1: 4 DEVICEMAP value(s) changed (SerialNumber/Identifier/InquiryData)
+     disk 1: serial "0000_0000_0000_0000_707C_18B1_FEF5_25A5." -> "E2B7_AE53_1204_3D3B_71DE_A895_7609_0A16." (kernel IOCTL hook)
+WARN disk: kernel mode with the IOCTL hook disarmed (--no-hook); only the registry/PnP cache and the pool sweep carry the replacement identity
+OK   wmi: restarted 1 provider host(s)
+     consistency: registry view vs raw hardware
+OK   consistency: SMBIOS cache matches raw firmware
+OK   consistency: CPU name matches CPUID
+WARN consistency: MISMATCH disk FriendlyName "TOSHIBA-TR498" != hardware "TOSHIBA-TR200"
+WARN consistency: MISMATCH disk FriendlyName "XPG GAMMIX S42 BLADE" != hardware "XPG GAMMIX S70 BLADE"
+WARN consistency: MISMATCH disk PnP model != IOCTL descriptor (disk tamper)
+OK   consistency: DEVICEMAP inquiry mirror matches the spoofed identity
+OK   consistency: WMI identity matches firmware (11 field(s))
+WARN consistency: 1 mismatch(es) - EAC can see these as tampering
+ERR  apply: 1 registry/hardware mismatch(es) remain after the kernel pass - do not launch the game
+ERR  apply: finished with errors
+apply_exit=1 
+==== step 3: ram sweep (OP_DISK_RAM only) ==== 
+OK   ram: cached identity patched again (5 run(s), 512 range(s))
+ram_exit=0 
+==== step 4: stat ==== 
+     disk: armed=0 calls=336 queries=143 planted=143 patches=75 ok=80 pending=39 errors=24 completions=143 pdo=0
+     tpm: armed=0
+==== step 5: disk check while sweep is live ==== 
+WARN diskcheck: \\.\PhysicalDrive0 descriptor serial is "98TB7533K4FP", journal wants "40RK5806R3VE"
+WARN diskcheck: \\.\PhysicalDrive0 descriptor model is "TOSHIBA-TR200", journal wants "TOSHIBA-TR498"
+WARN diskcheck: \\.\PhysicalDrive0 descriptor rev is "SBFA13.1", journal wants "BGAD06.3"
+WARN diskcheck: \\.\PhysicalDrive0 ATA serial bytes are real
+WARN diskcheck: \\.\PhysicalDrive0 ATA model bytes are real
+WARN diskcheck: \\.\PhysicalDrive0 ATA WWID bytes are real
+WARN diskcheck: \\.\PhysicalDrive0 NAA/WWID is real
+WARN diskcheck: \\.\PhysicalDrive0 VPD 0x80 is "98TB7533K4FP", journal wants "40RK5806R3VE"
+WARN diskcheck: \\.\PhysicalDrive1 descriptor serial is "0000_0000_0000_0000_707C_18B1_FEF5_25A5.", journal wants "E2B7_AE53_1204_3D3B_71DE_A895_7609_0A16."
+WARN diskcheck: \\.\PhysicalDrive1 descriptor model is "XPG GAMMIX S70 BLADE", journal wants "XPG GAMMIX S42 BLADE"
+WARN diskcheck: \\.\PhysicalDrive1 descriptor rev is "3.2.J.M3", journal wants "2.6.N.X2"
+WARN diskcheck: \\.\PhysicalDrive1 NVMe controller serial is real
+WARN diskcheck: \\.\PhysicalDrive1 NVMe controller model is real
+WARN diskcheck: \\.\PhysicalDrive1 NVMe NGUID is real
+WARN diskcheck: \\.\PhysicalDrive1 NVMe EUI64 is real
+WARN diskcheck: \\.\PhysicalDrive1 VPD 0x80 is "0000_0000_0000_0000_707C_18B1_FEF5_25A5.", journal wants "E2B7_AE53_1204_3D3B_71DE_A895_7609_0A16."
+WARN diskcheck: 2 drive(s), 16 failure(s)
+check_exit=1 
+==== step 6: wmi while sweep is live ==== 
+
+
+DeviceId     : 0
+FriendlyName : TOSHIBA-TR200
+SerialNumber : 98TB7533K4FP
+UniqueId     : 58CE38CE00EE673C
+
+DeviceId     : 1
+FriendlyName : XPG GAMMIX S70 BLADE
+SerialNumber : 0000_0000_0000_0000_707C_18B1_FEF5_25A5.
+UniqueId     : eui.0000000000000000707C18B1FEF525A5
+
+
+
+wmi_exit=0 
+==== step 7: stat after wmi ==== 
+     disk: armed=0 calls=336 queries=143 planted=143 patches=75 ok=80 pending=39 errors=24 completions=143 pdo=0
+     tpm: armed=0
+==== step 8: restore (revert pool + registry) ==== 
+     restore: disk kernel hook disarmed
+     restore: tpm kernel hook disarmed
+     disk: kernel hook disarmed (0 rule(s), hits=75)
+OK   disk: cached identity restored in kernel RAM (5 run(s), 512 range(s))
+OK   disk: restored 10 registry value(s), drift=0
+DBG  storage: blanket hr=0x00000000
+DBG  storage: put hr=0x00000000
+DBG  storage: exec hr=0x00000000
+OK   disk: storage cache refreshed; Get-PhysicalDisk is real again
+OK   restore: done
+restore2_exit=0 
+==== step 9: post-restore stat + wmi ==== 
+     disk: armed=0 calls=336 queries=143 planted=143 patches=75 ok=80 pending=39 errors=24 completions=143 pdo=0
+     tpm: armed=0
+
+
+DeviceId     : 0
+SerialNumber : 98TB7533K4FP
+
+DeviceId     : 1
+SerialNumber : 0000_0000_0000_0000_707C_18B1_FEF5_25A5.
+
+
+
+stage4_done 

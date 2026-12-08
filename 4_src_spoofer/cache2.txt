@@ -1,0 +1,53 @@
+==== cache2 start ==== 
+     disk: armed=1 calls=1204 queries=641 planted=641 patches=155 ok=436 pending=176 errors=29 completions=641 pdo=2
+     tpm: armed=0
+==== 1: before ==== 
+
+
+DeviceId     : 0
+FriendlyName : TOSHIBA-TR200
+SerialNumber : 98TB7533K4FP
+UniqueId     : 58CE38CE00EE673C
+
+DeviceId     : 1
+FriendlyName : XPG GAMMIX S70 BLADE
+SerialNumber : 0000_0000_0000_0000_707C_18B1_FEF5_25A5.
+UniqueId     : eui.0000000000000000707C18B1FEF525A5
+
+
+
+==== 2: Update-HostStorageCache ==== 
+updated
+==== 3: after Update-HostStorageCache ==== 
+
+
+DeviceId     : 0
+FriendlyName : TOSHIBA-TR200
+SerialNumber : 98TB7533K4FP
+UniqueId     : 58CE38CE00EE673C
+
+DeviceId     : 1
+FriendlyName : XPG GAMMIX S70 BLADE
+SerialNumber : 0000_0000_0000_0000_707C_18B1_FEF5_25A5.
+UniqueId     : eui.0000000000000000707C18B1FEF525A5
+
+
+
+==== 4: Update-StorageProviderCache Full ==== 
+updated2
+
+
+DeviceId     : 0
+FriendlyName : TOSHIBA-TR244
+SerialNumber : 47AP0390E6FW
+
+DeviceId     : 1
+FriendlyName : XPG GAMMIX S55 BLADE
+SerialNumber : 25E3_30DD_E166_E115_6190_0FFA_24A1_B74B.
+
+
+
+==== 5: stat final ==== 
+     disk: armed=1 calls=1280 queries=673 planted=673 patches=161 ok=460 pending=181 errors=32 completions=673 pdo=2
+     tpm: armed=0
+cache2_done 

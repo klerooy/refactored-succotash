@@ -1,0 +1,141 @@
+candidates: 36
+
+formula=1 table=0003A818 in .rdata
+  ssn=0x7 -> 0044A840 sec=.text  40 40 8A C6 48 8B 74 24 50 48 8B 6C 24 48 48 8B 7C 24 58 48
+  ssn=0x17 -> 004AA85D sec=.text  CC CC CC 48 8B C4 48 89 58 08 48 89 68 10 48 89 70 18 48 89
+  ssn=0x36 -> 005FA871 sec=.text  48 2B CF 2B D7 49 8D 04 08 49 3B C1 7F E9 48 8B 7D 30 45 33
+  ssn=0x16e -> 0033A84D sec=.text  E9 09 0F B6 44 4A 01 24 7F 44 3A C0 0F 84 66 F9 FF FF 48 8B
+  decode straight: 441/512
+
+formula=1 table=0003AE74 in .rdata
+  ssn=0x7 -> 003CAEA5 sec=.text  8B CA E8 84 A3 0C 00 4C 8B E8 E9 BC FE FF FF 83 EA 01 74 09
+  ssn=0x17 -> 0037AEA5 sec=.text  8B 81 38 02 00 00 4C 8B 42 30 48 69 D0 80 DF 00 00 49 8B 78
+  ssn=0x36 -> 0037AEAC sec=.text  8B 42 30 48 69 D0 80 DF 00 00 49 8B 78 10 48 03 FA 48 8D 8F
+  ssn=0x16e -> 0068AEE6 sec=.text  8B CB 48 2B C8 48 B8 AB AA AA AA AA AA AA AA 48 C1 F9 04 48
+  decode straight: 194/512
+
+formula=1 table=0006FE14 in .rdata
+  ssn=0x7 -> 00371564 sec=.text  48 83 E0 FE 80 38 04 0F 85 4B FD FF FF 48 8B CE E8 F7 CA F3
+  ssn=0x17 -> 00371589 sec=.text  89 06 E9 2C FD FF FF 48 8B 4D 10 48 83 E1 FE 8A 01 3C 04 0F
+  ssn=0x36 -> 00371589 sec=.text  89 06 E9 2C FD FF FF 48 8B 4D 10 48 83 E1 FE 8A 01 3C 04 0F
+  ssn=0x16e -> 00375F54 sec=.text  8B C3 E8 AD 0C 00 00 49 B8 00 00 00 00 00 DE FF FF E9 F7 FC
+  decode straight: 175/512
+
+formula=1 table=00090E14 in .rdata
+  ssn=0x7 -> 0045A9F1 sec=.text  CC CC CC CC CC CC CC 48 85 C9 0F 84 96 00 00 00 48 89 5C 24
+  ssn=0x17 -> 0045AADD sec=.text  C3 CC CC CC CC CC CC CC CC CC CC 8B 01 C1 E2 0F 33 D0 81 E2
+  ssn=0x36 -> 0045AADD sec=.text  C3 CC CC CC CC CC CC CC CC CC CC 8B 01 C1 E2 0F 33 D0 81 E2
+  ssn=0x16e -> 0045EECF sec=.text  48 8B 41 08 48 39 08 74 07 B9 03 00 00 00 CD 29 48 89 0B 40
+  decode straight: 104/512
+
+formula=2 table=000B13EC in .rdata
+  ssn=0x7 -> 003782EE sec=.text  48 8B 7B 08 33 D2 4C 8B 13 48 8B C7 48 F7 F5 48 8D 53 10 4C
+  ssn=0x17 -> 00378313 sec=.text  8B CE 4C 8B CD 4C 8B DD E9 D8 55 37 00 8B 01 41 8B F6 41 84
+  ssn=0x36 -> 0034743B sec=.text  48 A1 08 00 00 00 80 F7 FF FF 4C 8D 04 52 49 8B 91 78 03 00
+  ssn=0x16e -> 00347D61 sec=.text  48 8B CE E8 27 05 00 00 EB BB 83 BF E0 05 00 00 00 74 20 4D
+  decode straight: 448/512
+
+formula=1 table=000C2F7C in .rdata
+  ssn=0x7 -> 005507D6 sec=.text  8B 4D D0 48 89 47 28 48 89 4F 20 48 8B 81 D0 00 00 00 48 85
+  ssn=0x17 -> 002C17C4 sec=.text  48 8B D3 48 8D 0D BA BF B6 00 E8 6D 05 00 00 48 83 27 F7 E9
+  ssn=0x36 -> 005C83E0 sec=.text  48 8D 4D E0 48 89 75 E0 89 5D F0 48 89 7D E8 E8 08 10 00 00
+  ssn=0x16e -> 0068939E sec=.text  48 83 EC 20 33 DB 48 8B F9 48 39 59 28 75 04 33 C0 EB 35 48
+  decode straight: 130/512
+
+formula=1 table=000CC700 in .rdata
+  ssn=0x7 -> 005D1B64 sec=.text  41 3B C0 75 D7 C1 E8 18 C3 CC CC CC CC CC CC CC 48 89 5C 24
+  ssn=0x17 -> 005D1B64 sec=.text  41 3B C0 75 D7 C1 E8 18 C3 CC CC CC CC CC CC CC 48 89 5C 24
+  ssn=0x36 -> 005D1B64 sec=.text  41 3B C0 75 D7 C1 E8 18 C3 CC CC CC CC CC CC CC 48 89 5C 24
+  ssn=0x16e -> 00492B22 sec=.text  48 83 C4 20 5B C3 CC F7 D2 23 D0 EB E3 45 84 C9 74 9B 44 8A
+  decode straight: 188/512
+
+formula=2 table=000CE57C in .rdata
+  ssn=0x7 -> 0038A61F sec=.text  CC CC CC CC CC 48 89 5C 24 08 57 48 83 EC 20 48 83 3D A2 CF
+  ssn=0x17 -> 0038A678 sec=.text  CC CC CC CC CC CC CC CC 48 8B C4 48 89 58 08 48 89 68 10 48
+  ssn=0x36 -> 0038A7E7 sec=.text  48 83 C4 28 C3 CC E8 5A 05 03 00 49 8B 12 48 2B C2 48 3D 00
+  ssn=0x16e -> 00389BA7 sec=.text  48 8D 45 98 48 89 45 20 8B 83 70 41 00 00 48 89 45 A0 48 8D
+  decode straight: 327/512
+
+formula=2 table=00155170 in .edata
+  ssn=0x7 -> 00267A58 sec=.text  40 01 00 00 48 8B 05 DD 2C BA 00 48 33 C4 48 89 45 30 45 8B
+  ssn=0x17 -> 0027ED3C sec=.text  48 8B 43 08 49 3B C4 0F 87 C3 0A 00 00 4C 8B CE 48 83 3B 01
+  ssn=0x36 -> 00547020 sec=.text  57 48 83 EC 20 49 8B F0 45 8B F9 48 8B EA 45 8B C1 48 8B D9
+  ssn=0x16e -> 00205D50 sec=.text  48 83 EC 60 48 8B 05 E5 49 C0 00 48 33 C4 48 89 44 24 50 44
+  decode straight: 473/512
+
+formula=2 table=00155C14 in .edata
+  ssn=0x7 -> 002B7304 sec=.text  48 B8 00 00 00 00 00 DE FF FF 49 03 FD 48 C1 E7 04 48 8B C0
+  ssn=0x17 -> 002B7448 sec=.text  48 8B 84 24 80 00 00 00 48 85 C0 74 03 4C 89 28 B8 03 00 00
+  ssn=0x36 -> 00321490 sec=.text  48 8B 5D B0 49 83 C6 08 45 03 FA 4C 89 75 B8 48 81 45 98 00
+  ssn=0x16e -> 002766A8 sec=.text  48 8B 45 B8 48 8D 4D 18 0F 57 C0 48 89 45 10 41 B8 10 00 00
+  decode straight: 490/512
+
+formula=1 table=00155F4C in .edata
+  ssn=0x7 -> 0041C90C sec=.text  CC CC CC CC 48 83 EC 28 48 8B 05 D5 42 9E 00 E8 90 86 2A 00
+  ssn=0x17 -> 0061D98C sec=.text  89 85 90 00 00 00 48 8D 05 27 B4 0B 00 48 89 85 A0 00 00 00
+  ssn=0x36 -> 0055928C sec=.text  4C F0 10 83 7D E0 04 0F 84 88 00 00 00 48 8B CF E8 CF F8 FF
+  ssn=0x16e -> 0035885C sec=.text  89 6B 10 8B AC 24 A0 00 00 00 49 89 73 18 48 8B B4 24 A8 00
+  decode straight: 321/512
+
+formula=2 table=00156294 in .edata
+  ssn=0x7 -> 0026E80C sec=.text  89 74 24 20 8D 48 44 45 33 C9 41 B8 F0 27 00 00 E8 9F 04 29
+  ssn=0x17 -> 00294EE4 sec=.text  41 3B C1 0F 83 87 FE FF FF 44 8B C8 89 44 24 38 E9 7B FE FF
+  ssn=0x36 -> 00235D90 sec=.text  8B CC E8 A9 17 FE FF 48 8B 54 24 20 E9 47 FB FF FF 83 3D 78
+  ssn=0x16e -> 003F41D8 sec=.text  8B 74 24 50 48 83 C4 20 41 5F 41 5E 5F C3 CC 45 88 7E 18 49
+  decode straight: 469/512
+
+formula=2 table=00156B08 in .edata
+  ssn=0x7 -> 00296820 sec=.text  89 5C 24 70 48 FF C0 66 39 3C 43 75 F7 48 8B 0D CC 52 C7 00
+  ssn=0x17 -> 003BE57C sec=.text  48 0C 00 00 00 C7 44 24 20 03 19 60 01 E8 C2 75 E9 FF 48 8B
+  ssn=0x36 -> 00296898 sec=.text  48 85 C0 0F 84 54 FF FF FF 48 8B 40 08 4C 8B 40 40 4D 85 C0
+  ssn=0x16e -> 0039A4B8 sec=.text  8B 89 60 07 00 00 49 8B 91 68 07 00 00 89 44 24 38 0F B7 C0
+  decode straight: 498/512
+
+formula=2 table=001571D0 in .edata
+  ssn=0x7 -> 003CBE40 sec=.text  8B 91 10 01 00 00 85 D2 0F 85 A2 00 00 00 48 8B 89 00 02 00
+  ssn=0x17 -> 003FEA6C sec=.text  8B 05 A6 98 BC 00 4C 8B D2 49 F7 E1 49 D3 EA 48 D3 EA 41 2B
+  ssn=0x36 -> 002D169C sec=.text  48 8B 4F 34 49 B8 FD FF FF FF 07 00 00 00 0F B6 57 22 48 C1
+  ssn=0x16e -> 002D1090 sec=.text  41 54 41 55 41 56 41 57 48 83 EC 40 83 60 D4 00 4C 8B FA 44
+  decode straight: 502/512
+
+formula=2 table=001572B0 in .edata
+  ssn=0x7 -> 0023F944 sec=.text  8B 49 10 E8 A4 53 73 00 E9 B5 FA FF FF 41 8B FC E9 96 FD FF
+  ssn=0x17 -> 003F2A54 sec=.text  8B 5C 24 30 48 8B 74 24 38 48 83 C4 20 5F C3 CC CC CC CC CC
+  ssn=0x36 -> 00254218 sec=.text  CC CC CC CC CC CC CC CC 48 89 5C 24 18 44 89 4C 24 20 48 89
+  ssn=0x16e -> 002D1940 sec=.text  8B EF E9 E1 00 00 00 4C 8B A4 24 C0 00 00 00 49 8B D5 4D 8B
+  decode straight: 502/512
+
+formula=2 table=00157670 in .edata
+  ssn=0x7 -> 0033EC48 sec=.text  8B 74 24 50 44 0F B6 FB 4C 89 44 24 38 B2 11 49 8B CC E8 31
+  ssn=0x17 -> 003E615C sec=.text  48 61 6C 44 E8 8B 4F 7A 00 48 89 44 24 48 4C 8B E0 48 85 C0
+  ssn=0x36 -> 0039EC3C sec=.text  48 8D 44 24 30 48 89 44 24 20 48 C7 85 E8 02 00 00 08 00 00
+  ssn=0x16e -> 00297408 sec=.text  CC CC CC CC CC CC CC CC 40 55 53 56 57 41 54 41 56 41 57 48
+  decode straight: 506/512
+
+formula=2 table=00157E64 in .edata
+  ssn=0x7 -> 00306048 sec=.text  48 8D 54 24 68 48 8B CF E8 E3 0A 00 00 C6 87 1B 03 00 00 20
+  ssn=0x17 -> 00306120 sec=.text  8B 5C 24 58 48 83 C4 30 41 5E 5F 5E C3 CC 41 B8 0F 00 00 00
+  ssn=0x36 -> 00305D20 sec=.text  8B 83 5C 03 00 00 85 C0 75 13 48 83 BC 24 D0 00 00 00 00 75
+  ssn=0x16e -> 00298634 sec=.text  89 48 20 55 41 54 41 55 41 56 41 57 48 8B EC 48 83 EC 60 33
+  decode straight: 438/512
+
+formula=2 table=00157F80 in .edata
+  ssn=0x7 -> 00306574 sec=.text  40 0F 84 E5 FE FF FF E8 F0 65 F0 FF 84 C0 0F 84 D8 FE FF FF
+  ssn=0x17 -> 00306604 sec=.text  8B AC 24 C8 00 00 00 48 89 7B 40 48 8B 83 20 02 00 00 4C 8D
+  ssn=0x36 -> 00305D54 sec=.text  55 02 E9 3E FF FF FF 83 7E 50 00 0F 8C 4C FF FF FF 33 D2 48
+  ssn=0x16e -> 002AA504 sec=.text  48 83 C3 40 48 83 EF 01 75 E6 41 80 FC 11 74 5B F6 05 EB D5
+  decode straight: 367/512
+
+formula=1 table=00158978 in .edata
+  ssn=0x7 -> 002B7792 sec=.text  40 80 FF 02 48 8D 95 B0 00 00 00 41 B9 04 00 00 00 48 8D 8D
+  ssn=0x17 -> 002B7949 sec=.text  8B E8 4C 89 45 80 0F 85 E0 03 00 00 48 8B 55 A0 4C 8B FE 4D
+  ssn=0x36 -> 002B7C2B sec=.text  48 8D 8D 20 01 00 00 E8 B9 81 F6 FF 41 0F BA E5 1D 72 0B 48
+  ssn=0x16e -> 002B9CDC sec=.text  41 83 4F 08 20 EB 37 41 C7 47 30 02 00 00 00 48 B9 FF FF FF
+  decode straight: 512/512
+
+formula=1 table=00158BE8 in .edata
+  ssn=0x7 -> 002B8AB4 sec=.text  41 B8 01 00 00 00 48 89 44 24 28 48 8B CB 48 8B D6 C7 44 24
+  ssn=0x17 -> 002B8C97 sec=.text  CC 41 0F BA E5 1A 72 18 48 8B 46 28 48 0F BA E0 28 72 0D 48
+  ssn=0x36 -> 002B8F98 sec=.text  48 89 44 24 68 48 8B CE E8 9B E5 F5 FF 48 8D 5C 24 60 44 8B
+  ssn=0x16e -> 002BAE30 sec=.text  48 8B C2 48 03 C8 E8 35 32 FF FF 48 C1 E8 38 24 0F 40 3A F8
+  decode straight: 512/512

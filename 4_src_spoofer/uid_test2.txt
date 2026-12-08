@@ -1,0 +1,215 @@
+==== uid_test2 start ==== 
+boot: 
+
+7 декабря 2026 г. 17:14:55
+
+
+==== spaceport / smphost ==== 
+
+Name       Status StartType
+----       ------ ---------
+smphost   Running    Manual
+spaceport Running      Boot
+StorSvc   Running Automatic
+
+
+
+==== A: baseline ==== 
+
+
+DeviceId            : 0
+FriendlyName        : TOSHIBA-TR732
+SerialNumber        : 40FG8495X5QM
+UniqueId            : 58CE38CE00EE673C
+FirmwareVersion     : SBFA13.1
+FruId               : 98TB7533K4FP
+AdapterSerialNumber : 
+
+DeviceId            : 1
+FriendlyName        : XPG GAMMIX S79 BLADE
+SerialNumber        : 33D0_7C84_230B_BECA_7B8D_F319_2DC8_E969.
+UniqueId            : eui.0000000000000000707C18B1FEF525A5
+FirmwareVersion     : 3.2.J.M3
+FruId               : 2Q032LAA6ETT
+AdapterSerialNumber : 2Q032LAA6ETT        _0000
+
+
+
+==== A2: SPACES_PhysicalDisk raw ==== 
+
+
+ObjectId                         : {469f2fad-8520-11f1-8e7d-806e6f6e6963}:PD:{2c57a182-e370-7bd7-8971-ca9825e6b2c1}
+PassThroughClass                 : 
+PassThroughIds                   : 
+PassThroughNamespace             : 
+PassThroughServer                : 
+UniqueId                         : 58CE38CE00EE673C
+Description                      : 
+FriendlyName                     : TOSHIBA-TR732
+HealthStatus                     : 0
+Manufacturer                     : 
+Model                            : TOSHIBA-TR732
+OperationalDetails               : 
+OperationalStatus                : {2}
+PhysicalLocation                 : Integrated : Bus 2 : Device 0 : Function 1 : Adapter 0 : Port 3
+SerialNumber                     : 40FG8495X5QM
+AdapterSerialNumber              : 
+AllocatedSize                    : 480101883904
+BusType                          : 11
+CannotPoolReason                 : {7}
+CanPool                          : False
+DeviceId                         : 0
+EnclosureNumber                  : 
+FirmwareVersion                  : SBFA13.1
+FruId                            : 98TB7533K4FP
+IsIndicationEnabled              : False
+IsPartial                        : True
+LogicalSectorSize                : 512
+MediaType                        : 4
+OtherCannotPoolReasonDescription : 
+PartNumber                       : 
+PhysicalSectorSize               : 512
+Size                             : 480103981056
+SlotNumber                       : 
+SoftwareVersion                  : 
+SpindleSpeed                     : 0
+StoragePoolUniqueId              : 
+SupportedUsages                  : {1, 2, 3, 4...}
+UniqueIdFormat                   : 3
+Usage                            : 1
+VirtualDiskFootprint             : 0
+PSComputerName                   : 
+CimClass                         : root/Microsoft/Windows/Storage/Providers_v2:SPACES_PhysicalDisk
+CimInstanceProperties            : {ObjectId, PassThroughClass, PassThroughIds, PassThroughNamespace...}
+CimSystemProperties              : Microsoft.Management.Infrastructure.CimSystemProperties
+
+
+
+==== B: ram sweep (journal old-gt-new) ==== 
+OK   ram: cached identity patched again (31 run(s), 18254 range(s))
+ram_exit=0 
+==== C: after sweep ==== 
+
+
+DeviceId        : 0
+FriendlyName    : TOSHIBA-TR732
+SerialNumber    : 40FG8495X5QM
+UniqueId        : 58CE38CE00EE673C
+FirmwareVersion : SBFA13.1
+FruId           : 98TB7533K4FP
+
+DeviceId        : 1
+FriendlyName    : XPG GAMMIX S79 BLADE
+SerialNumber    : 33D0_7C84_230B_BECA_7B8D_F319_2DC8_E969.
+UniqueId        : eui.0000000000000000707C18B1FEF525A5
+FirmwareVersion : 3.2.J.M3
+FruId           : 2Q032LAA6ETT
+
+
+
+==== D: Discover(2) ==== 
+discover=0
+
+
+DeviceId        : 0
+FriendlyName    : TOSHIBA-TR732
+SerialNumber    : 40FG8495X5QM
+UniqueId        : 58CE38CE00EE673C
+FirmwareVersion : GFLS95.5
+FruId           : 98TB7533K4FP
+
+DeviceId        : 1
+FriendlyName    : XPG GAMMIX S79 BLADE
+SerialNumber    : 33D0_7C84_230B_BECA_7B8D_F319_2DC8_E969.
+UniqueId        : eui.0000000000000000707C18B1FEF525A5
+FirmwareVersion : 3.2.J.M3
+FruId           : 2Q032LAA6ETT
+
+
+
+==== E: stat ==== 
+     disk: armed=1 calls=3063 queries=1066 planted=1066 patches=284 ok=751 pending=264 errors=51 completions=1066 pdo=2
+     tpm: armed=0
+==== F: dump tail ==== 
+     dump: 1280 byte(s) from the last query
+     0000 44 44 4d 50 00 00 00 00 28 00 00 00 28 00 00 00 
+     0010 00 00 00 00 00 00 00 00 c0 df 9d 8f 8c 01 00 00 
+     0020 00 00 00 00 39 00 00 00 7a 00 00 00 8b 00 00 00 
+     0030 02 00 00 00 28 00 00 00 01 00 00 00 01 00 00 00 
+     0040 28 00 00 00 8c 01 00 00 00 00 00 01 00 00 00 00 
+     0050 39 00 00 00 7a 00 00 00 8b 00 00 00 11 00 00 00 
+     0060 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 
+     0070 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 
+     0080 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 
+     0090 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 
+     00a0 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 
+     00b0 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 
+     00c0 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 
+     00d0 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 
+     00e0 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 
+     00f0 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 
+     0100 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 
+     0110 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 
+     0120 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 
+     0130 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 
+     0140 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 
+     0150 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 
+     0160 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 
+     0170 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 
+     0180 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 
+     0190 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 
+     01a0 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 
+     01b0 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 
+     01c0 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 
+     01d0 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 
+     01e0 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 
+     01f0 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 
+     0200 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 
+     0210 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 
+     0220 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 
+     0230 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 
+     0240 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 
+     0250 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 
+     0260 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 
+     0270 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 
+     0280 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 
+     0290 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 
+     02a0 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 
+     02b0 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 
+     02c0 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 
+     02d0 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 
+     02e0 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 
+     02f0 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 
+     0300 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 
+     0310 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 
+     0320 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 
+     0330 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 
+     0340 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 
+     0350 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 
+     0360 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 
+     0370 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 
+     0380 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 
+     0390 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 
+     03a0 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 
+     03b0 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 
+     03c0 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 
+     03d0 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 
+     03e0 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 
+     03f0 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 
+     0400 47 41 54 45 02 00 00 00 2a 04 00 00 00 00 00 00 
+     0410 01 00 00 00 00 00 00 00 01 00 00 00 02 00 00 00 
+     0420 60 c0 1a 80 8e 82 ff ff 20 9e 15 80 8e 82 ff ff 
+     0430 01 00 00 00 07 00 00 00 18 00 00 00 00 00 00 00 
+     0440 5c 00 44 00 72 00 69 00 76 00 65 00 72 00 5c 00 
+     0450 64 00 69 00 73 00 6b 00 00 00 00 00 00 00 00 00 
+     0460 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 
+     0470 60 d0 1b 80 8e 82 ff ff 20 9e 15 80 8e 82 ff ff 
+     0480 01 00 00 00 07 00 00 00 18 00 00 00 00 00 00 00 
+     0490 5c 00 44 00 72 00 69 00 76 00 65 00 72 00 5c 00 
+     04a0 64 00 69 00 73 00 6b 00 00 00 00 00 00 00 00 00 
+     04b0 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 
+     04c0 20 9e 15 80 8e 82 ff ff 18 00 00 00 00 00 00 00 
+     04d0 5c 00 44 00 72 00 69 00 76 00 65 00 72 00 5c 00 
+     04e0 64 00 69 00 73 00 6b 00 00 00 c0 e9 05 f8 ff ff 
+     04f0 60 00 1b 8e 88 e2 ff ff 89 60 bc e9 05 f8 ff ff 
+uid_test2_done 

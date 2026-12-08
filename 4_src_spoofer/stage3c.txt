@@ -1,0 +1,130 @@
+==== stage3c start ==== 
+OK   apply: identity seed rotated; the next fake identity is new
+     driver: channel already answers
+     apply: disk=1 firmware=0 biosreg=0 nic=0 gpu=0 monitor=0 winid=0 volume=0 tpm=0 extra=0 traces=0 gameids=0 hostname=0 (kernel)
+     disk: kernel hook disarmed (0 rule(s), hits=34)
+DBG  disk \\.\PhysicalDrive0: bus=11 model="TOSHIBA-TR200" rev="SBFA13.1" serial="98TB7533K4FP"
+DBG  disk \\.\PhysicalDrive0: NAA 58CE38CE00EE673C
+DBG  disk \\.\PhysicalDrive0: ATA serial="98TB7533K4FP" fw="SBFA13.1" model="TOSHIBA-TR200" WWID=CE58EC38EE003C67
+DBG  disk \\.\PhysicalDrive0: VPD 0x80 "98TB7533K4FP"
+DBG  disk \\.\PhysicalDrive1: bus=17 model="XPG GAMMIX S70 BLADE" rev="3.2.J.M3" serial="0000_0000_0000_0000_707C_18B1_FEF5_25A5."
+DBG  disk \\.\PhysicalDrive1: StorageDeviceId eui.0000000000000000707C18B1FEF525A5
+DBG  disk \\.\PhysicalDrive1: NVMe controller SN="2Q032LAA6ETT        " MN="XPG GAMMIX S70 BLADE                    " FR="3.2.J.M3"
+DBG  disk \\.\PhysicalDrive1: NVMe namespace 1 NGUID=0000000000000000707C18B1FEF525A5 EUI64=707C181D03012BF1
+DBG  disk \\.\PhysicalDrive1: VPD 0x80 "0000_0000_0000_0000_707C_18B1_FEF5_25A5."
+OK   disk: 2 physical drive(s)
+OK   disk: kernel hook armed (2 rule(s), hits=34)
+OK   disk 0: 2 PnP value(s) changed, model "TOSHIBA-TR200" -> "TOSHIBA-TR597"
+OK   disk 0: 3 DEVICEMAP value(s) changed (SerialNumber/Identifier/InquiryData)
+     disk 0: serial "98TB7533K4FP" -> "21GB8787L1JJ" (kernel IOCTL hook)
+OK   disk 1: 1 PnP value(s) changed, model "XPG GAMMIX S70 BLADE" -> "XPG GAMMIX S60 BLADE"
+OK   disk 1: 4 DEVICEMAP value(s) changed (SerialNumber/Identifier/InquiryData)
+     disk 1: serial "0000_0000_0000_0000_707C_18B1_FEF5_25A5." -> "A516_12FB_3802_610A_AE03_0DDD_8A47_CE9A." (kernel IOCTL hook)
+DBG  storage: blanket hr=0x00000000
+DBG  storage: put hr=0x00000000
+DBG  storage: exec hr=0x00000000
+OK   disk: storage cache refreshed; Get-PhysicalDisk now reads the hook
+OK   disk: kernel hook armed; IOCTL_STORAGE_QUERY_PROPERTY, WMI and SetupAPI now agree on the replacement identity
+OK   wmi: restarted 2 provider host(s)
+     consistency: registry view vs raw hardware
+OK   consistency: SMBIOS cache matches raw firmware
+OK   consistency: CPU name matches CPUID
+OK   consistency: DEVICEMAP inquiry mirror matches the spoofed identity
+OK   consistency: WMI identity matches firmware (11 field(s))
+OK   consistency: 0 mismatch(es) - registry and hardware agree
+OK   apply: done
+apply_exit=0 
+     disk: armed=1 calls=243 queries=96 planted=96 patches=46 ok=60 pending=24 errors=12 completions=96 pdo=2
+     tpm: armed=0
+==== A: Get-Disk (partmgr live path) ==== 
+
+
+Number       : 0
+FriendlyName : TOSHIBA-TR597
+SerialNumber : 21GB8787L1JJ
+UniqueId     : 56D474159D83065E
+Path         : \\?\scsi#disk&ven_&prod_toshiba-tr200#5&221baba8&0&030000#{53f56307-b6bf-11d0-94f2-00a0c91efb8b}
+
+Number       : 1
+FriendlyName : XPG GAMMIX S60 BLADE
+SerialNumber : A516_12FB_3802_610A_AE03_0DDD_8A47_CE9A.
+UniqueId     : eui.A51612FB3802610AAE030DDD8A47CE9A
+Path         : \\?\scsi#disk&ven_nvme&prod_xpg_gammix_s70_b#5&3a4a84b5&0&000000#{53f56307-b6bf-11d0-94f2-00a0c91efb8b}
+
+
+
+==== A: Get-PhysicalDisk (SMP) ==== 
+
+
+DeviceId     : 0
+FriendlyName : TOSHIBA-TR597
+SerialNumber : 21GB8787L1JJ
+UniqueId     : 58CE38CE00EE673C
+
+DeviceId     : 1
+FriendlyName : XPG GAMMIX S60 BLADE
+SerialNumber : A516_12FB_3802_610A_AE03_0DDD_8A47_CE9A.
+UniqueId     : eui.0000000000000000707C18B1FEF525A5
+
+
+
+==== B: restart StorSvc + smphost, discover ==== 
+StorSvc restarted
+smphost restarted
+discover ret=0
+
+
+Number       : 0
+FriendlyName : TOSHIBA-TR597
+SerialNumber : 21GB8787L1JJ
+UniqueId     : 56D474159D83065E
+
+Number       : 1
+FriendlyName : XPG GAMMIX S60 BLADE
+SerialNumber : A516_12FB_3802_610A_AE03_0DDD_8A47_CE9A.
+UniqueId     : eui.A51612FB3802610AAE030DDD8A47CE9A
+
+
+
+
+
+DeviceId     : 0
+FriendlyName : TOSHIBA-TR597
+SerialNumber : 21GB8787L1JJ
+UniqueId     : 58CE38CE00EE673C
+
+DeviceId     : 1
+FriendlyName : XPG GAMMIX S60 BLADE
+SerialNumber : A516_12FB_3802_610A_AE03_0DDD_8A47_CE9A.
+UniqueId     : eui.0000000000000000707C18B1FEF525A5
+
+
+
+==== C: restore ==== 
+     restore: disk kernel hook disarmed
+     restore: tpm kernel hook disarmed
+     disk: kernel hook disarmed (0 rule(s), hits=89)
+OK   disk: cached identity restored in kernel RAM (0 run(s), 15836 range(s))
+OK   disk: restored 10 registry value(s), drift=0
+DBG  storage: blanket hr=0x00000000
+DBG  storage: put hr=0x00000000
+DBG  storage: exec hr=0x00000000
+OK   disk: storage cache refreshed; Get-PhysicalDisk is real again
+OK   restore: done
+
+
+DeviceId     : 0
+FriendlyName : TOSHIBA-TR200
+SerialNumber : 98TB7533K4FP
+UniqueId     : 58CE38CE00EE673C
+
+DeviceId     : 1
+FriendlyName : XPG GAMMIX S70 BLADE
+SerialNumber : 0000_0000_0000_0000_707C_18B1_FEF5_25A5.
+UniqueId     : eui.0000000000000000707C18B1FEF525A5
+
+
+
+     disk: armed=0 calls=473 queries=188 planted=188 patches=89 ok=113 pending=54 errors=21 completions=188 pdo=0
+     tpm: armed=0
+stage3c_done 

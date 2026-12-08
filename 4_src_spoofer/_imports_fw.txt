@@ -1,0 +1,94 @@
+
+Dump of file _fwprobe.exe
+
+File Type: EXECUTABLE IMAGE
+
+  Section contains the following imports:
+
+    KERNEL32.dll
+             140016000 Import Address Table
+             140020068 Import Name Table
+                     0 time date stamp
+                     0 Index of first forwarder reference
+
+                         292 GetLastError
+                         57D SetLastError
+                         318 GetSystemFirmwareTable
+                         486 QueryPerformanceCounter
+                         247 GetCurrentProcessId
+                         24B GetCurrentThreadId
+                         31F GetSystemTimeAsFileTime
+                         39F InitializeSListHead
+                         5BD SetUnhandledExceptionFilter
+                         306 GetStartupInfoW
+                         2AA GetModuleHandleW
+                         3BD IsProcessorFeaturePresent
+                         664 WriteConsoleW
+                         51C RtlUnwindEx
+                         1C7 FlsAlloc
+                         1C9 FlsGetValue
+                         1CB FlsSetValue
+                         1C8 FlsFree
+                         15C EnterCriticalSection
+                         3F5 LeaveCriticalSection
+                         39C InitializeCriticalSectionEx
+                         134 DeleteCriticalSection
+                         516 RtlLookupFunctionEntry
+                         158 EncodePointer
+                         49D RaiseException
+                         518 RtlPcToFileHeader
+                         308 GetStdHandle
+                         665 WriteFile
+                         2A6 GetModuleFileNameW
+                         246 GetCurrentProcess
+                         18B ExitProcess
+                         5DD TerminateProcess
+                         1D9 FreeLibrary
+                         2A9 GetModuleHandleExW
+                         2E2 GetProcAddress
+                         204 GetCommandLineA
+                         205 GetCommandLineW
+                         381 HeapAlloc
+                         50E RtlCaptureContext
+                         51D RtlVirtualUnwind
+                         3B5 IsDebuggerPresent
+                         600 UnhandledExceptionFilter
+                         385 HeapFree
+                         61F VirtualProtect
+                         3FB LoadLibraryExW
+                          B8 CompareStringW
+                         3E9 LCMapStringW
+                         27F GetFileType
+                         1A2 FindClose
+                         1A8 FindFirstFileExW
+                         1B9 FindNextFileW
+                         3C3 IsValidCodePage
+                         1E0 GetACP
+                         2CB GetOEMCP
+                         1EF GetCPInfo
+                         428 MultiByteToWideChar
+                         651 WideCharToMultiByte
+                         267 GetEnvironmentStringsW
+                         1D8 FreeEnvironmentStringsW
+                         55F SetEnvironmentVariableW
+                         598 SetStdHandle
+                         30D GetStringTypeW
+                         2E9 GetProcessHeap
+                         1CD FlushFileBuffers
+                         22E GetConsoleOutputCP
+                         22A GetConsoleMode
+                         27D GetFileSizeEx
+                         56E SetFilePointerEx
+                         38A HeapSize
+                         388 HeapReAlloc
+                          A2 CloseHandle
+                          EB CreateFileW
+
+  Summary
+
+        2000 .data
+        1000 .fptable
+        2000 .pdata
+        B000 .rdata
+        1000 .reloc
+       15000 .text

@@ -1,0 +1,54 @@
+=== A before === 
+
+
+DeviceId            : 0
+FriendlyName        : TOSHIBA-TR641
+SerialNumber        : 98BY1422D6LR
+UniqueId            : 58CE38CE00EE673C
+AdapterSerialNumber : 
+
+DeviceId            : 1
+FriendlyName        : XPG GAMMIX S70 BLADE
+SerialNumber        : 7E57_DF0D_8741_E485_F3EB_EA17_6B95_665A.
+UniqueId            : eui.0000000000000000707C18B1FEF525A5
+AdapterSerialNumber : 2Q032LAA6ETT        _0000
+
+
+
+=== B after WmiPrvSE kill === 
+
+
+DeviceId            : 0
+FriendlyName        : TOSHIBA-TR641
+SerialNumber        : 98BY1422D6LR
+UniqueId            : 58CE38CE00EE673C
+AdapterSerialNumber : 
+
+DeviceId            : 1
+FriendlyName        : XPG GAMMIX S70 BLADE
+SerialNumber        : 7E57_DF0D_8741_E485_F3EB_EA17_6B95_665A.
+UniqueId            : eui.0000000000000000707C18B1FEF525A5
+AdapterSerialNumber : 2Q032LAA6ETT        _0000
+
+
+
+=== C after StorSvc/smphost restart === 
+
+
+DeviceId            : 0
+FriendlyName        : TOSHIBA-TR641
+SerialNumber        : 98BY1422D6LR
+UniqueId            : 58CE38CE00EE673C
+AdapterSerialNumber : 
+
+DeviceId            : 1
+FriendlyName        : XPG GAMMIX S70 BLADE
+SerialNumber        : 7E57_DF0D_8741_E485_F3EB_EA17_6B95_665A.
+UniqueId            : eui.0000000000000000707C18B1FEF525A5
+AdapterSerialNumber : 2Q032LAA6ETT        _0000
+
+
+
+=== D after Winmgmt restart === 
+=== E Get-PhysicalDisk plain === 
+done 

@@ -1,0 +1,937 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Felonious Funnery — Rob Run</title>
+<style>
+/* GameSense-remake skin: beveled frame, gradient strip, icon rail, child
+   panels. Layout is the same 9-column family as the reference, collapsed to
+   two fluid columns so the page works at both 976px and 150% DPI. */
+:root{
+  color-scheme:dark;
+  --bg:#171717;
+  --panel:#171717;
+  --rail:#0c0c0c;
+  --line:#282828;
+  --hair:#202020;
+  --black:#0c0c0c;
+  --text:#cdcdcd;
+  --muted:#9d9d9d;
+  --faint:#5a5a5a;
+  --accent:#a3d41f;
+  --special:#b6b665;
+  --warn:#ffb020;
+}
+*{box-sizing:border-box}
+html,body{height:100%}
+body{
+  margin:0;background:#000;color:var(--text);overflow:hidden;
+  font:11.5px/1.35 Verdana,'Segoe UI',Tahoma,sans-serif;
+  -webkit-font-smoothing:antialiased;user-select:none;
+}
+button,input,select{font:inherit;color:inherit}
+::selection{background:var(--accent);color:#0c0c0c}
+
+/* Window frame: six nested 1px rings (12,61,43,43,43,61). */
+#app{
+  position:fixed;inset:0;display:flex;flex-direction:column;padding:6px;
+  background:radial-gradient(130% 90% at 50% 0,#1b1b1b 0,#171717 52%,#141414 100%);
+  border:1px solid #0c0c0c;isolation:isolate;
+  box-shadow:inset 0 0 0 1px #3d3d3d,inset 0 0 0 2px #2b2b2b,
+             inset 0 0 0 3px #2b2b2b,inset 0 0 0 4px #2b2b2b,inset 0 0 0 5px #3d3d3d;
+}
+#app::after{
+  content:"";position:absolute;inset:0;pointer-events:none;z-index:100;opacity:.035;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2'/%3E%3C/filter%3E%3Crect width='140' height='140' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+/* Signature strip: cyan -> magenta -> lime. */
+.strip{
+  flex:none;height:4px;margin:0 1px 1px;
+  background:linear-gradient(90deg,#37b1da 0%,#cc46cd 50%,#cce335 100%);
+  border-bottom:1px solid #000;box-shadow:0 1px 0 #060606;
+}
+
+/* Slim title bar (drag handle). */
+header{
+  flex:none;height:26px;display:flex;align-items:center;gap:8px;padding:0 2px;
+  border-bottom:1px solid #0c0c0c;
+  background:linear-gradient(180deg,#1b1b1b,#141414);
+  touch-action:none;cursor:grab;
+}
+header.dragging{cursor:grabbing}
+.brand{display:flex;align-items:center;gap:7px;min-width:0}
+.brand .mark{
+  width:12px;height:12px;flex:none;background:linear-gradient(135deg,#37b1da,#cc46cd 50%,#cce335);
+  box-shadow:0 0 0 1px #000;
+}
+.brand b{
+  font:700 9.5px Verdana,Tahoma,sans-serif;letter-spacing:.16em;text-transform:uppercase;
+  color:#8a8a8a;white-space:nowrap;
+}
+.brand b i{font-style:normal;color:var(--accent)}
+.spacer{flex:1}
+
+.pill{
+  display:inline-flex;align-items:center;gap:5px;height:17px;padding:0 7px;
+  border:1px solid var(--line);background:#101010;color:#7a7a7a;
+  font-size:9.5px;white-space:nowrap;
+}
+.pill i{width:5px;height:5px;border-radius:50%;background:#444;flex:none;transition:background .2s}
+.pill[data-live="1"]{color:var(--text);border-color:#33440a}
+.pill[data-live="1"] i{background:var(--accent);box-shadow:0 0 4px #a3d41f}
+.pill em{font-style:normal;font-variant-numeric:tabular-nums}
+
+.hact{display:flex;align-items:center;gap:4px}
+.btn{
+  height:19px;padding:0 8px;border:1px solid #0c0c0c;
+  background:linear-gradient(180deg,#242424,#1c1c1c);color:#b5b5b5;
+  font-size:10px;cursor:pointer;box-shadow:inset 0 0 0 1px #00000033;
+  transition:background .1s,color .1s;
+}
+.btn:hover{background:linear-gradient(180deg,#2c2c2c,#222);color:#e6e6e6}
+.btn:active{transform:translateY(1px)}
+.btn.icon{width:19px;padding:0;font-size:12px;line-height:1;color:#9d9d9d}
+.btn.icon:hover{color:#fff}
+.btn:focus-visible,.pill:focus-visible{outline:1px solid var(--accent);outline-offset:1px}
+
+/* Body: rail + pages. */
+.body{display:flex;flex:1;min-height:0;margin-top:1px}
+nav{
+  width:84px;flex:none;display:flex;flex-direction:column;
+  background:var(--rail);border-right:1px solid var(--line);
+  box-shadow:1px 0 0 #000;padding:0;
+}
+nav button{
+  position:relative;height:62px;flex:none;border:0;border-bottom:1px solid var(--line);
+  background:var(--rail);color:#5a5a5a;cursor:pointer;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;
+  transition:background .1s,color .1s;
+}
+nav button svg{width:21px;height:21px;flex:none}
+nav button span{
+  font:8px Verdana,Tahoma,sans-serif;letter-spacing:.09em;text-transform:uppercase;
+}
+nav button:hover{background:#101010;color:#8c8c8c}
+nav button[aria-selected="true"]{
+  background:var(--bg);color:#d2d2d2;border-bottom-color:var(--hair);
+  box-shadow:inset 0 1px 0 var(--line),inset 0 -1px 0 #000;
+}
+nav button[aria-selected="true"] span{color:#d2d2d2}
+nav button:focus-visible{outline:1px solid var(--accent);outline-offset:-2px}
+nav .ver{
+  margin-top:auto;padding:7px 0 6px;text-align:center;
+  font:8px Verdana,sans-serif;letter-spacing:.12em;color:#3a3a3a;
+}
+
+main{flex:1;min-width:0;overflow-y:auto;overflow-x:hidden;padding:9px 11px 11px;scrollbar-gutter:stable}
+main::-webkit-scrollbar{width:9px}
+main::-webkit-scrollbar-thumb{background:#414141;border:3px solid var(--bg)}
+main::-webkit-scrollbar-thumb:hover{background:#555}
+main::-webkit-scrollbar-track{background:transparent}
+
+/* Page heading: one compact line, reference has none but this keeps context. */
+.phead{display:flex;align-items:baseline;gap:9px;padding:1px 1px 7px;min-width:0}
+.phead h1{
+  margin:0;font:700 11px Tahoma,sans-serif;letter-spacing:.14em;
+  text-transform:uppercase;color:#d2d2d2;white-space:nowrap;
+}
+.phead p{
+  margin:0;color:var(--faint);font-size:10px;line-height:1.2;
+  overflow:hidden;text-overflow:ellipsis;white-space:nowrap;
+}
+
+/* Panels = reference child windows. */
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;align-items:start}
+.col{display:flex;flex-direction:column;gap:8px;min-width:0}
+.panel{
+  position:relative;min-width:0;border:1px solid var(--line);
+  background:linear-gradient(180deg,#191919,#161616);
+  box-shadow:inset 0 0 0 1px #000;
+}
+.panel>h2{
+  position:relative;margin:0;height:23px;display:flex;align-items:center;padding:0 10px;
+  font:700 10.5px Tahoma,sans-serif;color:var(--text);
+  background:linear-gradient(180deg,#1f1f1f,#191919 72%,#171717);
+  border-bottom:1px solid var(--hair);text-shadow:0 1px 0 #000;
+}
+.panel>h2::after{
+  content:"";position:absolute;right:8px;top:9px;
+  border-left:3px solid transparent;border-right:3px solid transparent;
+  border-top:4px solid #6a6a6a;
+}
+.panel>.rows{padding:5px 10px 7px}
+.panel>.chips{padding:6px 10px 8px}
+.note{
+  margin:5px 0 0;padding:5px 0 0;border-top:1px solid var(--hair);
+  color:#6a6a6a;font-size:9.5px;line-height:1.45;
+}
+.panel>.note{margin:0 10px 8px}
+
+/* Rows. */
+.row{display:flex;align-items:center;gap:7px;min-height:21px;cursor:pointer;color:var(--text)}
+.row>span{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.row:hover{color:#e6e6e6}
+.row input{position:absolute;opacity:0;width:0;height:0;pointer-events:none}
+.cb{
+  flex:none;width:9px;height:9px;border:1px solid #0c0c0c;
+  background:linear-gradient(180deg,#4d4d4d,#2f2f2f);
+  box-shadow:inset 0 0 0 1px #00000033;transition:background .1s;
+}
+.row:hover .cb{background:linear-gradient(180deg,#555,#373737)}
+input:checked+.cb{
+  background:linear-gradient(180deg,var(--accent),#7fa516);
+  box-shadow:inset 0 0 0 1px #00000040;
+}
+input:focus-visible+.cb{outline:1px solid var(--accent);outline-offset:1px}
+.special{color:var(--special)}
+
+/* Sliders: label above, accent fill, value printed on the bar. */
+.srow{display:block;padding:2px 0 4px}
+.srow>.lab{display:block;color:var(--text);font-size:11px;margin-bottom:3px}
+.bar{
+  --pct:0%;position:relative;display:block;height:11px;
+  background:linear-gradient(180deg,#484848,#343434);
+  border:1px solid #0c0c0c;box-shadow:inset 0 1px 0 #00000040;
+}
+.bar .fill{
+  position:absolute;left:1px;top:1px;bottom:1px;width:var(--pct);max-width:calc(100% - 2px);
+  background:var(--accent);box-shadow:inset -18px 0 20px -12px #000;pointer-events:none;
+}
+.bar output{
+  position:absolute;right:5px;top:50%;transform:translateY(-50%);
+  font:700 9.5px Tahoma,sans-serif;color:#fff;white-space:nowrap;pointer-events:none;
+  text-shadow:0 1px 1px #000,0 0 3px #000;
+}
+.bar input[type=range]{
+  position:absolute;inset:0;width:100%;height:100%;margin:0;padding:0;
+  appearance:none;background:transparent;opacity:0;cursor:pointer;
+}
+.bar:focus-within{outline:1px solid #a3d41f55;outline-offset:1px}
+
+/* Combo boxes. */
+.field{display:block;padding:2px 0 4px}
+.field>.lab{display:block;color:var(--text);font-size:11px;margin-bottom:3px}
+.combo{
+  position:relative;display:block;height:21px;
+  background:linear-gradient(180deg,#242424,#1e1e1e);
+  border:1px solid #0c0c0c;box-shadow:inset 0 0 0 1px #00000033;
+}
+.combo select{
+  appearance:none;width:100%;height:100%;border:0;background:transparent;
+  color:var(--muted);font:11px Verdana,sans-serif;padding:0 18px 0 6px;cursor:pointer;
+}
+.combo select option{background:#1e1e1e;color:var(--text)}
+.combo:hover select{color:var(--text)}
+.combo::after{
+  content:"";position:absolute;right:7px;top:8px;pointer-events:none;
+  border-left:3px solid transparent;border-right:3px solid transparent;border-top:4px solid var(--muted);
+}
+.combo:focus-within{outline:1px solid #a3d41f55;outline-offset:1px}
+
+/* Key bind. */
+.bind{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:2px 0 4px}
+.bind>span{font-size:11px}
+.bind button{
+  height:21px;min-width:78px;padding:0 8px;border:1px solid #0c0c0c;
+  background:linear-gradient(180deg,#242424,#1e1e1e);color:var(--text);
+  font:11px Verdana,sans-serif;cursor:pointer;box-shadow:inset 0 0 0 1px #00000033;
+}
+.bind button:hover{background:linear-gradient(180deg,#2b2b2b,#222);color:#fff}
+.bind button.arm{color:var(--accent);border-color:#33440a;background:#1a1c12}
+
+/* Chips (rarity filter). */
+.chips{display:flex;flex-wrap:wrap;gap:4px 11px}
+.chip{display:flex;align-items:center;gap:6px;cursor:pointer;color:var(--text);font-size:11px}
+.chip input{position:absolute;opacity:0;width:0;height:0;pointer-events:none}
+.chip:hover{color:#e6e6e6}
+
+/* Colour swatches. */
+.swatch{display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:26px}
+.swatch .meta{display:flex;flex-direction:column;line-height:1.2;min-width:0}
+.swatch .meta>span:first-child{font-size:11px}
+.swatch .hex{font:9px ui-monospace,Consolas,monospace;color:var(--faint)}
+input[type=color]{
+  width:26px;height:17px;flex:none;padding:0;border:1px solid #0c0c0c;
+  background:#0c0c0c;cursor:pointer;
+}
+input[type=color]::-webkit-color-swatch-wrapper{padding:1px}
+input[type=color]::-webkit-color-swatch{border:0}
+
+/* Status + legend. */
+.status{
+  display:flex;align-items:center;justify-content:space-between;gap:10px;
+  margin-top:4px;padding-top:5px;border-top:1px solid var(--hair);
+  color:#7a7a7a;font-size:10px;
+}
+.status output{color:var(--text)}
+.status output[data-bad="1"]{color:var(--warn)}
+.legend{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:3px 12px}
+.legend span{display:flex;align-items:center;gap:6px;color:var(--muted);font-size:10px}
+.legend i{width:6px;height:6px;border-radius:50%;background:var(--c);flex:none}
+
+/* Footer. */
+footer{
+  flex:none;height:21px;display:flex;align-items:center;gap:7px;padding:0 8px;
+  background:var(--rail);border-top:1px solid var(--line);
+  color:var(--faint);font-size:9px;letter-spacing:.02em;
+}
+footer .dot{width:5px;height:5px;border-radius:50%;background:#333;flex:none}
+footer .dot[data-live="1"]{background:var(--accent);box-shadow:0 0 4px #a3d41f}
+footer .keys{margin-left:auto;display:flex;gap:10px;white-space:nowrap}
+footer b{font-weight:700;color:#8a8a8a}
+#preview{display:none;padding:0 5px;border:1px solid #4a3a22;color:var(--warn);letter-spacing:.06em;text-transform:uppercase}
+body[data-preview="1"] #preview{display:inline-block}
+
+/* Toast. */
+#toast{
+  position:absolute;right:14px;bottom:30px;z-index:110;transform:translateY(6px);
+  max-width:70%;padding:6px 10px;border:1px solid #333;background:#1c1c1c;
+  color:var(--text);font-size:10.5px;box-shadow:0 8px 24px #0009;
+  opacity:0;pointer-events:none;transition:opacity .15s,transform .15s;
+}
+#toast.up{opacity:1;transform:translateY(0)}
+
+/* Narrow: icon-only rail, single column. */
+@media (max-width:640px){
+  nav{width:58px}
+  nav button{height:54px}
+  nav button span{display:none}
+  .grid{grid-template-columns:1fr}
+  .phead p{display:none}
+}
+@media (max-width:520px){
+  .legend{grid-template-columns:1fr}
+  .brand b{display:none}
+}
+@media (prefers-reduced-motion:reduce){
+  *{transition:none!important}
+}
+</style>
+</head>
+<body>
+<div id="app">
+
+  <div class="strip" aria-hidden="true"></div>
+
+  <header id="head">
+    <div class="brand">
+      <i class="mark" aria-hidden="true"></i>
+      <b>Felonious <i>Funnery</i></b>
+    </div>
+    <div class="spacer"></div>
+    <span class="pill" id="pill" data-live="0" role="status"><i aria-hidden="true"></i><em>No game</em></span>
+    <div class="hact">
+      <button class="btn" id="save" type="button" title="Save settings">Save</button>
+      <button class="btn" id="load" type="button" title="Load settings">Load</button>
+      <button class="btn icon" id="close" type="button" aria-label="Close menu" title="Close (Esc)">&times;</button>
+    </div>
+  </header>
+
+  <div class="body">
+    <nav id="rail" role="tablist" aria-label="Menu sections">
+      <button type="button" role="tab" data-tab="players" aria-selected="true" aria-controls="players" tabindex="0">
+        <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" aria-hidden="true"><circle cx="6" cy="5.2" r="2.2"/><path d="M2.3 13.2c0-2 1.7-3.4 3.7-3.4s3.7 1.4 3.7 3.4"/><circle cx="11.6" cy="5.9" r="1.7"/><path d="M10.2 9.9c1.8 0 3.2 1.2 3.2 3.1"/></svg>
+        <span>Players</span>
+      </button>
+      <button type="button" role="tab" data-tab="labels" aria-selected="false" aria-controls="labels" tabindex="-1">
+        <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linejoin="round" aria-hidden="true"><path d="M2.6 8.6V4.2c0-.9.7-1.6 1.6-1.6h4.4L13.4 7.4 8.2 12.6 2.6 8.6Z"/><circle cx="5.6" cy="5.6" r=".9"/></svg>
+        <span>Labels</span>
+      </button>
+      <button type="button" role="tab" data-tab="loot" aria-selected="false" aria-controls="loot" tabindex="-1">
+        <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linejoin="round" aria-hidden="true"><path d="M2.8 6.4 8 3l5.2 3.4v5.2L8 15 2.8 11.6V6.4Z"/><path d="M2.8 6.4 8 9.8l5.2-3.4M8 9.8V15" opacity=".55"/></svg>
+        <span>Loot</span>
+      </button>
+      <button type="button" role="tab" data-tab="aim" aria-selected="false" aria-controls="aim" tabindex="-1">
+        <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" aria-hidden="true"><circle cx="8" cy="8" r="4.4"/><path d="M8 1.4v2.6M8 12v2.6M1.4 8h2.6M12 8h2.6"/></svg>
+        <span>Aim</span>
+      </button>
+      <button type="button" role="tab" data-tab="radar" aria-selected="false" aria-controls="radar" tabindex="-1">
+        <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" aria-hidden="true"><circle cx="8" cy="8" r="6"/><path d="M8 8l3.4-3.4"/><circle cx="8" cy="8" r="2.2" opacity=".55"/></svg>
+        <span>Radar</span>
+      </button>
+      <button type="button" role="tab" data-tab="colors" aria-selected="false" aria-controls="colors" tabindex="-1">
+        <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linejoin="round" aria-hidden="true"><path d="M8 2.2c2.6 3.1 4.1 4.8 4.1 6.7a4.1 4.1 0 0 1-8.2 0c0-1.9 1.5-3.6 4.1-6.7Z"/></svg>
+        <span>Colors</span>
+      </button>
+      <div class="ver">RR&nbsp;30</div>
+    </nav>
+
+    <main id="pages">
+
+      <!-- Players. -->
+      <section id="players" role="tabpanel" aria-label="Players">
+        <div class="phead"><h1>Players</h1><p>What the overlay draws around other characters, and how it decides who counts as friendly.</p></div>
+        <div class="grid">
+          <div class="col">
+            <article class="panel">
+              <h2>Visibility</h2>
+              <div class="rows">
+                <label class="row"><input type="checkbox" data-key="enabled" checked><i class="cb"></i><span>Enable overlay</span></label>
+                <label class="row"><input type="checkbox" data-key="show_self"><i class="cb"></i><span>Show own character</span></label>
+                <label class="row"><input type="checkbox" data-key="show_clan" checked><i class="cb"></i><span>Clan members</span></label>
+                <label class="row"><input type="checkbox" id="show_party" data-key="show_party" checked><i class="cb"></i><span>Party teammates</span></label>
+                <label class="row"><input type="checkbox" data-key="show_police" checked><i class="cb"></i><span>Police coworkers</span></label>
+                <label class="row"><input type="checkbox" data-key="show_npcs" id="show_npcs" checked><i class="cb"></i><span>NPC</span></label>
+                <label class="row"><input type="checkbox" data-key="show_cops" id="show_cops" checked><i class="cb"></i><span>Cops</span></label>
+                <label class="row"><input type="checkbox" data-key="show_robbers" id="show_robbers" checked><i class="cb"></i><span>Criminals</span></label>
+                <label class="row"><input type="checkbox" data-key="show_civilians" id="show_civilians" checked><i class="cb"></i><span>Civilian</span></label>
+                <label class="row"><input type="checkbox" data-key="show_prisoners" id="show_prisoners" checked><i class="cb"></i><span>Prisoners</span></label>
+              </div>
+              <p class="note">Cops blue, civilians green, criminals red, prisoners orange. NPC visibility is filtered separately.</p>
+            </article>
+            <article class="panel">
+              <h2>Rendering</h2>
+              <div class="rows">
+                <label class="row"><input type="checkbox" data-key="show_box" checked><i class="cb"></i><span>Boxes</span></label>
+                <label class="row"><input type="checkbox" data-key="show_skeleton" checked><i class="cb"></i><span>Skeleton</span></label>
+                <label class="row"><input type="checkbox" data-key="show_head" checked><i class="cb"></i><span>Head marker</span></label>
+                <label class="row"><input type="checkbox" data-key="cham_on"><i class="cb"></i><span>Chams</span></label>
+              </div>
+            </article>
+          </div>
+          <div class="col">
+            <article class="panel">
+              <h2>Vehicles</h2>
+              <div class="rows">
+                <label class="row"><input type="checkbox" data-key="vehicle_chams"><i class="cb"></i><span>Vehicle chams</span></label>
+                <label class="row"><input type="checkbox" data-key="show_vehicle_markers"><i class="cb"></i><span>Vehicle markers</span></label>
+                <label class="row"><input type="checkbox" data-key="show_vehicle_occupants"><i class="cb"></i><span>Vehicle occupants</span></label>
+                <label class="row"><input type="checkbox" id="show_vehicle_owner" data-key="show_vehicle_owner" checked><i class="cb"></i><span>Vehicle owner</span></label>
+              </div>
+              <p class="note">Seated characters use the vehicle transform; skeletons are suppressed in a car.</p>
+            </article>
+            <article class="panel">
+              <h2>Ranges</h2>
+              <div class="rows">
+                <label class="srow"><span class="lab">ESP range</span><span class="bar"><i class="fill"></i><output></output><input type="range" min="0" max="2000" step="10" value="300" data-key="max_distance" data-scale="100" data-unit=" m"></span></label>
+                <label class="srow"><span class="lab">Skeleton range</span><span class="bar"><i class="fill"></i><output></output><input type="range" min="0" max="2000" step="10" value="150" data-key="skel_distance" data-scale="100" data-unit=" m"></span></label>
+                <label class="srow"><span class="lab">Box thickness</span><span class="bar"><i class="fill"></i><output></output><input type="range" id="esp_box_thickness" min="1" max="4" step="1" value="2" data-key="line_w" data-unit=" px"></span></label>
+                <label class="srow"><span class="lab">Label range</span><span class="bar"><i class="fill"></i><output></output><input type="range" id="esp_text_distance" min="0" max="2000" step="10" value="150" data-key="esp_text_distance" data-scale="100" data-unit=" m"></span></label>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- Labels. -->
+      <section id="labels" role="tabpanel" aria-label="Labels" hidden>
+        <div class="phead"><h1>Labels</h1><p>Text attached to each marker. Every line costs vertical space, so enable only what you read mid-fight.</p></div>
+        <div class="grid">
+          <div class="col">
+            <article class="panel">
+              <h2>Text lines</h2>
+              <div class="rows">
+                <label class="row"><input type="checkbox" id="esp_nickname" data-key="show_name" checked><i class="cb"></i><span>Nicknames</span></label>
+                <label class="row"><input type="checkbox" data-key="show_weapon" checked><i class="cb"></i><span>Weapon names</span></label>
+                <label class="row"><input type="checkbox" id="esp_weapon_icon" data-key="esp_weapon_icon" checked><i class="cb"></i><span>Weapon icons</span></label>
+                <label class="row"><input type="checkbox" id="esp_weapon_mk" data-key="esp_weapon_mk" checked><i class="cb"></i><span>Weapon MK level</span></label>
+                <label class="row"><input type="checkbox" id="esp_role_label" data-key="esp_role_label" checked><i class="cb"></i><span>Role labels</span></label>
+                <label class="row"><input type="checkbox" id="esp_distance" data-key="show_distance" checked><i class="cb"></i><span>Distance</span></label>
+                <label class="row"><input type="checkbox" data-key="show_armor" checked><i class="cb"></i><span>Armor shield</span></label>
+                <label class="row"><input type="checkbox" data-key="show_crouch"><i class="cb"></i><span>Crouching</span></label>
+                <label class="row"><input type="checkbox" id="esp_health_bar" data-key="show_health"><i class="cb"></i><span>Health bar</span></label>
+              </div>
+            </article>
+          </div>
+          <div class="col">
+            <article class="panel">
+              <h2>Preview</h2>
+              <div class="rows">
+                <div class="legend" style="grid-template-columns:minmax(0,1fr)">
+                  <span><i style="--c:#9d9d9d"></i>Known nickname above the role label</span>
+                  <span><i style="--c:#ffb020"></i>Weapon icon/name below; armor shield on the left</span>
+                  <span><i style="--c:#a3d41f"></i>Distance in metres</span>
+                </div>
+                <p class="note">Distance is measured from the camera, matching what the game reports, not from the character root.</p>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- Loot. -->
+      <section id="loot" role="tabpanel" aria-label="Loot" hidden>
+        <div class="phead"><h1>Loot</h1><p>World items, containers and nodes, filtered by rarity.</p></div>
+        <div class="grid">
+          <div class="col">
+            <article class="panel">
+              <h2>Sources</h2>
+              <div class="rows">
+                <label class="row"><input type="checkbox" id="show_loot_ents" data-key="show_loot"><i class="cb"></i><span>Loot ESP</span></label>
+                <label class="row"><input type="checkbox" data-key="show_loot_nodes"><i class="cb"></i><span>Loot nodes</span></label>
+                <label class="row"><input type="checkbox" data-key="show_containers"><i class="cb"></i><span>Containers</span></label>
+                <label class="row"><input type="checkbox" data-key="show_doors"><i class="cb"></i><span>Doors</span></label>
+                <label class="row"><input type="checkbox" data-key="show_dropped_loot"><i class="cb"></i><span>Dropped loot</span></label>
+                <label class="row"><input type="checkbox" data-key="show_vehicle_loot"><i class="cb"></i><span>Vehicle loot</span></label>
+              </div>
+            </article>
+            <article class="panel">
+              <h2>Reveal</h2>
+              <div class="rows">
+                <label class="row"><input type="checkbox" data-key="insta_loot"><i class="cb"></i><span class="special">Insta loot</span></label>
+                <p class="note">Skips the per-cell reveal animation. Client-side; the game still runs its own slot update.</p>
+              </div>
+            </article>
+            <article class="panel">
+              <h2>Auto loot</h2>
+              <div class="rows">
+                <label class="row"><input type="checkbox" data-key="autoloot" checked><i class="cb"></i><span>Auto loot</span></label>
+                <label class="srow"><span class="lab">Loot range</span><span class="bar"><i class="fill"></i><output></output><input type="range" min="2" max="50" step="1" value="12" data-key="autoloot_range" data-unit=" m"></span></label>
+                <div class="bind"><span>Interact key</span><button type="button" data-bind="autoloot_key">E</button></div>
+              </div>
+              <p class="note">Holds the interact key while a container or body is in reach and writes loot inside the range.</p>
+            </article>
+          </div>
+          <div class="col">
+            <article class="panel">
+              <h2>Item prices</h2>
+              <div class="rows">
+                <label class="row"><input type="checkbox" id="show_loot_price" data-key="show_loot_price" checked><i class="cb"></i><span>Show prices</span></label>
+                <label class="field"><span class="lab">Price source</span><span class="combo"><select id="loot_price_source" data-key="loot_price_source"><option value="0">NPC sale price</option><option value="1">Base price</option><option value="2">NPC + base price</option><option disabled>Market price unavailable</option></select></span></label>
+              </div>
+            </article>
+            <article class="panel">
+              <h2>Rarity filter</h2>
+              <div class="chips">
+                <label class="chip"><input type="checkbox" data-key="loot_tier_none" checked><i class="cb"></i>No rarity</label>
+                <label class="chip"><input type="checkbox" data-key="loot_tier_common" checked><i class="cb"></i>Common</label>
+                <label class="chip"><input type="checkbox" data-key="loot_tier_uncommon" checked><i class="cb"></i>Uncommon</label>
+                <label class="chip"><input type="checkbox" data-key="loot_tier_rare" checked><i class="cb"></i>Rare</label>
+                <label class="chip"><input type="checkbox" data-key="loot_tier_epic" checked><i class="cb"></i>Epic</label>
+                <label class="chip"><input type="checkbox" data-key="loot_tier_legendary" checked><i class="cb"></i>Legendary</label>
+                <label class="chip"><input type="checkbox" data-key="loot_tier_exotic" checked><i class="cb"></i>Exotic</label>
+              </div>
+              <p class="note">Unchecking a tier hides it everywhere it is drawn, including dropped and vehicle loot.</p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- Aim. -->
+      <section id="aim" role="tabpanel" aria-label="Aim" hidden>
+        <div class="phead"><h1>Aim</h1><p>Moves the mouse toward a joint inside the FOV circle, using the same camera as the ESP.</p></div>
+        <div class="grid">
+          <div class="col">
+            <article class="panel">
+              <h2>Targeting</h2>
+              <div class="rows">
+                <label class="row"><input type="checkbox" id="aim_enabled" data-key="aim_enabled"><i class="cb"></i><span>Aimbot</span></label>
+                <label class="row"><input type="checkbox" data-key="aim_require_fire"><i class="cb"></i><span>Require fire held</span></label>
+                <label class="row"><input type="checkbox" data-key="aa_show_fov" checked><i class="cb"></i><span>Draw FOV circle</span></label>
+                <label class="row"><input type="checkbox" data-key="aa_los_on" checked><i class="cb"></i><span>Visible only</span></label>
+                <label class="row"><input type="checkbox" data-key="aim_legit" checked><i class="cb"></i><span>Legit mode</span></label>
+                <label class="row"><input type="checkbox" data-key="aim_nearest_target"><i class="cb"></i><span>Nearest target</span></label>
+                <label class="row"><input type="checkbox" data-key="aim_nearest_body"><i class="cb"></i><span>Nearest body part</span></label>
+                <label class="row"><input type="checkbox" data-key="aim_mode" checked><i class="cb"></i><span>Camera steering</span></label>
+                <label class="row"><input type="checkbox" data-key="aim_targets" data-bit="1"><i class="cb"></i><span>Target clan members</span></label>
+                <label class="row"><input type="checkbox" data-key="aim_targets" data-bit="2"><i class="cb"></i><span>Target police coworkers</span></label>
+                <label class="row"><input type="checkbox" data-key="aim_targets" data-bit="4"><i class="cb"></i><span>Target party teammates</span></label>
+                <label class="row"><input type="checkbox" data-key="aim_ignore_prone"><i class="cb"></i><span>Ignore downed players</span></label>
+                <label class="row"><input type="checkbox" data-key="aim_ignore_dead" checked><i class="cb"></i><span>Ignore dead bodies</span></label>
+                <label class="row"><input type="checkbox" data-key="aim_ignore_civilian"><i class="cb"></i><span>Ignore civilians</span></label>
+                <div class="status"><span>Collision data</span><output id="los">Off</output></div>
+              </div>
+            </article>
+            <article class="panel">
+              <h2>TriggerBot</h2>
+              <div class="rows">
+                <label class="row"><input type="checkbox" id="trigger_enabled" data-key="trigger_enabled"><i class="cb"></i><span>Enable TriggerBot</span></label>
+                <label class="row"><input type="checkbox" data-key="trigger_head_only"><i class="cb"></i><span>Head only</span></label>
+                <div class="bind"><span>Hold key</span><button id="trigger_key" type="button" data-bind="trigger_key" data-key="trigger_key">Follow aim key</button></div>
+                <label class="srow"><span class="lab">Reaction delay</span><span class="bar"><i class="fill"></i><output></output><input type="range" id="trigger_delay" data-key="trigger_delay" min="0" max="300" step="1" value="80" data-unit=" ms"></span></label>
+                <label class="srow"><span class="lab">Aim tolerance</span><span class="bar"><i class="fill"></i><output></output><input type="range" id="trigger_fov" data-key="trigger_fov" min="1" max="80" step="1" value="10" data-unit=" px"></span></label>
+                <label class="row"><input type="checkbox" data-key="trigger_los"><i class="cb"></i><span>Require clear line of sight</span></label>
+                <label class="row"><input type="checkbox" data-key="trigger_targets" data-bit="1"><i class="cb"></i><span>Target clan members</span></label>
+                <label class="row"><input type="checkbox" data-key="trigger_targets" data-bit="2"><i class="cb"></i><span>Target police coworkers</span></label>
+                <label class="row"><input type="checkbox" data-key="trigger_targets" data-bit="4"><i class="cb"></i><span>Target party teammates</span></label>
+                <p class="note">The test is the crosshair, not a ray. Line of sight needs captured collision data, so a fresh session can stay silent for the first second.</p>
+              </div>
+            </article>
+          </div>
+          <div class="col">
+            <article class="panel">
+              <h2>Control</h2>
+              <div class="rows">
+                <label class="field"><span class="lab">Target group</span><span class="combo"><select data-key="aa_bone"><option value="0">Head</option><option value="1">Neck &amp; shoulders</option><option value="2">Chest &amp; spine</option><option value="3">Pelvis &amp; hips</option><option value="4">Closest body joint</option><option value="5">Arms</option><option value="6">Legs</option><option value="7">Face</option><option value="8">Hands &amp; fingers</option><option value="9">Feet &amp; toes</option></select></span></label>
+                <div class="bind"><span>Hold key</span><button id="aim_key" type="button" data-bind="aim_key">Alt</button></div>
+                <label class="srow"><span class="lab">FOV radius</span><span class="bar"><i class="fill"></i><output></output><input type="range" id="aim_fov" min="10" max="300" step="1" value="100" data-key="aim_fov" data-unit=" px"></span></label>
+                <label class="srow"><span class="lab">Smoothing</span><span class="bar"><i class="fill"></i><output></output><input type="range" id="aim_smooth" min="1" max="100" step="1" value="30" data-key="aim_smooth" data-unit="%"></span></label>
+                <label class="srow"><span class="lab">Aim range</span><span class="bar"><i class="fill"></i><output></output><input type="range" min="0" max="1000" step="10" value="0" data-key="aa_dist" data-unit=" m"></span></label>
+              </div>
+            </article>
+            <article class="panel">
+              <h2>Humanization</h2>
+              <div class="rows">
+                <label class="row"><input type="checkbox" data-key="aim_humanize"><i class="cb"></i><span>Humanize</span></label>
+                <label class="srow"><span class="lab">Strength</span><span class="bar"><i class="fill"></i><output></output><input type="range" min="0" max="100" step="1" value="35" data-key="aim_humanize_strength" data-unit="%"></span></label>
+                <label class="srow"><span class="lab">Speed</span><span class="bar"><i class="fill"></i><output></output><input type="range" min="1" max="100" step="1" value="50" data-key="aim_humanize_speed" data-unit="%"></span></label>
+                <label class="row"><input type="checkbox" data-key="aim_bone_random"><i class="cb"></i><span>Randomize bones</span></label>
+                <label class="srow"><span class="lab">Bone change interval</span><span class="bar"><i class="fill"></i><output></output><input type="range" min="50" max="2000" step="50" value="350" data-key="aim_bone_interval" data-unit=" ms"></span></label>
+                <p class="note">Wobble stays inside the target body. Bone randomization picks a stable joint and changes it on the interval, so aim does not hop every frame.</p>
+              </div>
+            </article>
+            <article class="panel">
+              <h2>Weapon Spread</h2>
+              <div class="rows">
+                <label class="row"><input type="checkbox" id="show_spread_visualizer" data-key="show_spread_visualizer"><i class="cb"></i><span>Show spread / movement penalty</span></label>
+                <p class="note">Yellow: approximate weapon spread. Red: movement and airborne penalties. Read-only display.</p>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- Radar. -->
+      <section id="radar" role="tabpanel" aria-label="Radar" hidden>
+        <div class="phead"><h1>Radar</h1><p>A top-down plot centred on you. The top of the circle is where you are looking.</p></div>
+        <div class="grid">
+          <div class="col">
+            <article class="panel">
+              <h2>Settings</h2>
+              <div class="rows">
+                <label class="row"><input type="checkbox" data-key="radar_on" checked><i class="cb"></i><span>Show radar</span></label>
+                <label class="row"><input type="checkbox" data-key="radar_world"><i class="cb"></i><span>Include world markers</span></label>
+                <label class="srow"><span class="lab">Radar range</span><span class="bar"><i class="fill"></i><output></output><input type="range" min="25" max="500" step="5" value="150" data-key="radar_range" data-unit=" m"></span></label>
+              </div>
+              <p class="note">The outer ring marks the selected range. The centre arrow is you; downed players are drawn as hollow dots.</p>
+            </article>
+          </div>
+          <div class="col">
+            <article class="panel">
+              <h2>Legend</h2>
+              <div class="rows">
+                <div class="legend">
+                  <span><i style="--c:#da99ff"></i>Clan</span>
+                  <span><i style="--c:#56fff6"></i>Police coworkers</span>
+                  <span><i style="--c:#5aaaff"></i>Police</span>
+                  <span><i style="--c:#ff5656"></i>Robbers</span>
+                  <span><i style="--c:#ebebeb"></i>Loose items</span>
+                  <span><i style="--c:#c99bff"></i>Loot nodes</span>
+                  <span><i style="--c:#ffbe5c"></i>Containers</span>
+                  <span><i style="--c:#c8c8c8"></i>Doors</span>
+                  <span><i style="--c:#6fe891"></i>Dropped loot</span>
+                  <span><i style="--c:#69b2ff"></i>Vehicle loot</span>
+                  <span><i style="--c:#ffd66e"></i>Vehicles</span>
+                </div>
+                <p class="note">The visibility switches on the Players page also apply here.</p>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- Colors. -->
+      <section id="colors" role="tabpanel" aria-label="Colors" hidden>
+        <div class="phead"><h1>Colors</h1><p>Marker palette. Role colours follow the character's role; the slots below are the shared ones.</p></div>
+        <div class="grid">
+          <div class="col">
+            <article class="panel">
+              <h2>Markers</h2>
+              <div class="rows">
+                <div class="swatch"><span class="meta"><span>Default marker</span><span class="hex">#56A8FF</span></span><input type="color" value="#56a8ff" data-color="0"></div>
+                <div class="swatch"><span class="meta"><span>Downed marker</span><span class="hex">#FFFFFF</span></span><input type="color" value="#ffffff" data-color="5"></div>
+                <div class="swatch"><span class="meta"><span>Name</span><span class="hex">#FFFFFF</span></span><input type="color" value="#ffffff" data-color="6"></div>
+              </div>
+            </article>
+            <article class="panel">
+              <h2>Interface</h2>
+              <div class="rows">
+                <div class="bind"><span>Menu key</span><button type="button" data-bind="menu_key">F1</button></div>
+                <div class="bind"><span>Overlay key</span><button type="button" data-bind="insert_key">Insert</button></div>
+              </div>
+              <p class="note">Keys are polled by this panel; the game does not see them while the menu is open.</p>
+            </article>
+          </div>
+          <div class="col">
+            <article class="panel">
+              <h2>Labels &amp; reticle</h2>
+              <div class="rows">
+                <div class="swatch"><span class="meta"><span>Weapon</span><span class="hex">#FFFFFF</span></span><input type="color" value="#ffffff" data-color="7"></div>
+                <div class="swatch"><span class="meta"><span>Distance</span><span class="hex">#FFFFFF</span></span><input type="color" value="#ffffff" data-color="8"></div>
+                <div class="swatch"><span class="meta"><span>Armor</span><span class="hex">#FFFFFF</span></span><input type="color" value="#ffffff" data-color="9"></div>
+                <div class="swatch"><span class="meta"><span>Aim circle</span><span class="hex">#C5A7FF</span></span><input type="color" value="#c5a7ff" data-color="14"></div>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+    </main>
+  </div>
+
+  <footer>
+    <span class="dot" id="fdot" aria-hidden="true"></span>
+    <span id="game">Waiting for game</span>
+    <span id="preview">Preview</span>
+    <span class="keys">
+      <span><b>F1</b> menu</span>
+      <span><b>Insert</b> overlay</span>
+      <span><b>Wheel</b> scroll</span>
+    </span>
+  </footer>
+
+  <div id="toast" role="status" aria-live="polite"></div>
+</div>
+
+<script>
+"use strict";
+const bridge = window.chrome && window.chrome.webview;
+const send = message => { if (bridge) bridge.postMessage(message); };
+const $ = id => document.getElementById(id);
+const all = (selector, root) => Array.prototype.slice.call((root || document).querySelectorAll(selector));
+
+if (!bridge) document.body.dataset.preview = "1";
+
+/* Pages. */
+const tabs = all("#rail [data-tab]");
+function activate(tab, focus) {
+  for (const candidate of tabs) {
+    const active = candidate === tab;
+    candidate.setAttribute("aria-selected", String(active));
+    candidate.tabIndex = active ? 0 : -1;
+    const page = $(candidate.dataset.tab);
+    if (page) page.hidden = !active;
+  }
+  $("pages").scrollTop = 0;
+  if (focus) tab.focus();
+}
+for (const tab of tabs) {
+  tab.addEventListener("click", () => activate(tab));
+}
+$("rail").addEventListener("keydown", event => {
+  const index = tabs.indexOf(document.activeElement);
+  if (index < 0) return;
+  let next = -1;
+  if (event.key === "ArrowDown" || event.key === "ArrowRight") next = (index + 1) % tabs.length;
+  else if (event.key === "ArrowUp" || event.key === "ArrowLeft") next = (index - 1 + tabs.length) % tabs.length;
+  else if (event.key === "Home") next = 0;
+  else if (event.key === "End") next = tabs.length - 1;
+  if (next >= 0) { event.preventDefault(); activate(tabs[next], true); }
+});
+
+/* Controls. Bind buttons carry a data-key for schema/state round-trips but are
+   driven by the binder below, not by the generic value plumbing. */
+const controls = all("[data-key]:not([data-bind])");
+
+function paintRange(input) {
+  const min = Number(input.min), max = Number(input.max), value = Number(input.value);
+  const percent = max > min ? ((value - min) / (max - min)) * 100 : 0;
+  const bar = input.parentElement;
+  if (bar && bar.style) bar.style.setProperty("--pct", percent.toFixed(2) + "%");
+  const output = bar && bar.querySelector ? bar.querySelector("output") : null;
+  if (!output) return;
+  const unit = input.dataset.unit || "";
+  output.textContent = (unit === " m" && value === 0) ? "Unlimited" : value + unit;
+}
+
+function wire(input) {
+  if (input.type === "range") paintRange(input);
+  const eventName = input.type === "range" ? "input" : "change";
+  input.addEventListener(eventName, () => {
+    if (input.type === "range") paintRange(input);
+    const raw = input.type === "checkbox" && input.dataset.bit
+      ? controls.filter(control => control.dataset.key === input.dataset.key && control.dataset.bit)
+          .reduce((mask, control) => control.checked ? mask | Number(control.dataset.bit) : mask, 0)
+      : input.type === "checkbox" ? (input.checked ? 1 : 0)
+      : Math.round(Number(input.value) * Number(input.dataset.scale || 1));
+    send("set:" + input.dataset.key + ":" + raw);
+  });
+}
+controls.forEach(wire);
+
+/* Colors. */
+const swatches = all("[data-color]");
+for (const input of swatches) {
+  input.addEventListener("input", () => {
+    const hex = input.value;
+    const pairs = hex.slice(1).match(/../g) || ["00", "00", "00"];
+    const rgb = pairs.map(pair => parseInt(pair, 16));
+    const meta = input.parentElement.querySelector(".hex");
+    if (meta) meta.textContent = hex.toUpperCase();
+    send("col:" + input.dataset.color + ":" + rgb.join(","));
+  });
+}
+
+/* Key bind. Any button with data-bind captures the next key or mouse button
+   and sends it as the same integer the native panel stores. Right-click clears
+   trigger_key to 0, which means "follow the aim key". */
+const keyNames = {
+  0: "Follow aim key", 1: "LMB", 2: "RMB", 4: "MMB", 5: "Mouse 4",
+  6: "Mouse 5", 9: "Tab", 16: "Shift", 17: "Ctrl", 18: "Alt", 20: "Caps Lock",
+  32: "Space", 13: "Enter", 27: "Esc", 192: "`", 189: "-", 187: "="
+};
+const bindKeys = ["aim_key", "trigger_key", "autoloot_key", "menu_key", "insert_key"];
+const bindButtons = all("[data-bind]");
+/* The first paint can run before the native side replies to hello:, so each
+   button starts with the same value the C side uses as a default. */
+const bindDefaults = {
+  aim_key: 0x12, trigger_key: 0, autoloot_key: 0x45,
+  menu_key: 0x70, insert_key: 0x2d
+};
+const bindValues = Object.assign(Object.create(null), bindDefaults);
+let binding = null;
+
+function keyName(value) {
+  if (value >= 112 && value <= 123) return "F" + (value - 111);
+  if (value >= 48 && value <= 90) return String.fromCharCode(value);
+  return keyNames[value] || "VK " + value;
+}
+function paintBind(button) {
+  const key = button.dataset.bind;
+  const value = bindValues[key] ?? 0;
+  button.textContent = binding === button
+    ? "Press a key"
+    : (key === "trigger_key" && value === 0 ? "Follow aim key" : keyName(value));
+  button.classList.toggle("arm", binding === button);
+}
+function paintBinds() {
+  for (const button of bindButtons) paintBind(button);
+}
+function chooseKey(button, key) {
+  bindValues[button.dataset.bind] = key;
+  binding = null;
+  paintBind(button);
+  send("set:" + button.dataset.bind + ":" + key);
+}
+for (const button of bindButtons) {
+  button.addEventListener("click", () => {
+    binding = binding === button ? null : button;
+    paintBinds();
+  });
+  button.addEventListener("contextmenu", event => {
+    event.preventDefault();
+    chooseKey(button, 0);
+  });
+}
+
+window.addEventListener("keydown", event => {
+  if (!binding) return;
+  event.preventDefault();
+  event.stopPropagation();
+  if (event.key === "Escape") { binding = null; paintBinds(); }
+  else if (event.keyCode) chooseKey(binding, event.keyCode);
+}, true);
+
+window.addEventListener("mousedown", event => {
+  if (!binding) return;
+  const key = [1, 4, 2, 5, 6][event.button];
+  if (key) { event.preventDefault(); chooseKey(binding, key); }
+}, true);
+
+/* Actions. */
+$("save").addEventListener("click", () => send("act:save"));
+$("load").addEventListener("click", () => send("act:load"));
+$("close").addEventListener("click", () => send("close:"));
+
+/* Drag/move. */
+const head = $("head");
+let drag = null;
+head.addEventListener("pointerdown", event => {
+  if (event.target.closest("button, input, select")) return;
+  drag = [event.screenX, event.screenY];
+  head.classList.add("dragging");
+  head.setPointerCapture(event.pointerId);
+});
+head.addEventListener("pointermove", event => {
+  if (!drag) return;
+  send("drag:" + [event.screenX, event.screenY,
+                  event.screenX - drag[0], event.screenY - drag[1]].join(","));
+});
+function endDrag() {
+  if (drag) send("dragend:");
+  drag = null;
+  head.classList.remove("dragging");
+}
+head.addEventListener("pointerup", endDrag);
+head.addEventListener("pointercancel", endDrag);
+
+/* Toast. */
+let toastTimer = 0;
+function toast(text) {
+  const box = $("toast");
+  box.textContent = text;
+  box.classList.add("up");
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => box.classList.remove("up"), 2400);
+}
+
+/* State. */
+function applyState(config) {
+  for (const input of controls) {
+    const value = config[input.dataset.key];
+    if (value === undefined || value === null) continue;
+    if (input.type === "checkbox") input.checked = input.dataset.bit ? Boolean(value & Number(input.dataset.bit)) : Boolean(value);
+    else input.value = value / Number(input.dataset.scale || 1);
+    if (input.type === "range") paintRange(input);
+  }
+  if (config.colors) {
+    for (const input of swatches) {
+      const rgb = config.colors[input.dataset.color];
+      if (!rgb) continue;
+      const hex = "#" + rgb.map(v => v.toString(16).padStart(2, "0")).join("");
+      input.value = hex;
+      const meta = input.parentElement.querySelector(".hex");
+      if (meta) meta.textContent = hex.toUpperCase();
+    }
+  }
+  if (typeof paintBinds === "function") {
+    for (const key of bindKeys) {
+      if (typeof config[key] === "number") bindValues[key] = config[key];
+    }
+    paintBinds();
+  }
+}
+
+function applyTelem(state) {
+  const lives = Boolean(state.pid);
+  const targets = Number(state.targets || 0);
+  const pill = $("pill");
+  pill.dataset.live = lives ? "1" : "0";
+  pill.querySelector("em").textContent = lives
+    ? (targets === 1 ? "1 player" : targets + " players")
+    : "No game";
+  $("fdot").dataset.live = lives ? "1" : "0";
+  $("game").textContent = lives ? "Attached to ROB RUN" : "Waiting for game";
+  $("los").textContent = ["Off", "Loading", "Ready"][state.los] || "Off";
+  $("los").dataset.bad = state.los === 1 ? "1" : "0";
+}
+
+bridge && bridge.addEventListener("message", event => {
+  const data = String(event.data || "");
+  const cut = data.indexOf(":");
+  const kind = cut < 0 ? data : data.slice(0, cut);
+  const payload = cut < 0 ? "" : data.slice(cut + 1);
+  if (kind === "toast") { toast(payload); return; }
+  if (kind === "state") {
+    try { applyState(JSON.parse(payload)); } catch (error) { toast("Bad state payload"); }
+    return;
+  }
+  if (kind === "telem") {
+    try { applyTelem(JSON.parse(payload)); } catch (error) { /* ignore malformed telemetry */ }
+  }
+});
+
+/* Escape closes the menu, unless a key capture is in progress. */
+window.addEventListener("keydown", event => {
+  if (binding || event.key !== "Escape") return;
+  send("close:");
+});
+
+paintBinds();
+send("hello:");
+
+/* Deep link: menu.html#aim opens that page. Harmless in the overlay, useful
+   when the page is opened in a browser for layout work. */
+const linked = tabs.find(tab => "#" + tab.dataset.tab === location.hash);
+if (linked) {
+  activate(linked);
+  requestAnimationFrame(() => { $("pages").scrollTop = 0; });
+}
+window.addEventListener("hashchange", () => {
+  const target = tabs.find(tab => "#" + tab.dataset.tab === location.hash);
+  if (target) activate(target);
+});
+</script>
+</body>
+</html>
