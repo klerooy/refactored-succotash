@@ -637,7 +637,6 @@ int sp_traces_apply(SP_CTX* c, int restore) {
 int sp_traces_verify(SP_CTX* c) {
     char locallow[MAX_PATH], localapp[MAX_PATH];
     int residual = 0;
-    (void)c;
 
     if (!get_locallow(locallow, sizeof locallow) ||
         !get_localappdata(localapp, sizeof localapp)) {
@@ -680,8 +679,18 @@ int sp_traces_verify(SP_CTX* c) {
     if (hkcu_tree_exists("Software\\Kefir\\Rob Run") ||
         hkcu_tree_exists("Software\\Kefir\\RobRun") ||
         hkcu_tree_exists("Software\\Unity\\UnityGraphicsQuality")) {
-        sp_log(SP_LOG_WARN, "traces: HKCU PlayerPrefs still present");
-        ++residual;
+        if (c->vectors & VEC_GAMEIDS) {
+            /* gameids rotates unity_connect.installation_id and the session
+             * values in place, keeping graphics/input settings; the tree is
+             * then expected to exist.  sp_gameids_verify owns the old-id
+             * check, so tree presence alone is not a residual here. */
+            sp_log(SP_LOG_INFO,
+                   "traces: HKCU PlayerPrefs kept; gameids rotated the identity "
+                   "values in place");
+        } else {
+            sp_log(SP_LOG_WARN, "traces: HKCU PlayerPrefs still present");
+            ++residual;
+        }
     }
 
     {

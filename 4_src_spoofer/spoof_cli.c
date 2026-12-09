@@ -31,14 +31,19 @@ static void usage(void) {
 "  rotate      delete the seed and prior-id files; next apply is a new machine\n"
 "              (refuses while any journal is active)\n"
 "  park        unload the park-mode image and delete its service key/file\n"
+"  disarm      stop the resident worker and remove every kernel hook; the\n"
+"              hidden image itself stays resident until reboot\n"
 "  repair      rebuild the display name from the adapter's real string; for a\n"
 "              journal whose \"original\" is itself a spoof\n"
 "  restore     put every journaled value back\n"
 "  disable     alias for restore\n"
 "  status      admin, driver and journal state\n"
 "  driver      load the kernel image through the byovd stage and hide it\n"
-"  stat        kernel-hook counters (disk/TPM) when the image is loaded\n"
+"  stat        kernel-hook counters (disk/TPM/NV) when the image is loaded\n"
 "  dump        last disk query reply captured by the kernel hook\n"
+"  nvdump      NV control-hook IOCTL codes and captured replies (GPU UUID)\n"
+"  gpuuid      isolated NVIDIA control-hook test: arm the UUID pair, query\n"
+"              NVML, then restore the pair (requires a resident image)\n"
 "  diskprobe   read-only: print every ring-0 identity reply per physical drive\n"
 "              (descriptor, StorageDeviceId, NVMe Identify, ATA IDENTIFY, VPD)\n"
 "  diskplan    read-only: print the replacement identity and the exact byte\n"
@@ -78,8 +83,13 @@ static void usage(void) {
 "                      (opt-in; raw write, reversible from the journal)\n"
 "  --no-efi            skip EAC's OfflineUniqueIDRandomSeed UEFI variable\n"
 "  --no-boot           skip the Boot0000 HD() partition GUID detour (G5)\n"
+"  --boot              only the Boot0000 detour (isolation test; implies\n"
+"                      --no-park and no other vector)\n"
 "  --no-acpi           skip the ACPI OEM ID / OEM table ID rewrite (G7)\n"
 "  --no-gpu-uuid       skip the NVIDIA 16-byte GPU UUID patch (G6)\n"
+"  --gpu-irp           GPU UUID: NVAPI control-dispatch replies only\n"
+"  --gpu-esc           GPU UUID: D3DKMTEscape responses only (nvidia-smi)\n"
+"  --gpu-both          GPU UUID: both reply vectors (default)\n"
 "  --winid             only the Windows identity vector\n"
 "  --stealth           skip the ProcessorNameString mirror so the registry\n"
 "                      CPU name agrees with CPUID (on by default)\n"
@@ -165,8 +175,17 @@ int sp_cli_main(int argc, char** argv) {
         else if (!strcmp(a, "--no-gpt")) c.vectors &= ~VEC_GPT;
         else if (!strcmp(a, "--no-efi")) c.vectors &= ~VEC_EFI;
         else if (!strcmp(a, "--no-boot")) c.no_boot = 1;
+else if (!strcmp(a, "--boot")) {
+    c.vectors = VEC_BOOT;
+    c.no_boot = 0;
+    c.park = 0;
+    want_park = 0;
+}
         else if (!strcmp(a, "--no-acpi")) c.no_acpi = 1;
         else if (!strcmp(a, "--no-gpu-uuid")) c.no_gpu_uuid = 1;
+        else if (!strcmp(a, "--gpu-irp")) sp_gpu_mode = 1;
+        else if (!strcmp(a, "--gpu-esc")) sp_gpu_mode = 2;
+        else if (!strcmp(a, "--gpu-both")) sp_gpu_mode = 3;
         else if (!strcmp(a, "--winid")) c.vectors = VEC_WINID;
         else if (!strcmp(a, "--stealth")) c.stealth = 1;
         else if (!strcmp(a, "--machine-sid")) { c.machine_sid = 1; c.vectors |= VEC_MACHINE_SID; }
@@ -216,7 +235,9 @@ int sp_cli_main(int argc, char** argv) {
         !strcmp(action, "residual") || !strcmp(action, "consistency") ||
         !strcmp(action, "status") || !strcmp(action, "stat") ||
         !strcmp(action, "drivers") ||
-        !strcmp(action, "dump") || !strcmp(action, "selftest") ||
+        !strcmp(action, "dump") || !strcmp(action, "nvdump") ||
+        !strcmp(action, "gpuuid") || !strcmp(action, "selftest") ||
+        !strcmp(action, "disarm") ||
         !strcmp(action, "diskprobe") || !strcmp(action, "diskcheck") ||
         !strcmp(action, "diskplan"));
 
@@ -289,6 +310,14 @@ int sp_cli_main(int argc, char** argv) {
         sp_exe_dir(dir, sizeof dir);
         return sp_driver_load(dir, 1, c.park) ? 0 : 1;
     }
+    if (!strcmp(action, "disarm")) {
+        if (!sp_driver_ready()) {
+            sp_log(SP_LOG_WARN, "disarm: no kernel image is answering");
+            return 1;
+        }
+        sp_driver_unload_hint();
+        return 0;
+    }
     if (!strcmp(action, "park")) {
         int parked = sp_driver_park();
         int bad = sp_disk_park_report();
@@ -298,7 +327,8 @@ int sp_cli_main(int argc, char** argv) {
         return bad > 0 ? 2 : 0;
     }
     if (!strcmp(action, "rotate")) return sp_engine_rotate(&c) ? 0 : 1;
-    if (!strcmp(action, "stat") || !strcmp(action, "dump")) {
+    if (!strcmp(action, "stat") || !strcmp(action, "dump") ||
+        !strcmp(action, "nvdump")) {
         SP_REP rep;
         if (!sp_driver_ready()) {
             sp_log(SP_LOG_WARN,
@@ -354,7 +384,44 @@ int sp_cli_main(int argc, char** argv) {
                     }
                 }
             }
-        } else {
+            /* NV control-hook block.  Same DATA slot that `nvdump` reads. */
+            {
+                unsigned char nb[16384];
+                unsigned nn = sp_chan_nvstat(nb, sizeof nb);
+                if (nn >= 112u && *(const unsigned*)(const void*)nb ==
+                    0x5453564Eu) {
+                    const unsigned* s = (const unsigned*)(const void*)nb;
+                    sp_log(SP_LOG_INFO,
+                           "nv: hooked=%u armed=%u calls=%u patches=%llu "
+                           "ok=%u pending=%u errors=%u planted=%u user=%u "
+                           "codes=%u samples=%u",
+                           s[1], s[2], s[3],
+                           (unsigned long long)s[6], s[7], s[10], s[8],
+                           s[9], s[12], s[13], s[14]);
+                    sp_log(SP_LOG_INFO,
+                           "nv esc: hooked=%u calls=%u patches=%u ok=%u "
+                           "type0=%u skip=%u stage=0x%02X rva=0x%X "
+                           "base=%llX size=0x%X last=0x%X",
+                           s[16], s[17], s[18], s[19], s[20], s[21],
+                           s[22], s[23],
+                           *(const unsigned long long*)(const void*)(nb + 96),
+                           s[26], s[27]);
+                    {
+                        const unsigned* c =
+                            (const unsigned*)(const void*)(nb + 160);
+                        unsigned k;
+                        for (k = 0; k < s[13] && k < 24u; ++k) {
+                            if (!c[k * 4]) continue;
+                            sp_log(SP_LOG_INFO,
+                                   "nv code 0x%08x: calls=%u outlen=%u "
+                                   "patched=%u",
+                                   c[k * 4], c[k * 4 + 1], c[k * 4 + 2],
+                                   c[k * 4 + 3]);
+                        }
+                    }
+                }
+            }
+        } else if (!strcmp(action, "dump")) {
             unsigned char buf[4096];
             unsigned n = sp_chan_dump(buf, sizeof buf);
             unsigned i;
@@ -373,10 +440,70 @@ int sp_cli_main(int argc, char** argv) {
                                    buf[i + k]);
                 sp_log(SP_LOG_INFO, "%s", line);
             }
+        } else {
+            unsigned char nb[16384];
+            unsigned n = sp_chan_nvstat(nb, sizeof nb);
+            const unsigned* s = (const unsigned*)(const void*)nb;
+            char name[64];
+            unsigned i, k, off, codes, samples, nlen;
+            if (n < 112u || s[0] != 0x5453564Eu) {
+                sp_log(SP_LOG_WARN,
+                       "nvdump: no NV control diagnostics (hook never armed?)");
+                return 1;
+            }
+            nlen = s[15];
+            if (nlen > 48u) nlen = 48u;
+            memset(name, 0, sizeof name);
+            for (i = 0; i + 1 < nlen && i / 2 < sizeof name - 1; i += 2)
+                name[i / 2] = (char)((const unsigned short*)
+                    (const void*)(nb + 112))[i / 2];
+            sp_log(SP_LOG_INFO,
+                   "nv: name=%s hooked=%u armed=%u calls=%u patches=%llu "
+                   "ok=%u pending=%u errors=%u planted=%u user=%u "
+                   "codes=%u samples=%u",
+                   name[0] ? name : "?", s[1], s[2], s[3],
+                   (unsigned long long)s[6], s[7], s[10], s[8], s[9], s[12],
+                   s[13], s[14]);
+            sp_log(SP_LOG_INFO,
+                   "nv esc: hooked=%u calls=%u patches=%u ok=%u type0=%u "
+                   "skip=%u stage=0x%02X rva=0x%X base=%llX size=0x%X "
+                   "last=0x%X",
+                   s[16], s[17], s[18], s[19], s[20], s[21], s[22], s[23],
+                   *(const unsigned long long*)(const void*)(nb + 96),
+                   s[26], s[27]);
+            codes = s[13];
+            if (codes > 24u) codes = 24u;
+            for (k = 0; k < codes; ++k) {
+                const unsigned* c =
+                    (const unsigned*)(const void*)(nb + 160 + k * 16u);
+                sp_log(SP_LOG_INFO,
+                       "nv code 0x%08x: calls=%u outlen=%u patched=%u",
+                       c[0], c[1], c[2], c[3]);
+            }
+            samples = s[14];
+            if (samples > 24u) samples = 24u;
+            off = 112u + 48u + 24u * 16u;
+            for (i = 0; i < samples && off + 272u <= n; ++i, off += 272u) {
+                unsigned code = *(const unsigned*)(const void*)(nb + off);
+                unsigned len = *(const unsigned*)(const void*)(nb + off + 4);
+                unsigned show = len < 128u ? len : 128u;
+                if (len > 256u) len = 256u;
+                sp_log(SP_LOG_INFO, "nv sample 0x%08x: len=%u", code, len);
+                for (k = 0; k < show; k += 16) {
+                    char line[80];
+                    unsigned p = 0, j;
+                    p += sprintf_s(line + p, sizeof line - p, "%04x ", k);
+                    for (j = 0; j < 16 && k + j < show; ++j)
+                        p += sprintf_s(line + p, sizeof line - p, "%02x ",
+                                       nb[off + 16 + k + j]);
+                    sp_log(SP_LOG_INFO, "%s", line);
+                }
+            }
         }
         return 0;
     }
     if (!strcmp(action, "diskprobe")) return sp_disk_probe_report() ? 0 : 1;
+    if (!strcmp(action, "gpuuid")) return sp_gpu_uuid_probe() ? 0 : 1;
     if (!strcmp(action, "ram")) return sp_disk_ram_refresh(&c) ? 0 : 1;
     if (!strcmp(action, "diskplan")) return sp_disk_plan_report() ? 0 : 1;
     if (!strcmp(action, "diskcheck"))

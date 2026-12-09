@@ -1,26 +1,36 @@
 @echo off
+rem _job.bat - F2 isolation on a clean boot.  No reboot, no scheduled task.
+rem Run elevated (right-click -> Run as administrator).
+setlocal
 cd /d "%~dp0"
-set LOG=job.txt
-set FLAGS=--new-id --no-park --verbose --no-firmware --no-bios-registry --no-nic --no-monitor --no-winid --no-volume --no-tpm --no-extra --no-traces --no-gameids --no-hostname --pnp
-echo ==== apply disk+pnp only ==== >> %LOG% 2>&1
-RRSpoof.exe apply %FLAGS% >> %LOG% 2>&1
-echo apply_exit=%errorlevel% >> %LOG% 2>&1
-echo ==== diskcheck ==== >> %LOG% 2>&1
-RRSpoof.exe diskcheck >> %LOG% 2>&1
-echo check_exit=%errorlevel% >> %LOG% 2>&1
-echo ==== stat ==== >> %LOG% 2>&1
-RRSpoof.exe stat >> %LOG% 2>&1
-echo ==== WMI before cache refresh ==== >> %LOG% 2>&1
-powershell -NoProfile -Command "Get-PhysicalDisk | Select-Object DeviceId,FriendlyName,SerialNumber,UniqueId,AdapterSerialNumber | Format-List" >> %LOG% 2>&1
-echo ==== Update-StorageProviderCache Full ==== >> %LOG% 2>&1
-powershell -NoProfile -Command "Update-StorageProviderCache -DiscoveryLevel Full -ErrorAction Continue" >> %LOG% 2>&1
-echo refresh_exit=%errorlevel% >> %LOG% 2>&1
-timeout /t 5 /nobreak >nul
-echo ==== WMI after cache refresh ==== >> %LOG% 2>&1
-powershell -NoProfile -Command "Get-PhysicalDisk | Select-Object DeviceId,FriendlyName,SerialNumber,UniqueId,AdapterSerialNumber | Format-List" >> %LOG% 2>&1
-echo ==== MSFT_PhysicalDisk after refresh ==== >> %LOG% 2>&1
-powershell -NoProfile -Command "Get-CimInstance -Namespace root/Microsoft/Windows/Storage -ClassName MSFT_PhysicalDisk | Select-Object DeviceId,FriendlyName,SerialNumber,UniqueId | Format-List" >> %LOG% 2>&1
-echo ==== Get-Disk after refresh ==== >> %LOG% 2>&1
-powershell -NoProfile -Command "Get-Disk | Select-Object Number,FriendlyName,SerialNumber,UniqueId | Format-List" >> %LOG% 2>&1
-echo ==== stat final ==== >> %LOG% 2>&1
-RRSpoof.exe stat >> %LOG% 2>&1
+set "RR=RRSpoof.exe"
+set "LOG=job_f2.txt"
+net session >nul 2>&1
+if errorlevel 1 (
+    echo ==== F2 isolation: NOT ELEVATED %DATE% %TIME% ==== > "%LOG%"
+    exit /b 1
+)
+echo ==== F2 isolation (clean boot) %DATE% %TIME% ==== > "%LOG%" 2>&1
+powershell -NoProfile -Command "(Get-CimInstance Win32_OperatingSystem).LastBootUpTime" >> "%LOG%" 2>&1
+"%RR%" status >> "%LOG%" 2>&1
+echo ==== load image (no park) ==== >> "%LOG%" 2>&1
+"%RR%" driver --no-park >> "%LOG%" 2>&1
+echo driver_exit=%errorlevel% >> "%LOG%" 2>&1
+echo ==== GPU UUID probe: escape vector only, NVML + nvidia-smi, restore pair ==== >> "%LOG%" 2>&1
+"%RR%" gpuuid --gpu-esc >> "%LOG%" 2>&1
+echo gpuuid_exit=%errorlevel% >> "%LOG%" 2>&1
+echo ==== nvdump ==== >> "%LOG%" 2>&1
+"%RR%" nvdump >> "%LOG%" 2>&1
+echo nvdump_exit=%errorlevel% >> "%LOG%" 2>&1
+echo ==== stat ==== >> "%LOG%" 2>&1
+"%RR%" stat >> "%LOG%" 2>&1
+echo stat_exit=%errorlevel% >> "%LOG%" 2>&1
+echo ==== disarm: remove the dxgkrnl hook before leaving ==== >> "%LOG%" 2>&1
+"%RR%" disarm >> "%LOG%" 2>&1
+echo disarm_exit=%errorlevel% >> "%LOG%" 2>&1
+echo ==== nvidia-smi -q (after the probe restored the pair and the hook was removed) ==== >> "%LOG%" 2>&1
+nvidia-smi -q >> "%LOG%" 2>&1
+echo ==== status after ==== >> "%LOG%" 2>&1
+"%RR%" status >> "%LOG%" 2>&1
+echo f2_done >> "%LOG%" 2>&1
+exit /b 0

@@ -33,10 +33,15 @@
  *               OEM ID / OEM table ID with checksum fixup), OP_GPUUUID
  *               (16-byte NVIDIA GPU UUID found by content).  New ops and
  *               SP_EFI_HDR / SP_ACPI_* / SP_GPU_HDR on the wire.
+ *   0x0001000C  OP_GPUUUID also arms the \\.\NvAdminDevice control hook: the
+ *               NVAPI reply is rewritten in the caller's output buffer and
+ *               the per-code reply samples are published through OP_STAT.
+ *               SP_GPU_HDR.reserved[0]=1 requests the hook; REP.reserved bit 0
+ *               reports that it is armed.
  */
 #ifndef SPOOF_PROTO_H
 #define SPOOF_PROTO_H
 
-#define SPOOF_WIRE_PROTO 0x0001000Bu
+#define SPOOF_WIRE_PROTO 0x0001000Du
 
 #endif /* SPOOF_PROTO_H */

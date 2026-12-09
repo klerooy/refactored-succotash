@@ -330,3 +330,28 @@ int sp_volume_verify(SP_CTX* c) {
            spoofed, original, changed, unreadable, pending);
     return (int)(original + changed + unreadable + pending);
 }
+
+int sp_volume_reboot_pending(void) {
+    sp_journal* j = sp_journal_open(JV_VOLUME);
+    unsigned kind, pending = 0;
+    char* name;
+    DWORD type, oldlen, newlen;
+    unsigned char *oldv, *newv;
+    int absent;
+
+    if (!j) return 0;
+    while (sp_journal_next(j, &kind, &name, &type, &oldv, &oldlen, &absent,
+                           &newv, &newlen)) {
+        VOL_REC rec;
+        DWORD mounted = 0;
+        char root[4] = { 0, ':', '\\', 0 };
+        if (kind != SP_JK_BLOB || newlen != sizeof rec) continue;
+        memcpy(&rec, newv, sizeof rec);
+        root[0] = rec.drive;
+        if (GetVolumeInformationA(root, NULL, 0, &mounted, NULL, NULL, NULL, 0) &&
+            mounted != rec.new_dword)
+            ++pending;
+    }
+    sp_journal_close(j);
+    return (int)pending;
+}

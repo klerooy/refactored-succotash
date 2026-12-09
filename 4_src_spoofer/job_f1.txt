@@ -1,0 +1,79 @@
+==== F1 isolation (Boot0000 only) 09.12.2026  7:57:54,91 ==== 
+
+9 декабря 2026 г. 7:57:10
+
+
+     admin: yes
+     driver: not loaded (run an elevated `apply` or `driver`; kernel is the default mode)
+OK   drivers: no staged or known-conflict kernel driver
+     journals: disk=1 firmware=1 biosreg=1 nic=1 gpu=0 monitor=1 winid=1 volume=1 tpm=0 extra=1 hostname=1 gpt=0 pnp=0 efi=0 boot=1 acpi=1 gpu-uuid=0
+==== clear pending journals ==== 
+OK   driver: PSKD64 answers; attempting the load through it
+OK   driver: kernel image loaded and hidden (protocol 0x0001000d)
+     restore: disk kernel hook disarmed
+     restore: tpm kernel hook disarmed
+     restore: boot detour disarmed
+WARN drift SOFTWARE\Microsoft\Windows\CurrentVersion\WindowsUpdate\SusClientId (value changed outside the spoofer)
+WARN drift SOFTWARE\Microsoft\Windows\CurrentVersion\WindowsUpdate\SusClientIdValidation (value changed outside the spoofer)
+OK   extra: restored 52 value(s), drift=2
+OK   hostname: restored 3 value(s), drift=0
+WARN hostname: reboot required for full effect
+OK   volume: restored 1 volume serial(s)
+OK   winid: restored 5 value(s), drift=0
+OK   monitor: restored 6 value(s), drift=0
+OK   nic: restored 1 value(s), drift=0
+OK   bios-registry: restored, drift=0
+     firmware: kernel table reverted (27 field(s), hits=27)
+OK   firmware: mssmbios cache restored
+OK   boot: detour removed
+OK   acpi: 4 table header(s) restored
+     disk: kernel hook disarmed (0 rule(s), hits=0)
+OK   disk: cached identity restored in kernel RAM (0 run(s), 610 range(s))
+OK   disk: restored 9 registry value(s), drift=0
+DBG  storage: blanket hr=0x00000000
+DBG  storage: put hr=0x00000000
+DBG  storage: exec hr=0x00000000
+OK   disk: storage cache refreshed; Get-PhysicalDisk is real again
+OK   restore: done
+restore_exit=0 
+==== boot-only apply (detour arm + user/kernel read) ==== 
+     driver: channel already answers
+     apply: disk=0 firmware=0 biosreg=0 nic=0 gpu=0 monitor=0 winid=0 volume=0 tpm=0 extra=0 traces=0 gameids=0 hostname=0 gpt=0 pnp=0 efi=0 boot=1 acpi=0 gpu-uuid=0 (kernel)
+DBG  boot: kernel read returned through no detour (jump not taken)
+     boot: rewrite self-test hits=1 off=72 n=256 named=0 guid=1 armed=1 old_set=1 -> 2C33992EFA7A40AA
+OK   boot: Boot0000 GPT GUID 2C33992EFA7A40AA... (detour armed, hooks=2, hits=0, read user=1 kernel=1)
+OK   wmi: restarted 3 provider host(s)
+     consistency: registry view vs raw hardware
+OK   consistency: SMBIOS cache matches raw firmware
+OK   consistency: CPU name matches CPUID
+     consistency: DEVICEMAP check skipped (no disk journal)
+OK   consistency: WMI identity matches firmware (11 field(s))
+OK   consistency: 0 mismatch(es) - registry and hardware agree
+OK   apply: done
+apply_exit=0 
+==== verify (probe + driver-side Boot0000 read) ==== 
+DBG  boot: probe hooks=2 nt(stage=0xA0 calls=1 patches=1) ex(stage=0xA0 calls=1 patches=1) nt_rva=009E4120
+OK   boot: SPOOFED (Boot0000 GUID, hits=1)
+verify_exit=0 
+==== status while armed ==== 
+     admin: yes
+OK   driver: kernel image loaded and hidden (protocol 0x0001000d)
+     driver: disk armed=0 tpm armed=0 calls=0 queries=0 patches=0
+WARN module: staged ~154ebfba.sys is still mapped; run `park` or Restart (Fast Startup preserves the kernel across Shutdown, so a power cycle will not clear it) before launching
+OK   drivers: no staged or known-conflict kernel driver
+     journals: disk=0 firmware=0 biosreg=0 nic=0 gpu=0 monitor=0 winid=0 volume=0 tpm=0 extra=0 hostname=0 gpt=0 pnp=0 efi=0 boot=1 acpi=0 gpu-uuid=0
+==== disarm and remove the boot journal ==== 
+     restore: disk kernel hook disarmed
+     restore: tpm kernel hook disarmed
+     restore: boot detour disarmed
+OK   boot: detour removed
+OK   restore: done
+restore_exit=0 
+==== status after ==== 
+     admin: yes
+OK   driver: kernel image loaded and hidden (protocol 0x0001000d)
+     driver: disk armed=0 tpm armed=0 calls=0 queries=0 patches=0
+WARN module: staged ~154ebfba.sys is still mapped; run `park` or Restart (Fast Startup preserves the kernel across Shutdown, so a power cycle will not clear it) before launching
+OK   drivers: no staged or known-conflict kernel driver
+     journals: disk=0 firmware=0 biosreg=0 nic=0 gpu=0 monitor=0 winid=0 volume=0 tpm=0 extra=0 hostname=0 gpt=0 pnp=0 efi=0 boot=0 acpi=0 gpu-uuid=0
+f1_done - reboot before any other test 

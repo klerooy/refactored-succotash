@@ -401,6 +401,33 @@ int sp_engine_apply(SP_CTX* c) {
                    "before launching the game", rv);
     }
 
+    /* The volume serial and the computer name are written now but are only
+     * live in the next boot session.  Record that in a persistent gate so a
+     * later preflight in this same boot cannot call the machine READY even if
+     * a stale probe happens to miss the lagging value. */
+    if (ok && !c->dry_run) {
+        int pending = 0;
+        char why[160];
+        if (c->vectors & VEC_VOLUME) pending += sp_volume_reboot_pending();
+        if (c->vectors & VEC_HOSTNAME) pending += sp_hostname_reboot_pending();
+        if (pending) {
+            _snprintf_s(why, sizeof why, _TRUNCATE,
+                        "volume/hostname still pending (%d); a reboot is "
+                        "required before launch", pending);
+            if (sp_reboot_gate_set(why))
+                sp_log(SP_LOG_WARN,
+                       "apply: REBOOT REQUIRED before launch - %s; preflight "
+                       "will refuse until the machine restarts", why);
+            else
+                sp_log(SP_LOG_WARN,
+                       "apply: REBOOT REQUIRED before launch - %s (could not "
+                       "record the persistent gate; verify still reports the "
+                       "pending vector)", why);
+        } else {
+            sp_reboot_gate_clear();
+        }
+    }
+
     if (ok) sp_log(SP_LOG_OK, "apply: done%s", c->dry_run ? " (dry run)" : "");
     else sp_log(SP_LOG_ERR, "apply: finished with errors");
     return ok;
@@ -729,6 +756,19 @@ int sp_engine_preflight(SP_CTX* c) {
     int bad = 0;
     sp_log(SP_LOG_INFO, "preflight: vectors 0x%04x (%s)", c->vectors,
            c->kernel ? "kernel" : "registry-only");
+    {
+        /* A reboot-required apply is not READY even if every readable value
+         * already matches: the mounted serial and the kernel hostname only
+         * change in the next boot session.  The marker clears itself when the
+         * boot instant differs, so a real restart is the only way past it. */
+        char why[160];
+        if (sp_reboot_gate_check(why, sizeof why)) {
+            sp_log(SP_LOG_ERR,
+                   "preflight: persistent reboot-required gate is set (%s) - "
+                   "reboot before launching the game", why);
+            ++bad;
+        }
+    }
     {
         /* The exact condition EAC reports at launch: a BYOVD stage is still
          * mapped.  The spoofed values cannot help while this is true. */

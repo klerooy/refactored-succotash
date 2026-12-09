@@ -23,6 +23,12 @@ RRSpoof.exe apply --new-id --no-park >> "%LOG%" 2>&1
 set APPLY_EXIT=%errorlevel%
 echo apply_exit=%APPLY_EXIT% >> "%LOG%"
 
+if not "%APPLY_EXIT%"=="0" (
+    echo APPLY FAILED: exit %APPLY_EXIT%; no launch path is valid >> "%LOG%"
+    type "%LOG%"
+    exit /b %APPLY_EXIT%
+)
+
 echo ==== stat ==== >> "%LOG%"
 RRSpoof.exe stat >> "%LOG%" 2>&1
 
@@ -38,7 +44,15 @@ powershell -NoProfile -Command "Get-PhysicalDisk | Select-Object DeviceId,Friend
 
 echo ==== preflight (resident override) ==== >> "%LOG%"
 RRSpoof.exe preflight --allow-resident >> "%LOG%" 2>&1
-echo preflight_exit=%errorlevel% >> "%LOG%"
+set PREFLIGHT_EXIT=%errorlevel%
+echo preflight_exit=%PREFLIGHT_EXIT% >> "%LOG%"
+if not "%PREFLIGHT_EXIT%"=="0" (
+    echo LAUNCH BLOCKED: preflight is NOT READY >> "%LOG%"
+    echo ==== final status ==== >> "%LOG%"
+    RRSpoof.exe status >> "%LOG%" 2>&1
+    type "%LOG%"
+    exit /b 3
+)
 
 echo ==== final status ==== >> "%LOG%"
 RRSpoof.exe status >> "%LOG%" 2>&1

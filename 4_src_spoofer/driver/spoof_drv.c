@@ -72,6 +72,7 @@ static u32 rep_magic(void) { return REP_ENC ^ WIRE_KEY; }
 #define OFF_REP  0x0040u
 #define OFF_GEN  0x0080u
 #define OFF_DATA 0x1000u
+#define OFF_NVSTAT 0x2000u   /* NV control-hook diagnostics inside DATA */
 
 #define OP_PING   0x00u
 #define OP_SMBIOS 0x01u
@@ -126,6 +127,10 @@ static u32 rep_magic(void) { return REP_ENC ^ WIRE_KEY; }
 #define ST_GPU_OK      0xC0u
 #define ST_GPU_NODRV   0xC1u   /* \Driver\nvlddmkm not found               */
 #define ST_GPU_NONE    0xC2u   /* UUID not present in the driver image     */
+#define ST_GPU_ESC_NOEXP 0xC3u /* dxgkrnl / escape export not resolved     */
+#define ST_GPU_ESC_NOPRO 0xC4u /* escape prologue shape unmatched          */
+#define ST_GPU_ESC_NOWRITE 0xC5u /* jump bytes did not stick               */
+#define ST_GPU_ESC_OK  0xC6u   /* escape hook installed                    */
 #define ST_BAD         0x52u
 
 /* Control codes are the ABI values produced by the Windows SDK 10.0.26100.0
@@ -183,6 +188,7 @@ typedef struct { LIST_LINKS List; WORKER_ROUTINE WorkerRoutine; void* Parameter;
 #define IRP_SYSBUF   0x18
 #define IRP_STATUS   0x30
 #define IRP_INFO     0x38
+#define IRP_REQMODE  0x40
 #define IRP_USERBUF  0x70
 #define IRP_CURSTK   0xB8
 #define IRP_STACKCNT 0x42
@@ -428,6 +434,7 @@ __declspec(dllimport) void KeInitializeDpc(void* dpc, void* routine, void* conte
 __declspec(dllimport) u8   KeSetTimer(void* timer, u64 dueTime, void* dpc);
 __declspec(dllimport) u8   KeCancelTimer(void* timer);
 __declspec(dllimport) void KeFlushQueuedDpcs(void);
+__declspec(dllimport) void KeBugCheckEx(u32 code, u64 p1, u64 p2, u64 p3, u64 p4);
 __declspec(dllimport) ntstatus KeDelayExecutionThread(u8 waitMode, u8 alertable,
                                                       long long* interval);
 
@@ -1069,6 +1076,9 @@ static const PROLOGUE g_prologues[] = {
     { { 0x48,0x8B,0xC4,0x48,0x89,0x70,0x20 },    7 }, /* rax=rsp;[rax+0x20]=rsi */
     { { 0x48,0x8B,0xC4,0x48,0x89,0x78,0x18 },    7 }, /* rax=rsp;[rax+0x18]=rdi */
     { { 0x48,0x8B,0xC4,0x48,0x89,0x78,0x20 },    7 }, /* rax=rsp;[rax+0x20]=rdi */
+    { { 0x48,0x89,0x5C,0x24,0x10 },              5 }, /* mov [rsp+0x10],rbx  */
+                                                        /* (dxgkrnl!NtGdiDdD-  */
+                                                        /*  DIEscape)          */
     { { 0x40,0x53,0x56,0x57,0x41,0x54,0x41,0x55 }, 8 }, /* push rbx,rsi,rdi,   */
                                                         /* r12,r13 (NtQuery...  */
                                                         /* EnvironmentValueEx)  */
@@ -1076,6 +1086,14 @@ static const PROLOGUE g_prologues[] = {
                                                         /* (NtQuerySystem-      */
                                                         /*  Information)        */
 };
+/* Resolved image provenance for a module other than ntoskrnl.  A hook that
+ * lives outside ntoskrnl records the exact image base, size and export RVA it
+ * was installed on, so a diagnostic proves which file/entry was patched. */
+typedef struct { u64 base; u32 size; u32 order; } MOD_INFO;
+static int module_info_by_name(const char* leaf, MOD_INFO* out);
+static u64 image_export(void* base, u32 size, const char* want);
+static void* drv_lookup(const wchar* name);
+
 /* ---- stale detour recovery --------------------------------------------- */
 /* A run that ends before restore (a host crash, a killed process, a forced
  * reboot of the loader path) leaves the E9 jump it installed in ntoskrnl text
@@ -1117,9 +1135,8 @@ static int stale_restore_at(u64 at, u8* base, u32 size) {
     return 0;
 }
 
-static u32 stale_unhook_all(void) {
-    u8* base = (u8*)ntos_base();
-    u32 size = pe_size(base), pe, nsec, optsz, i, k, fixed = 0;
+static u32 stale_unhook_image(u8* base, u32 size) {
+    u32 pe, nsec, optsz, i, k, fixed = 0;
     u8* sh;
     if (!base || size < 0x200) return 0;
     pe = *(u32*)(base + 0x3C);
@@ -1145,6 +1162,20 @@ static u32 stale_unhook_all(void) {
             if (stale_restore_at(at, base, size)) ++fixed;
         }
     }
+    return fixed;
+}
+
+/* Recover jumps left by a previous instance in every image this driver has
+ * ever detoured.  ntoskrnl carries the firmware-variable hooks; dxgkrnl
+ * carries the D3DKMTEscape hook.  A reboot clears both, but a re-load inside
+ * one boot must not execute a pool trampoline that no longer exists. */
+static u32 stale_unhook_all(void) {
+    u32 fixed = 0;
+    u8* base = (u8*)ntos_base();
+    MOD_INFO dx;
+    if (base) fixed += stale_unhook_image(base, pe_size(base));
+    if (module_info_by_name("dxgkrnl.sys", &dx))
+        fixed += stale_unhook_image((u8*)dx.base, dx.size);
     return fixed;
 }
 
@@ -1225,6 +1256,123 @@ static u64 ntos_export(const wchar* nm) {
     us.MaximumLength = us.Length;
     us.Buffer = (wchar*)nm;
     return (u64)MmGetSystemRoutineAddress(&us);
+}
+
+/* ---- loaded images ----------------------------------------------------- */
+/* Second source for an image base/size: the DRIVER_OBJECT header keeps
+ * DriverStart/DriverSize at fixed offsets and is not filtered by the class-11
+ * query policy.  Current kernels return real bases to kernel-mode callers, but
+ * a build that applies the user-mode redaction to every caller would otherwise
+ * make the escape hook silently report "export not resolved".  The leaf name
+ * ("dxgkrnl.sys") becomes \Driver\dxgkrnl; a missing service is not an error,
+ * it just means this fallback has nothing to offer. */
+static int driver_info_by_name(const char* leaf, MOD_INFO* out) {
+    wchar nm[64];
+    u32 p = 0, i = 0;
+    void* obj;
+    put_ascii(nm, &p, "\\Driver\\");
+    while (leaf[i] && leaf[i] != '.' && p + 1 < sizeof nm / sizeof nm[0])
+        nm[p++] = (wchar)leaf[i++];
+    nm[p] = 0;
+    obj = drv_lookup(nm);
+    if (!obj) return 0;
+    out->base = *(u64*)((u8*)obj + DRV_START);
+    out->size = *(u32*)((u8*)obj + DRV_SIZE);
+    out->order = 0;
+    ObfDereferenceObject(obj);
+    return out->base && out->size;
+}
+
+/* Class 11 (SystemModuleInformation) is the only runtime source that names
+ * every loaded image together with its real base and size.  The exact values
+ * are recorded in the hook diagnostics; no image RVA is compiled in. */
+static int module_info_by_name(const char* leaf, MOD_INFO* out) {
+    typedef ntstatus (*QSI11)(u32, void*, u32, u32*);
+    QSI11 qsi = (QSI11)ntos_export(L"ZwQuerySystemInformation");
+    u32 cap = 0x40000, i, n, tries;
+    ntstatus st = STATUS_UNSUCCESSFUL;
+    u8* buf = 0;
+    if (!qsi || !leaf || !out) return 0;
+    for (tries = 0; tries < 4; ++tries) {
+        u32 ret = 0;
+        buf = (u8*)ExAllocatePoolWithTag(0, cap, 0x4D4F4450u);
+        if (!buf) return 0;
+        st = qsi(11, buf, cap, &ret);
+        if (NT_SUCCESS(st) && ret <= cap) break;
+        ExFreePool(buf);
+        buf = 0;
+        if (st != (ntstatus)0xC0000004u) return 0;
+        cap *= 2;
+        if (cap > 0x400000u) return 0;
+    }
+    if (!buf) return 0;
+    n = *(u32*)buf;
+    {
+        u8* e = buf + 8;
+        for (i = 0; i < n && i < 1024; ++i, e += 0x128) {
+            u8* path = e + 0x28;
+            u32 pl = 0, ll = 0, k;
+            while (pl < 256 && path[pl]) ++pl;
+            while (leaf[ll]) ++ll;
+            if (!ll || pl < ll) continue;
+            for (k = 0; k < ll; ++k) {
+                u8 a = path[pl - ll + k];
+                u8 b = (u8)leaf[k];
+                if (a >= 'A' && a <= 'Z') a = (u8)(a + 32);
+                if (b >= 'A' && b <= 'Z') b = (u8)(b + 32);
+                if (a != b) break;
+            }
+            if (k != ll) continue;
+            out->base = *(u64*)(e + 0x10);
+            out->size = *(u32*)(e + 0x18);
+            out->order = *(u16*)(e + 0x20);
+            ExFreePool(buf);
+            buf = 0;
+            if (out->base && out->size) return 1;
+            break;                    /* redacted entry, try the object */
+        }
+    }
+    if (buf) ExFreePool(buf);
+    return driver_info_by_name(leaf, out);
+}
+
+/* Export lookup inside an already-mapped image.  RtlImageDirectoryEntryToData
+ * gives the export directory; the arrays are validated against the image size
+ * before any RVA is dereferenced, so a malformed or truncated image cannot
+ * turn a diagnostic request into a fault. */
+static u64 image_export(void* base, u32 size, const char* want) {
+    typedef void* (*DIR_ENTRY)(void*, u8, u16, u32*);
+    DIR_ENTRY idt = (DIR_ENTRY)ntos_export(L"RtlImageDirectoryEntryToData");
+    u8* dir;
+    u32 dsz = 0, n, nf, names, funcs, ords, i;
+    if (!idt || !base || !want || size < 0x1000) return 0;
+    dir = (u8*)idt(base, 1, 0 /* IMAGE_DIRECTORY_ENTRY_EXPORT */, &dsz);
+    if (!dir || dsz < 0x28) return 0;
+    n  = *(u32*)(dir + 0x18);
+    nf = *(u32*)(dir + 0x14);
+    names = *(u32*)(dir + 0x20);
+    funcs = *(u32*)(dir + 0x1C);
+    ords  = *(u32*)(dir + 0x24);
+    if (!n || n > 0x10000u || !nf) return 0;
+    if (names >= size || funcs >= size || ords >= size) return 0;
+    if (n > (size - names) / 4 || n > (size - ords) / 2 ||
+        nf > (size - funcs) / 4) return 0;
+    for (i = 0; i < n; ++i) {
+        u32 nrva = *(u32*)((u8*)base + names + (u64)i * 4);
+        const char* s;
+        u32 k = 0, frva;
+        u16 ord;
+        if (nrva >= size) return 0;
+        s = (const char*)base + nrva;
+        while (k < 64 && s[k] && want[k] && s[k] == want[k]) ++k;
+        if (k == 64 || s[k] || want[k]) continue;
+        ord = *(u16*)((u8*)base + ords + (u64)i * 2);
+        if (ord >= nf) return 0;
+        frva = *(u32*)((u8*)base + funcs + (u64)ord * 4);
+        if (frva >= size) return 0;
+        return (u64)base + frva;
+    }
+    return 0;
 }
 
 /* Resolve SSDT[index] through KeServiceDescriptorTable.  On x64 the entry is
@@ -1380,8 +1528,18 @@ static int efi_rewrite(USTR* name, void* guid, void* value, u32 n) {
     if (g_efi_old_set && !eq(g_efi_old, g_efi_guid, 16)) {
         for (i = 0; i + 16 <= n; ++i) {
             if (p[i] != g_efi_old[0] || !eq(p + i, g_efi_old, 16)) continue;
-            if (!hits) first = i;
             copy(p + i, g_efi_guid, 16);
+            if (!eq(p + i, g_efi_guid, 16)) {
+                /* The store did not take (read-only reply mapping).  Put the
+                 * original back so the reply is not half-rewritten and do not
+                 * count it; the caller must never report SPOOFED on a write
+                 * that cannot be read back. */
+                copy(p + i, g_efi_old, 16);
+                if (first_seen) g_diag.efi_rsn = 6;
+                i += 15;
+                continue;
+            }
+            if (!hits) first = i;
             ++hits;
             i += 15;
             if (hits >= 4) break;
@@ -1397,9 +1555,14 @@ static int efi_rewrite(USTR* name, void* guid, void* value, u32 n) {
     if (!hits && (!g_efi_old_set || named)) {
         u32 off = efi_node_off(p, n);
         if (off != 0xFFFFFFFFu) {
-            first = off + 0x18;
-            copy(p + first, g_efi_guid, 16);
-            hits = 1;
+            u32 at = off + 0x18;
+            copy(p + at, g_efi_guid, 16);
+            if (eq(p + at, g_efi_guid, 16)) {
+                first = at;
+                hits = 1;
+            } else if (first_seen) {
+                g_diag.efi_rsn = 6;
+            }
         }
     }
     if (hits) g_diag.efi_off = first;
@@ -2508,6 +2671,15 @@ static u32      g_dhook_count;
 static void*    g_disk_drv;     /* \Driver\disk, pinned by the hook entry   */
 static void*    g_space_drv;    /* \Driver\Spaceport, same treatment        */
 static volatile long g_disk_hooked;
+/* Set whenever any entry exists in g_dhooks, including the NV control hook.
+ * g_disk_hooked alone cannot gate teardown: an apply that enables only the
+ * GPU UUID vector installs the NV dispatch and no disk hook, and the dispatch
+ * must still be restored before this image unloads. */
+static volatile long g_any_hooked;
+/* Set only by driver_unload.  A failed text restore at that point would leave
+ * an E9 in dxgkrnl pointing at an image that is about to disappear, so the
+ * unload path turns it into a controlled bugcheck instead. */
+static volatile long g_unloading;
 static volatile long g_space_hooked;
 static volatile long g_disk_armed;
 static u64      g_disk_hits;
@@ -2531,6 +2703,124 @@ static u64      g_space_pend;
 static u64      g_space_err;
 static u64      g_space_plant;
 static u64      g_space_done;
+/* nvlddmkm control path (\\.\NvAdminDevice).  NVAPI submits its private
+ * IOCTLs here; the GPU UUID is one of those replies.  The dispatch runs in
+ * the caller's process context and nvlddmkm normally completes the control
+ * IRP in its own dispatch, so the reply is patched twice: from the completion
+ * routine (covers a forwarded/pending IRP, before the I/O manager copies the
+ * system buffer) and directly in the caller's output buffer after a
+ * synchronous return (covers a driver that completes without forwarding,
+ * where no completion routine in our frame runs). */
+static u64      g_nv_calls;
+static u64      g_nv_sysbuf;
+static u64      g_nv_nosysbuf;
+static u64      g_nv_patch;
+static u64      g_nv_ok;
+static u64      g_nv_pend;
+static u64      g_nv_err;
+static u64      g_nv_plant;
+static u64      g_nv_done;
+static u64      g_nv_user;
+static volatile long g_nv_armed;
+static volatile long g_nv_hooked;
+static void*    g_nv_drv;
+static GPU_HDR  g_nv_hdr;
+static volatile long g_nv_have;
+static u16      g_nv_name[24];
+static u32      g_nv_nlen;
+/* D3DKMTEscape hook.  NVML (nvidia-smi included) obtains the GPU UUID from a
+ * Type-0 escape response, not from the \\.\NvAdminDevice IRP path.  The first
+ * five bytes of dxgkrnl!NtGdiDdDDIEscape are replaced with an E9 jump to
+ * nv_esc_hook, which calls the trampoline built by acpi_detour: the displaced
+ * prologue and the rest of the export run as an ordinary nested call, and the
+ * private-data buffer is rewritten after the original returns, before the
+ * caller resumes.  This is the same detour/trampoline pattern as acpi_hook_fn;
+ * the trampoline bytes are position-independent, and the image RVA is resolved
+ * at runtime and recorded in the diagnostics. */
+typedef struct {
+    u32 hAdapter;
+    u32 hDevice;
+    u32 Type;
+    u32 Flags;
+    u64 pPrivateDriverData;
+    u32 PrivateDriverDataSize;
+    u32 hContext;
+} ESC_HDR;                        /* D3DKMT_ESCAPE, 0x20 bytes */
+ntstatus nv_esc_post(void* esc, ntstatus st);
+static ntstatus nv_esc_hook(void* esc);
+static ACPI_HOOK g_nv_esc;
+static u32      g_nv_esc_stage;
+static volatile long g_nv_esc_hooked;
+static u64      g_nv_esc_base;
+static u32      g_nv_esc_size;
+static u32      g_nv_esc_rva;
+static u64      g_nv_esc_calls;
+static u64      g_nv_esc_ok;
+static u64      g_nv_esc_patch;
+static u64      g_nv_esc_type0;
+static u64      g_nv_esc_skip;
+static u32      g_nv_esc_len;
+static volatile long g_nv_esc_active;   /* threads inside nv_esc_hook now */
+/* Per-IOCTL histogram.  The NVIDIA control codes are private and versioned;
+ * the UUID-bearing one is identified at runtime by what its reply contains,
+ * never by a hardcoded code. */
+#define NVCODE_MAX 24
+typedef struct {
+    u32 code, calls, outlen, patched;
+} NVCODE;
+static NVCODE   g_nvcode[NVCODE_MAX];
+static u32      g_nvcode_n;
+#define NV_SAMPLE_MAX 24
+#define NV_SAMPLE_LEN 256
+typedef struct {
+    u32 code, len, pad[2];
+    u8  buf[NV_SAMPLE_LEN];
+} NV_SAMPLE;
+static NV_SAMPLE g_nvsample[NV_SAMPLE_MAX];
+static u32       g_nvsample_n;
+static void nvcode_note(u32 code, u32 outlen) {
+    u32 i;
+    for (i = 0; i < g_nvcode_n; ++i) {
+        if (g_nvcode[i].code == code) {
+            ++g_nvcode[i].calls;
+            if (outlen > g_nvcode[i].outlen) g_nvcode[i].outlen = outlen;
+            return;
+        }
+    }
+    if (g_nvcode_n >= NVCODE_MAX) return;
+    g_nvcode[g_nvcode_n].code = code;
+    g_nvcode[g_nvcode_n].calls = 1;
+    g_nvcode[g_nvcode_n].outlen = outlen;
+    g_nvcode[g_nvcode_n].patched = 0;
+    ++g_nvcode_n;
+}
+static void nvcode_hit(u32 code, u32 n) {
+    u32 i;
+    if (!n) return;
+    for (i = 0; i < g_nvcode_n; ++i) {
+        if (g_nvcode[i].code == code) {
+            g_nvcode[i].patched += n;
+            return;
+        }
+    }
+}
+/* First reply per code, kept for the case where the UUID is present but in an
+ * encoding the matcher does not know yet.  The sample is taken before the
+ * rewrite, so it shows the original bytes. */
+static void nv_capture(u32 code, const u8* buf, u32 len) {
+    u32 i;
+    if (!buf || !len) return;
+    if (len > NV_SAMPLE_LEN) len = NV_SAMPLE_LEN;
+    for (i = 0; i < g_nvsample_n; ++i)
+        if (g_nvsample[i].code == code) return;
+    if (g_nvsample_n >= NV_SAMPLE_MAX) return;
+    g_nvsample[g_nvsample_n].code = code;
+    g_nvsample[g_nvsample_n].len = len;
+    g_nvsample[g_nvsample_n].pad[0] = 0;
+    g_nvsample[g_nvsample_n].pad[1] = 0;
+    copy(g_nvsample[g_nvsample_n].buf, buf, len);
+    ++g_nvsample_n;
+}
 /* Per-IOCTL-code histogram for the spaceport hook.  The provider's private
  * control codes are not public, so the first eight distinct codes seen are
  * recorded together with the reply size and whether an identity run was
@@ -2605,11 +2895,19 @@ static u64  g_disk_plant;
 
 long _InterlockedCompareExchange(volatile long* dest, long exch, long comp);
 long _InterlockedExchange(volatile long* dest, long value);
+long _InterlockedIncrement(volatile long* dest);
+long _InterlockedDecrement(volatile long* dest);
 #pragma intrinsic(_InterlockedCompareExchange, _InterlockedExchange)
+#pragma intrinsic(_InterlockedIncrement, _InterlockedDecrement)
 
 static ntstatus disk_control(void* dev, void* irp);
 static ntstatus space_control(void* dev, void* irp);
+static ntstatus nv_control(void* dev, void* irp);
 static ntstatus disk_done(void* dev, void* irp, void* ctx);
+static u32      nv_patch_buf(u8* buf, u32 win);
+static void     nv_capture(u32 code, const u8* buf, u32 len);
+static void     gpu_le16(const u8 in[16], u8 out[16]);
+static int      install_nv_hook(void);
 static void     patch_buf(u8* buf, u32 win, int from_space);
 static void     unhook_disk(void);
 
@@ -2890,6 +3188,85 @@ static void capture_dump(const u8* src, u32 hint, u32 prop, ntstatus st) {
  * objects and the first rejected queries.  `dump` prints the whole blob, so a
  * rejection names the device, its driver and the handle's FileName without a
  * debugger. */
+/* NV control-hook diagnostics.  Published in two places: a compact copy in
+ * the disk dump blob (visible with `dump`), and a full copy, samples included,
+ * in a separate DATA slot that `stat`/`nvdump` read. */
+#define GDUMP_NV_OFF 3200
+#define NV_DIAG_HDR  112
+#define NV_DIAG_NAME 48
+#define NV_DIAG_LEN  (NV_DIAG_HDR + NV_DIAG_NAME + NVCODE_MAX * 16)
+static void nv_diag_fill(u32* s) {
+    s[0]  = 0x5453564Eu;                 /* 'NVST' */
+    s[1]  = (u32)g_nv_hooked;
+    s[2]  = (u32)g_nv_armed;
+    s[3]  = (u32)g_nv_calls;
+    s[4]  = (u32)g_nv_sysbuf;
+    s[5]  = (u32)g_nv_nosysbuf;
+    s[6]  = (u32)g_nv_patch;
+    s[7]  = (u32)g_nv_ok;
+    s[8]  = (u32)g_nv_err;
+    s[9]  = (u32)g_nv_plant;
+    s[10] = (u32)g_nv_pend;
+    s[11] = (u32)g_nv_done;
+    s[12] = (u32)g_nv_user;
+    s[13] = g_nvcode_n;
+    s[14] = g_nvsample_n;
+    s[15] = g_nv_nlen;
+    /* D3DKMTEscape hook.  The image base/size/RVA prove which loaded dxgkrnl
+     * export the E9 was written to; the counters separate "called" from
+     * "Type 0 response seen" and "bytes actually rewritten". */
+    s[16] = (u32)g_nv_esc_hooked;
+    s[17] = (u32)g_nv_esc_calls;
+    s[18] = (u32)g_nv_esc_patch;
+    s[19] = (u32)g_nv_esc_ok;
+    s[20] = (u32)g_nv_esc_type0;
+    s[21] = (u32)g_nv_esc_skip;
+    s[22] = g_nv_esc_stage;
+    s[23] = g_nv_esc_rva;
+    *(u64*)(s + 24) = g_nv_esc_base;
+    s[26] = g_nv_esc_size;
+    s[27] = g_nv_esc_len;
+}
+static void nv_diag_copy(u8* dst) {
+    u32 i;
+    nv_diag_fill((u32*)dst);
+    copy(dst + NV_DIAG_HDR, g_nv_name, sizeof g_nv_name);
+    for (i = 0; i < NVCODE_MAX; ++i) {
+        u8* c = dst + NV_DIAG_HDR + NV_DIAG_NAME + i * 16u;
+        if (i < g_nvcode_n) {
+            *(u32*)(c + 0)  = g_nvcode[i].code;
+            *(u32*)(c + 4)  = g_nvcode[i].calls;
+            *(u32*)(c + 8)  = g_nvcode[i].outlen;
+            *(u32*)(c + 12) = g_nvcode[i].patched;
+        } else {
+            zero(c, 16);
+        }
+    }
+}
+/* Full copy for OP_STAT: length word, then the same header/codes followed by
+ * every captured reply.  This is how an unknown UUID encoding is identified
+ * without a debugger: the sample is the pre-rewrite reply. */
+static u32 nv_stat_copy(u8* dst, u32 cap) {
+    u32 i, off;
+    u8* p;
+    if (!dst || cap < 8) return 0;
+    p = dst + 4;
+    cap -= 4;
+    off = NV_DIAG_LEN;
+    for (i = 0; i < g_nvsample_n && i < NV_SAMPLE_MAX; ++i) {
+        u32 need = 16u + NV_SAMPLE_LEN;
+        if (off + need > cap) break;
+        zero(p + off, need);
+        *(u32*)(p + off + 0) = g_nvsample[i].code;
+        *(u32*)(p + off + 4) = g_nvsample[i].len;
+        copy(p + off + 16, g_nvsample[i].buf, NV_SAMPLE_LEN);
+        off += need;
+    }
+    nv_diag_copy(p);
+    *(u32*)dst = off;
+    return off;
+}
+
 #define GDUMP_DIAG_OFF 1024
 /* Spaceport hook counters live in a fixed slot near the end of the 4 KiB dump
  * blob (the variable gate/PDO area above stays well below it), so a `stat`
@@ -2958,6 +3335,12 @@ static u32 dump_diag(void) {
         if (off < GDUMP_SPACE_OFF + 40u + SPCODE_MAX * 16u - GDUMP_DIAG_OFF)
             off = GDUMP_SPACE_OFF + 40u + SPCODE_MAX * 16u - GDUMP_DIAG_OFF;
     }
+    {
+        u8* s = g_dump + GDUMP_NV_OFF;
+        nv_diag_copy(s);
+        if (off < GDUMP_NV_OFF + NV_DIAG_LEN - GDUMP_DIAG_OFF)
+            off = GDUMP_NV_OFF + NV_DIAG_LEN - GDUMP_DIAG_OFF;
+    }
     return GDUMP_DIAG_OFF + off;
 }
 
@@ -2988,6 +3371,7 @@ static int hook_driver_obj(void* drv, void* pin, void* hookfn) {
         g_dhooks[g_dhook_count].top = pin;
     }
     ++g_dhook_count;
+    g_any_hooked = 1;
     slots[IRP_MJ_DEVICE_CONTROL] = hookfn;
     return 1;
 }
@@ -3076,6 +3460,45 @@ static int install_disk_hook(void) {
      * matters is forwarded down to the disk FDO, where the disk hook sees it. */
     if (!ok) return 0;
     g_disk_hooked = 1;
+    return 1;
+}
+
+/* Hook the driver that serves \\.\NvAdminDevice (NVAPI's control device).
+ * The device path is what nvapi64_impl opens with CreateFileW and drives with
+ * DeviceIoControl, so its driver object is the one whose dispatch sees every
+ * NVIDIA private IOCTL, nvidia-smi's UUID query included.  Resolving the
+ * device first is deliberate: if a filter sits above nvlddmkm, hooking the
+ * filter still sees the user's request while hooking nvlddmkm could miss a
+ * reply that never travels down.  \Driver\nvlddmkm is the fallback. */
+static int install_nv_hook(void) {
+    static const wchar link[] = L"\\??\\NvAdminDevice";
+    USTR us;
+    void* file = 0;
+    void* dev = 0;
+    void* drv = 0;
+    u32 n = 0;
+    if (g_nv_hooked) return 1;
+    while (link[n]) ++n;
+    us.Length = (u16)(n * 2);
+    us.MaximumLength = us.Length;
+    us.Buffer = (wchar*)link;
+    if (NT_SUCCESS(IoGetDeviceObjectPointer(&us, 0, &file, &dev)) && dev) {
+        drv = *(void**)((u8*)dev + DEV_DRVOBJ);
+        if (drv) ObfReferenceObject(drv);
+        ObfDereferenceObject(file);
+    }
+    if (!drv) drv = drv_lookup(L"\\Driver\\nvlddmkm");
+    if (!drv) return 0;
+    copy_drv_name(drv, g_nv_name, sizeof g_nv_name, &g_nv_nlen);
+    if (!hook_driver_obj(drv, drv, (void*)nv_control)) {
+        ObfDereferenceObject(drv);
+        return 0;
+    }
+    g_nv_drv = drv;
+    /* hook_driver_obj keeps its own reference in g_dhooks, so drop the
+     * lookup/reference taken above. */
+    ObfDereferenceObject(drv);
+    g_nv_hooked = 1;
     return 1;
 }
 
@@ -3265,8 +3688,16 @@ static u32 find_replace(u8* buf, u32 size, const u8* old, u32 n, const u8* newb)
     if (!n || n > size) return 0;
     while (i + n <= size) {
         if (eq(buf + i, old, n)) {
+            /* Verify the store before counting it: a read-only page or a
+             * mapping that refused the write must not be reported as a
+             * successful identity patch.  A refused store is put back so the
+             * reply is byte-identical instead of half-rewritten. */
             copy(buf + i, newb, n);
-            ++hits;
+            if (eq(buf + i, newb, n)) {
+                ++hits;
+            } else {
+                copy(buf + i, old, n);
+            }
             i += n;
         } else {
             ++i;
@@ -3302,6 +3733,258 @@ static int text_run(const u8* b, u32 n) {
     for (i = 0; i < n; ++i)
         if (b[i] < 0x20 || b[i] > 0x7E) return 0;
     return 1;
+}
+
+/* ---- NVIDIA GPU UUID in nvlddmkm control replies ----------------------- */
+
+/* Rewrite the GPU UUID in one reply.  The 16-byte value is matched in both
+ * the printed byte order and the GUID field order, and the "GPU-..." text is
+ * matched in ASCII and UTF-16LE.  Every store is verified by find_replace, so
+ * a read-only mapping cannot be counted as patched.  The matcher has no IOCTL
+ * code attached: the same reply shape is patched wherever it appears. */
+static u32 nv_patch_buf(u8* buf, u32 win) {
+    GPU_HDR h;
+    u32 hits = 0, tl, i;
+    u8 oldle[16], newle[16];
+    if (!buf || win < 16 || win > 0x10000u) return 0;
+    if (!g_nv_have) return 0;
+    copy(&h, (const void*)&g_nv_hdr, sizeof h);
+    if (!h.enable) return 0;
+    if (!eq(h.old16, h.new16, 16)) {
+        hits += find_replace(buf, win, h.old16, 16, h.new16);
+        gpu_le16(h.old16, oldle);
+        gpu_le16(h.new16, newle);
+        if (!eq(oldle, h.old16, 16))
+            hits += find_replace(buf, win, oldle, 16, newle);
+    }
+    tl = h.txtlen;
+    if (tl > 0 && tl < 48 && !eq(h.oldtxt, h.newtxt, tl)) {
+        u8 oldn[48], newn[48];
+        for (i = 0; i < tl; ++i) {
+            oldn[i] = (u8)h.oldtxt[i];
+            newn[i] = (u8)h.newtxt[i];
+        }
+        hits += find_replace(buf, win, oldn, tl, newn);
+        hits += find_replace_wide(buf, win, oldn, tl, newn);
+    }
+    return hits;
+}
+
+/* ---- D3DKMTEscape response rewrite ------------------------------------- */
+/* The hook's post stage.  It runs after dxgkrnl!NtGdiDdDDIEscape has
+ * returned, in the original caller's context, so the user structure and the
+ * private-data buffer were just validated and filled by the original call.
+ * Only the driver-private Type 0 response is rewritten; every store is
+ * verified by find_replace, and a non-user pointer is skipped. */
+ntstatus nv_esc_post(void* esc, ntstatus st) {
+    ESC_HDR h;
+    u8* data;
+    u32 size, hits;
+    ++g_nv_esc_calls;
+    if (!NT_SUCCESS(st) || !esc || (u64)esc >= 0x0000800000000000ull)
+        return st;
+    if (!g_nv_armed || !g_nv_have)
+        return st;
+    /* The escape ABI is a user-mode syscall (PASSIVE_LEVEL).  A kernel caller
+     * at raised IRQL is left untouched: touching the response buffer there
+     * could fault at DISPATCH_LEVEL. */
+    if (KeGetCurrentIrql() > 0)
+        return st;
+    /* The original read 0x20 bytes from this pointer before doing anything
+     * else, so the copy cannot fault on a successful return. */
+    copy(&h, esc, sizeof h);
+    if (h.Type != 0)
+        return st;
+    ++g_nv_esc_type0;
+    if (!h.pPrivateDriverData || h.PrivateDriverDataSize < 16)
+        return st;
+    if ((u64)h.pPrivateDriverData >= 0x0000800000000000ull) {
+        ++g_nv_esc_skip;
+        return st;
+    }
+    size = h.PrivateDriverDataSize;
+    g_nv_esc_len = size;
+    if (size > 0x10000u) size = 0x10000u;
+    data = (u8*)h.pPrivateDriverData;
+    hits = nv_patch_buf(data, size);
+    if (hits) {
+        g_nv_esc_patch += hits;
+        ++g_nv_esc_ok;
+    }
+    return st;
+}
+
+/* The detour body.  It is entered through the E9 jump with the original
+ * caller's argument in rcx and the original return address on the stack, so a
+ * normal nested call into the trampoline is ABI-equivalent to the original
+ * invocation: the displaced prologue spills into this frame, the export body
+ * runs and returns here, and the rewritten reply is returned to the caller. */
+static ntstatus nv_esc_hook(void* esc) {
+    typedef ntstatus (*ESC_FN)(void*);
+    ESC_FN orig = (ESC_FN)g_nv_esc.tramp;
+    ntstatus st;
+    if (!orig) return STATUS_UNSUCCESSFUL;
+    _InterlockedIncrement(&g_nv_esc_active);
+    st = orig(esc);
+    st = nv_esc_post(esc, st);
+    _InterlockedDecrement(&g_nv_esc_active);
+    return st;
+}
+
+/* The export's five-byte prologue is the only one this hook carries.  Locate
+ * it in the shared table and prove the live bytes match before acpi_detour is
+ * allowed to overwrite them. */
+static const PROLOGUE* nv_esc_prologue(u64 target) {
+    u32 i, n = (u32)(sizeof g_prologues / sizeof g_prologues[0]);
+    for (i = 0; i < n; ++i) {
+        if (g_prologues[i].len == 5 &&
+            eq((void*)target, g_prologues[i].b, 5) &&
+            g_prologues[i].b[0] == 0x48 && g_prologues[i].b[1] == 0x89 &&
+            g_prologues[i].b[2] == 0x5C && g_prologues[i].b[3] == 0x24 &&
+            g_prologues[i].b[4] == 0x10)
+            return &g_prologues[i];
+    }
+    return 0;
+}
+
+static int nv_esc_install(void) {
+    MOD_INFO mi;
+    const PROLOGUE* pro;
+    u64 target;
+    u32 stage = 0;
+    if (g_nv_esc_hooked) return 1;
+    g_nv_esc_stage = ST_GPU_ESC_NOEXP;
+    if (!module_info_by_name("dxgkrnl.sys", &mi)) return 0;
+    target = image_export((void*)mi.base, mi.size, "NtGdiDdDDIEscape");
+    if (!target) return 0;
+    pro = nv_esc_prologue(target);
+    if (!pro) { g_nv_esc_stage = ST_GPU_ESC_NOPRO; return 0; }
+    g_nv_esc_base = mi.base;
+    g_nv_esc_size = mi.size;
+    g_nv_esc_rva = (u32)(target - mi.base);
+    if (!acpi_detour(target, (void*)nv_esc_hook, &g_nv_esc, &stage)) {
+        g_nv_esc_stage = (stage == ST_ACPI_NOWRITE) ? ST_GPU_ESC_NOWRITE
+                                                    : ST_GPU_ESC_NOEXP;
+        return 0;
+    }
+    g_nv_esc_hooked = 1;
+    g_nv_esc_stage = ST_GPU_ESC_OK;
+    /* The unload path is gated on g_any_hooked; a GPU-UUID apply may install
+     * only this hook, and it must still be removed before the image goes. */
+    g_any_hooked = 1;
+    return 1;
+}
+
+/* The E9 is restored first, so no new caller can enter the hook; the calls
+ * that already took the jump are still running in this image.  Freeing the
+ * trampoline under one of them would leave it executing pool that is about to
+ * be reused, and the KMD occasionally keeps an escape inside nvlddmkm for
+ * longer than a single timeslice.  Wait for the counter to drain; a caller at
+ * raised IRQL (where a wait thread is illegal) only reports the counter. */
+static int nv_esc_drain(void) {
+    long long ms = -10000LL;
+    u32 i;
+    if (KeGetCurrentIrql() > 0) return g_nv_esc_active == 0;
+    /* Grace for a thread that has just executed the jump but has not yet
+     * reached the increment. */
+    KeDelayExecutionThread(0, 0, &ms);
+    for (i = 0; i < 2000 && g_nv_esc_active; ++i)
+        KeDelayExecutionThread(0, 0, &ms);
+    return g_nv_esc_active == 0;
+}
+
+/* Remove the hook and prove the original prologue is back.  Returns 0 only
+ * when our E9 is still present and could not be reverted, or when an in-flight
+ * call prevented the trampoline from being freed; the caller decides whether
+ * that is a stop error or a forced reboot. */
+static int nv_esc_remove(void) {
+    int ok = 1;
+    if (g_nv_esc.installed && g_nv_esc.target && g_nv_esc.len) {
+        u64 at = g_nv_esc.target;
+        u8 first = *(u8*)at;
+        long rel = *(long*)(at + 1);
+        if (first == 0xE9 && at + 5 + rel == (u64)nv_esc_hook) {
+            if (!text_write(at, g_nv_esc.orig, g_nv_esc.len) ||
+                !eq((void*)at, g_nv_esc.orig, g_nv_esc.len))
+                ok = 0;
+        }
+    }
+    if (ok && !nv_esc_drain()) ok = 0;
+    if (ok) {
+        if (g_nv_esc.tramp) ExFreePool(g_nv_esc.tramp);
+        zero(&g_nv_esc, sizeof g_nv_esc);
+        g_nv_esc_hooked = 0;
+        g_nv_esc_stage = 0;
+    }
+    return ok;
+}
+
+/* nvlddmkm device control.  This dispatch runs in the requesting thread's
+ * context.  nvlddmkm completes its synchronous control IRPs before returning,
+ * so the reply buffer is patched right here, before the caller resumes and
+ * before the I/O manager copies a buffered reply out to user mode:
+ *   METHOD_BUFFERED / METHOD_IN_DIRECT -> AssociatedIrp.SystemBuffer
+ *   METHOD_OUT_DIRECT / METHOD_NEITHER  -> Irp->UserBuffer
+ * A pending IRP is left alone (counted); handling it would need a completion
+ * routine planted in nvlddmkm's own stack. */
+static ntstatus nv_control(void* dev, void* irp) {
+    u8* cur = *(u8**)((u8*)irp + IRP_CURSTK);
+    void* orig = disk_orig_for(dev);
+    ntstatus st;
+    u8* userbuf = 0;
+    u8* sysbuf = 0;
+    u8 reqmode = 0;
+    u32 outlen = 0, code = 0, method = 0;
+    int track = 0;
+    if (!orig) return STATUS_UNSUCCESSFUL;
+    ++g_nv_calls;
+    if (cur && g_nv_armed && g_nv_have) {
+        code = *(u32*)(cur + IOS_PARAMS + IOS_CTLCODE);
+        outlen = *(u32*)(cur + IOS_PARAMS + IOS_OUTLEN);
+        userbuf = *(u8**)((u8*)irp + IRP_USERBUF);
+        sysbuf = *(u8**)((u8*)irp + IRP_SYSBUF);
+        reqmode = *(u8*)((u8*)irp + IRP_REQMODE);
+        method = (code >> 2) & 3u;
+        nvcode_note(code, outlen);
+        track = 1;
+    }
+    st = ((ntstatus(*)(void*, void*))orig)(dev, irp);
+    if (!track) return st;
+    if (st == (ntstatus)0x103) {
+        ++g_nv_pend;
+        return st;
+    }
+    if (NT_SUCCESS(st) || st == (ntstatus)0x80000005) ++g_nv_ok;
+    else ++g_nv_err;
+    if (g_nv_armed && g_nv_have && reqmode == 1 &&
+        outlen >= 16 && outlen <= 0x10000u &&
+        (NT_SUCCESS(st) || st == (ntstatus)0x80000005)) {
+        u8* buf = 0;
+        u32 hits, cap, win = outlen;
+        u32 info = *(u32*)((u8*)irp + IRP_INFO);
+        if (info && info < win) win = info;
+        if (method == 0 || method == 1) {
+            buf = sysbuf;
+            if (buf) ++g_nv_sysbuf;
+        } else {
+            buf = userbuf;
+            if (buf) {
+                ++g_nv_nosysbuf;
+                if ((u64)buf >= 0x0000800000000000ull) buf = 0;
+            }
+        }
+        if (buf && win >= 16) {
+            ++g_nv_user;
+            cap = win < NV_SAMPLE_LEN ? win : NV_SAMPLE_LEN;
+            nv_capture(code, buf, cap);
+            hits = nv_patch_buf(buf, win);
+            if (hits) {
+                g_nv_patch += hits;
+                nvcode_hit(code, hits);
+            }
+        }
+    }
+    return st;
 }
 
 static void patch_buf(u8* buf, u32 win, int from_space) {
@@ -3512,6 +4195,14 @@ static ntstatus disk_done(void* dev, void* irp, void* ctx) {
 
 static void unhook_disk(void) {
     u32 i;
+    int esc_ok = nv_esc_remove();
+    /* If the driver is already in its unload routine, a hook that cannot be
+     * reverted will point into an image that is about to be unmapped.  Force a
+     * reboot while the image is still resident instead of leaving a dangling
+     * E9 in dxgkrnl. */
+    if (!esc_ok && g_unloading)
+        KeBugCheckEx(0x109, 0x52525345u /* 'RRSE' */, g_nv_esc.target,
+                     (u64)g_nv_esc_rva, (u64)g_nv_esc_size);
     g_disk_armed = 0;
     g_rule_count = 0;
     for (i = 0; i < g_dhook_count; ++i) {
@@ -3529,9 +4220,17 @@ static void unhook_disk(void) {
     }
     zero(g_dhooks, sizeof g_dhooks);
     g_dhook_count = 0;
+    /* Keep the teardown gate set when the escape hook is still live, so a
+     * later unload path retries the restore instead of skipping it. */
+    g_any_hooked = esc_ok ? 0 : 1;
     g_disk_drv = 0;
     g_space_drv = 0;
     g_space_hooked = 0;
+    g_nv_drv = 0;
+    g_nv_hooked = 0;
+    g_nv_armed = 0;
+    g_nv_have = 0;
+    zero(&g_nv_hdr, sizeof g_nv_hdr);
     g_pdo_count = 0;
     zero(g_pdo, sizeof g_pdo);
     g_gate_n = 0;
@@ -4537,13 +5236,45 @@ static ntstatus do_gpu_uuid(const GPU_HDR* h, REP* r) {
     u64 base;
     u32 size;
     u64 hits = 0;
+    int hook = 0, esc = 0;
+    u32 mode = h->reserved[0];
 
     /* This op runs on its own request, after whatever sweep preceded it.  A
      * full trust table would silently make every pool write a skip, and stale
      * ranges from a past request must not authorise a store in this one. */
     g_trust_n = 0;
+    /* reserved[0] selects the reply vectors: bit0 the NVAPI IRP dispatch,
+     * bit1 the D3DKMTEscape hook.  A zero from an older host means both. */
+    if (!mode) mode = 3;
+
+    /* Arm the reply rewrites first.  The canonical UUID is not guaranteed to
+     * sit in the image or in the pool copies this sweep can reach (a cold boot
+     * leaves it behind the NVAPI control paths), so the reply rewrite is the
+     * primary vector and the sweep is the persistence attempt.  nvidia-smi
+     * reads the UUID through D3DKMTEscape, so the IRP hook alone is not
+     * sufficient for the acceptance tool. */
+    if (h->enable) {
+        if ((mode & 1u) && install_nv_hook()) hook = 1;
+        if ((mode & 2u) && nv_esc_install()) esc = 1;
+        if (hook || esc) {
+            g_nv_hdr = *h;
+            g_nv_have = 1;
+            g_nv_armed = 1;
+        }
+    } else {
+        g_nv_armed = 0;
+        g_nv_have = 0;
+        nv_esc_remove();
+    }
+
     drv = drv_lookup(nm);
     if (!drv) {
+        if (hook || esc) {
+            r->stage = ST_GPU_OK;
+            r->reserved = (hook ? 1u : 0u) | (esc ? 2u : 0u);
+            r->done = (u32)g_nv_done;
+            return STATUS_SUCCESS;
+        }
         r->stage = ST_GPU_NODRV;
         return STATUS_NOT_FOUND;
     }
@@ -4551,6 +5282,12 @@ static ntstatus do_gpu_uuid(const GPU_HDR* h, REP* r) {
     size = *(u32*)((u8*)drv + DRV_SIZE);
     if (!base || size < 0x1000 || size > 0x20000000u) {
         ObfDereferenceObject(drv);
+        if (hook || esc) {
+            r->stage = ST_GPU_OK;
+            r->reserved = (hook ? 1u : 0u) | (esc ? 2u : 0u);
+            r->done = (u32)g_nv_done;
+            return STATUS_SUCCESS;
+        }
         r->stage = ST_GPU_NONE;
         return STATUS_NOT_FOUND;
     }
@@ -4562,8 +5299,10 @@ static ntstatus do_gpu_uuid(const GPU_HDR* h, REP* r) {
     r->physical = base;
     r->length = size;
     r->hits = hits;
-    r->stage = hits ? ST_GPU_OK : ST_GPU_NONE;
-    return hits ? STATUS_SUCCESS : STATUS_NOT_FOUND;
+    r->reserved = (hook ? 1u : 0u) | (esc ? 2u : 0u);
+    r->done = (u32)g_nv_done;
+    r->stage = (hits || hook || esc) ? ST_GPU_OK : ST_GPU_NONE;
+    return (hits || hook || esc) ? STATUS_SUCCESS : STATUS_NOT_FOUND;
 }
 
 /* ---- TPM hook ---------------------------------------------------------- */
@@ -5259,7 +5998,7 @@ static int worker_step(void) {
              * they do not keep rewriting I/O behind its back: returning 1
              * stops this instance permanently, and a leftover hook would
              * otherwise clobber the newer instance's rewrite on completion. */
-            if (g_disk_hooked) unhook_disk();
+            if (g_any_hooked) unhook_disk();
             if (g_tpm_hooked) unhook_tpm();
             if (efi_active()) efi_uninstall();
             if (g_acpi_hook.installed) acpi_hook_uninstall();
@@ -5488,6 +6227,10 @@ static int worker_step(void) {
                 for (i = 0; i < n; ++i) dst[4 + i] = g_dump[i];
             }
         }
+        {
+            u8* nd = (u8*)ch(OFF_DATA + OFF_NVSTAT);
+            if (nd) nv_stat_copy(nd, 0x8000u);
+        }
     } else if (q.op == OP_UNLOAD) {
         /* Retire the borrowed vehicle on behalf of user mode.  Signeddrv is an
          * IoCreateDriver wrapper, so its service object has no DriverUnload and
@@ -5637,9 +6380,8 @@ static void driver_unload(void* driverObject) {
         pause = -10000LL;
         KeDelayExecutionThread(0, 0, &pause);
     }
-    if (g_disk_hooked) {
-        unhook_disk();
-    }
+    g_unloading = 1;
+    unhook_disk();
     if (g_tpm_hooked) {
         unhook_tpm();
     }
@@ -5678,7 +6420,7 @@ ntstatus DriverEntry(void* driverObject, void* registryPath) {
         g_park = (int)read_service_dword(&g_svc, park_name, 0);
         (void)read_service_ascii(&g_svc, chan_name, g_chan, sizeof g_chan);
     }
-    g_disk_hooked = 0; g_disk_armed = 0; g_rule_count = 0;
+    g_disk_hooked = 0; g_any_hooked = 0; g_disk_armed = 0; g_rule_count = 0;
     g_dhook_count = 0; zero(g_dhooks, sizeof g_dhooks); g_disk_hits = 0;
     g_disk_drv = 0;
     zero(g_rules, sizeof g_rules);

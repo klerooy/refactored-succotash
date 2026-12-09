@@ -7,6 +7,7 @@
 #include <stdlib.h>
 #include <string.h>
 #include <stdarg.h>
+#include <time.h>
 #include <bcrypt.h>
 #include <setupapi.h>
 #include <devguid.h>
@@ -312,6 +313,96 @@ void sp_progdata_cleanup_empty(void) {
     _snprintf_s(dir, sizeof dir, _TRUNCATE, "%s\\RRSpoof", pd);
     RemoveDirectoryA(dir);
 }
+
+/* ---- persistent reboot gate -------------------------------------------- *
+ * Some vectors (the volume serial, the computer name) are written to disk or
+ * to the registry but only become live after a restart.  Apply records that
+ * state here so preflight cannot declare READY during the boot that produced
+ * it, even if a later probe happens to miss the lagging value.  The marker
+ * stores the boot instant (wall clock minus uptime), not an identity: after a
+ * restart the value differs and the gate clears itself; the vector verify is
+ * then the authority on whether the new values actually settled. */
+#define SP_REBOOT_MAGIC 0x424F4F54u   /* 'BOOT' */
+typedef struct {
+    uint32_t magic;
+    uint32_t version;
+    uint64_t boot;                    /* time(NULL) - uptime, seconds      */
+    char     reason[160];
+} SP_REBOOT_MARK;
+
+static uint64_t boot_epoch(void) {
+    uint64_t up = GetTickCount64() / 1000ull;
+    time_t now = time(NULL);
+    if (now <= 0 || (uint64_t)now < up) return 0;
+    return (uint64_t)now - up;
+}
+
+int sp_reboot_gate_set(const char* reason) {
+    SP_REBOOT_MARK m;
+    char* p;
+    int ok;
+    memset(&m, 0, sizeof m);
+    m.magic = SP_REBOOT_MAGIC;
+    m.version = 1;
+    m.boot = boot_epoch();
+    if (!m.boot) return 0;
+    if (reason)
+        strncpy_s(m.reason, sizeof m.reason, reason, _TRUNCATE);
+    p = sp_progdata_path("reboot.dat");
+    if (!p) return 0;
+    ok = sp_file_write(p, &m, sizeof m);
+    free(p);
+    return ok;
+}
+
+int sp_reboot_gate_check(char* reason, size_t cap) {
+    char* p = sp_progdata_path_ex("reboot.dat", 0);
+    void* d = NULL;
+    size_t n = 0;
+    SP_REBOOT_MARK m;
+    int pending = 0;
+
+    if (reason && cap) reason[0] = 0;
+    if (!p) return 0;
+    if (!sp_file_read(p, &d, &n) || n != sizeof m) {
+        free(d);
+        free(p);
+        return 0;
+    }
+    memcpy(&m, d, sizeof m);
+    free(d);
+    if (m.magic != SP_REBOOT_MAGIC || !m.boot) {
+        DeleteFileA(p);
+        free(p);
+        return 0;
+    }
+    {
+        uint64_t now = boot_epoch();
+        uint64_t diff = now > m.boot ? now - m.boot : m.boot - now;
+        /* Accounting for clock drift, the boot instant is stable inside one
+         * boot session.  A wider difference means the machine restarted. */
+        if (now && diff <= 30) {
+            if (reason && cap)
+                strncpy_s(reason, cap, m.reason, _TRUNCATE);
+            pending = 1;
+        } else {
+            DeleteFileA(p);
+            sp_log(SP_LOG_OK,
+                   "reboot gate: new boot session - pending marker cleared");
+        }
+    }
+    free(p);
+    return pending;
+}
+
+void sp_reboot_gate_clear(void) {
+    char* p = sp_progdata_path_ex("reboot.dat", 0);
+    if (p) {
+        DeleteFileA(p);
+        free(p);
+    }
+}
+
 
 void sp_exe_dir(char* out, size_t cap) {
     char exe[MAX_PATH] = "";
@@ -2174,6 +2265,20 @@ unsigned sp_chan_dump(unsigned char* out, unsigned cap) {
     unsigned n;
     if (!g_view) return 0;
     src = (unsigned char*)g_view + SP_OFF_DATA + SP_DUMP_OFF;
+    n = *(unsigned*)src;
+    if (n > cap) n = cap;
+    memcpy(out, src + 4, n);
+    return n;
+}
+
+/* Same contract as sp_chan_dump, for the NV control-hook diagnostics that
+ * do not fit in the disk reply blob.  The driver mirrors the block on every
+ * OP_STAT. */
+unsigned sp_chan_nvstat(unsigned char* out, unsigned cap) {
+    unsigned char* src;
+    unsigned n;
+    if (!g_view) return 0;
+    src = (unsigned char*)g_view + SP_OFF_DATA + SP_NVSTAT_OFF;
     n = *(unsigned*)src;
     if (n > cap) n = cap;
     memcpy(out, src + 4, n);

@@ -1,3 +1,43 @@
+# DELTA-3 F1/F2/F3 VERIFIED - full apply READY, C10 pending (09.12 08:05)
+
+F1 and F2 are verified on target; the F3 gates were exercised by the full run.
+
+- F1 (09.12 07:58, `_job_f1.bat`): `boot: SPOOFED (Boot0000 GUID, hits=1)`,
+  probe `nt(stage=0xA0 ...)` and `ex(stage=0xA0 ...)`, `restore_exit=0`,
+  journals back to zero.  Runtime SSDT/SSN resolution and the node+0x18
+  read-back are live.
+- F2 (09.12 07:55, `_job.bat`): `nv esc: hooked=1 calls=277 patches=4 ok=4
+  type0=267 stage=0xC6 rva=0x4412B0`; NVML and `nvidia-smi` both returned
+  `GPU-d0b8bacc-...`; after `disarm`, `nvidia-smi` returned the real
+  `GPU-f37a7da9-...`.
+- F3 (09.12 08:01-08:05): `apply --new-id --no-park` recorded the persistent
+  gate (`volume/hostname still pending (2)`); `preflight` refused with
+  `NOT READY (4 problem(s))` naming the gate and the mapped
+  `~b3480c1f.sys`; after Restart 08:04:30 `cycle --no-park --allow-resident`
+  cleared it: `preflight: READY`, `consistency: 0 mismatch(es)`,
+  `diskcheck: 2 drive(s), 0 failure(s)`, `gameids RESIDUAL=0`.
+
+Current armed identity (journal-backed, 08:05 stage 2):
+
+    firmware  BIOS 4.J1 / 11/08/2023, system MS-6C19 TRDA..., board B470M PRO-VDH
+    disk0     TOSHIBA-TR776 / 97AQ7370T2QB
+    disk1     XPG GAMMIX S04 BLADE / 34F7_8E48_..._D26D.
+    volume C  8E9E345F (on-disk = mounted, PENDING=0)
+    hostname  WS-672115 (active = configured)
+    gpu-uuid  GPU-35186249-35c9-4aa6-88f9-c74a5d716e20 (nvidia-smi agrees)
+    boot      Boot0000 GUID BF3A73305F2B402F... hits=1
+    acpi      4/4 tables rewritten, API copy matches
+
+`~a5308faf.sys` is mapped (resident mode, accepted for C10).  Plain `preflight`
+will refuse it; `preflight --allow-resident` is the READY diagnostic gate.
+Do **not** run `_play.bat` now: its `restore` + `apply --new-id` would rotate
+the hostname/volume again and set a new reboot gate.
+
+C10: launch ROB RUN from Steam (appid 4262460) on the fresh account, play
+>30 min, watch for E-0503.  After the session: elevated
+`RRSpoof.exe restore --force`, then **Restart** (not Shutdown) to clear the
+hidden image.
+
 # READ FIRST - 19:25 park run failed the disk gate; use resident mode
 
 `apply --new-id --park` on the 19:24 boot applied every vector and unloaded the

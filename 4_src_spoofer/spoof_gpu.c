@@ -19,6 +19,11 @@
 #pragma comment(lib, "setupapi.lib")
 #pragma comment(lib, "uuid.lib")
 
+/* Reply vectors for the GPU UUID: bit0 the NVAPI control dispatch, bit1 the
+ * D3DKMTEscape response.  The command line can isolate one vector so a failure
+ * names the path instead of the whole feature. */
+unsigned sp_gpu_mode = 3;
+
 #define GPU_CLASS_KEY \
     "SYSTEM\\CurrentControlSet\\Control\\Class\\{4d36e968-e325-11ce-bfc1-08002be10318}"
 #define VIDEO_KEY "SYSTEM\\CurrentControlSet\\Control\\Video"
@@ -575,6 +580,11 @@ static int gpu_uuid_sweep(const unsigned char* oldb, const unsigned char* newb,
     memset(rep, 0, sizeof *rep);
     memset(&h, 0, sizeof h);
     h.enable = 1;
+    /* Ask the kernel to install/keep the \\.\NvAdminDevice control hook.  The
+     * UUID is not guaranteed to be present in the image or pool copies, so
+     * the reply rewrite is the vector that works on every boot; the sweep is
+     * best-effort persistence. */
+    h.reserved[0] = sp_gpu_mode;
     memcpy(h.old16, oldb, 16);
     memcpy(h.new16, newb, 16);
     if (oldtxt && newtxt && (tl = strlen(oldtxt)) == strlen(newtxt) &&
@@ -584,7 +594,7 @@ static int gpu_uuid_sweep(const unsigned char* oldb, const unsigned char* newb,
         memcpy(h.newtxt, newtxt, tl);
     }
     memset(&img, 0, sizeof img);
-    a = sp_chan_gpu_uuid(&h, &img, 15000);
+    a = sp_chan_gpu_uuid(&h, &img, 30000);
 
     rule = (SP_RULE*)calloc(1, sizeof *rule);
     if (rule) {
@@ -620,6 +630,7 @@ static int gpu_uuid_sweep(const unsigned char* oldb, const unsigned char* newb,
 
     rep->hits = (a ? img.hits : 0) + (b ? pool.hits : 0);
     rep->blocks = (a ? img.blocks : 0) + (b ? pool.blocks : 0);
+    rep->done = (a && img.status >= 0 && (img.reserved & 3u)) ? 1u : 0u;
     /* Bytes examined: the image channel reports the module size in length and
      * its base VA in physical; the pool channel reports bytes scanned in
      * physical.  Keep the diagnostic meaningful across both. */
@@ -628,18 +639,21 @@ static int gpu_uuid_sweep(const unsigned char* oldb, const unsigned char* newb,
     /* Prefer the pool channel's status when it did answer: the image scan of
      * nvlddmkm is the one that usually returns "not present" on a fresh boot,
      * while the pool pass reports whether the sweep itself ran. */
-    rep->stage = rep->hits ? SP_ST_GPU_OK : (b ? pool.stage : img.stage);
+    rep->stage = (rep->hits || rep->done)
+                     ? SP_ST_GPU_OK
+                     : (b ? pool.stage : img.stage);
     rep->length = (uint32_t)rep->hits;
-    if (!rep->hits) {
+    if (!rep->hits && !rep->done) {
         /* The merged reply hides which half failed; keep the per-channel
          * numbers in the log so the next run can tell "driver not found" from
          * "sweep ran but never saw the bytes" and "hit but write refused". */
         sp_log(SP_LOG_DEBUG,
                "gpu-uuid: sweep detail img(ch=%d stage=0x%02X hits=%llu "
-               "bytes=%llu) pool(ch=%d stage=0x%02X hits=%llu bytes=%llu "
-               "ranges=%llu skip=%u ro_write=%u)",
+               "bytes=%llu hook=%llu) pool(ch=%d stage=0x%02X hits=%llu "
+               "bytes=%llu ranges=%llu skip=%u ro_write=%u)",
                a, img.stage, (unsigned long long)img.hits,
                (unsigned long long)img.length,
+               (unsigned long long)(img.reserved & 3u),
                b, pool.stage, (unsigned long long)pool.hits,
                (unsigned long long)pool.physical,
                (unsigned long long)pool.blocks,
@@ -744,14 +758,15 @@ int sp_gpu_uuid_apply(SP_CTX* c, int restore) {
             gpu_uuid_to_text(real, realtxt);
         memset(&rep, 0, sizeof rep);
         if (!gpu_uuid_sweep(real, fake, realtxt, faketxt, &rep)) {
-            sp_log(SP_LOG_WARN,
-                   "gpu-uuid: UUID not present in nvlddmkm image or pool "
+            sp_log(SP_LOG_ERR,
+                   "gpu-uuid: UUID not present in nvlddmkm image or pool and "
+                   "the \\\\.\\NvAdminDevice control hook could not be armed "
                    "(stage 0x%02X, hits=%llu scanned=%llu ranges=%llu); "
-                   "vector left unspoofed", rep.stage,
+                   "vector is not spoofed", rep.stage,
                    (unsigned long long)rep.hits,
                    (unsigned long long)rep.physical,
                    (unsigned long long)rep.blocks);
-            return 1;
+            return 0;
         }
     }
     {
@@ -772,7 +787,8 @@ int sp_gpu_uuid_apply(SP_CTX* c, int restore) {
         }
     }
     sp_log(SP_LOG_OK,
-           "gpu-uuid: %s -> %s (pool copies=%llu)", realtxt, faketxt,
+           "gpu-uuid: %s -> %s (control hook=%u, pool copies=%llu)",
+           realtxt, faketxt, (unsigned)rep.done,
            (unsigned long long)rep.hits);
     /* The hit count only says that some copy was written.  The query path is
      * the authority: ask NVML again (fresh load, fresh driver escape) and see
@@ -822,4 +838,137 @@ int sp_gpu_uuid_verify(SP_CTX* c) {
     }
     sp_log(SP_LOG_WARN, "gpu-uuid: ORIGINAL/CHANGED (%s)", live);
     return 1;
+}
+
+/* The acceptance tool, not just the NVML entry point: `nvidia-smi -q` prints
+ * the UUID line the game's tooling and support scripts read.  Only the UUID
+ * line is logged; the full query is long. */
+static int gpu_smi_uuid(char out[64]) {
+    FILE* p;
+    char line[512];
+    int found = 0;
+    if (out) out[0] = 0;
+    p = _popen("nvidia-smi -q 2>&1", "r");
+    if (!p) return 0;
+    while (fgets(line, sizeof line, p)) {
+        char* s;
+        size_t l;
+        if (!strstr(line, "GPU UUID")) continue;
+        l = strlen(line);
+        while (l && (line[l - 1] == '\n' || line[l - 1] == '\r'))
+            line[--l] = 0;
+        sp_log(SP_LOG_INFO, "nvidia-smi: %s", line);
+        s = strrchr(line, ':');
+        if (!s) continue;
+        ++s;
+        while (*s == ' ' || *s == '\t') ++s;
+        if (strncmp(s, "GPU-", 4) != 0) continue;
+        if (!found) {
+            size_t n = strlen(s);
+            if (n > 63) n = 63;
+            memcpy(out, s, n);
+            out[n] = 0;
+            found = 1;
+        }
+    }
+    _pclose(p);
+    return found;
+}
+
+/* Isolation test for the control-hook vector.  Arms only the GPU UUID pair
+ * (no registry/disk work), asks NVML for the value, then swaps the pair back
+ * so the original UUID is visible again.  The reverse arm leaves the hook
+ * installed but inert for the original value; the next apply re-arms it with
+ * the real pair.  This is what `gpuuid` runs on the target before C10. */
+int sp_gpu_uuid_probe(void) {
+    char live[64] = "", after[64] = "";
+    unsigned char real[16], fake[16], got[16];
+    char realtxt[GPU_UUID_TEXT] = "", faketxt[GPU_UUID_TEXT] = "";
+    SP_GPU_HDR h;
+    SP_REP rep;
+    size_t tl;
+    int ok = 0;
+
+    if (!sp_driver_ready()) {
+        sp_log(SP_LOG_ERR, "gpu-uuid: kernel image is not answering");
+        return 0;
+    }
+    if (!gpu_uuid_query(live) || !gpu_uuid_from_text(live, real)) {
+        sp_log(SP_LOG_ERR, "gpu-uuid: no parsable NVIDIA UUID");
+        return 0;
+    }
+    sp_id_reset("gpu-uuid");
+    sp_id_bytes(fake, 16);
+    fake[6] = (unsigned char)((fake[6] & 0x0F) | 0x40);
+    fake[8] = (unsigned char)((fake[8] & 0x3F) | 0x80);
+    gpu_uuid_to_text(real, realtxt);
+    gpu_uuid_to_text(fake, faketxt);
+    tl = strlen(realtxt);
+
+    memset(&h, 0, sizeof h);
+    h.enable = 1;
+    h.reserved[0] = sp_gpu_mode;
+    memcpy(h.old16, real, 16);
+    memcpy(h.new16, fake, 16);
+    h.txtlen = (uint32_t)tl;
+    memcpy(h.oldtxt, realtxt, tl);
+    memcpy(h.newtxt, faketxt, tl);
+    memset(&rep, 0, sizeof rep);
+    if (!sp_chan_gpu_uuid(&h, &rep, 30000) || rep.status < 0) {
+        sp_log(SP_LOG_ERR, "gpu-uuid: arm failed (stage 0x%02X, status 0x%08X)",
+               rep.stage, (unsigned)rep.status);
+        return 0;
+    }
+    sp_log(SP_LOG_INFO,
+           "gpu-uuid: armed irp=%u esc=%u hits=%llu stage=0x%02X done=%u",
+           (unsigned)(rep.reserved & 1u),
+           (unsigned)((rep.reserved >> 1) & 1u),
+           (unsigned long long)rep.hits, rep.stage, rep.done);
+
+    Sleep(100);
+    if (!gpu_uuid_query(after) || !gpu_uuid_from_text(after, got)) {
+        sp_log(SP_LOG_WARN, "gpu-uuid: NVML did not answer after arm");
+    } else if (memcmp(got, fake, 16) == 0) {
+        sp_log(SP_LOG_OK, "gpu-uuid: control path returns %s", after);
+        ok = 1;
+    } else {
+        sp_log(SP_LOG_WARN,
+               "gpu-uuid: control path still returns %s (expected %s)", after,
+               faketxt);
+    }
+    {
+        char smi[64] = "";
+        unsigned char sgot[16];
+        int smi_ok = 0;
+        if (gpu_smi_uuid(smi) && gpu_uuid_from_text(smi, sgot)) {
+            smi_ok = memcmp(sgot, fake, 16) == 0;
+            sp_log(smi_ok ? SP_LOG_OK : SP_LOG_WARN,
+                   "gpu-uuid: nvidia-smi reports %s%s", smi,
+                   smi_ok ? "" : " (expected the replacement)");
+        } else {
+            sp_log(SP_LOG_WARN, "gpu-uuid: nvidia-smi UUID line not found");
+        }
+        /* The tool the acceptance check reads is the authority here; the
+         * NVML answer above only shows that the same query path is patched. */
+        ok = smi_ok;
+    }
+
+    /* Put the original pair back.  A failure here is reported but does not
+     * invalidate the forward result; reboot removes the hook anyway. */
+    memset(&h, 0, sizeof h);
+    h.enable = 1;
+    h.reserved[0] = sp_gpu_mode;
+    memcpy(h.old16, fake, 16);
+    memcpy(h.new16, real, 16);
+    h.txtlen = (uint32_t)tl;
+    memcpy(h.oldtxt, faketxt, tl);
+    memcpy(h.newtxt, realtxt, tl);
+    memset(&rep, 0, sizeof rep);
+    if (!sp_chan_gpu_uuid(&h, &rep, 30000) || rep.status < 0)
+        sp_log(SP_LOG_WARN, "gpu-uuid: reverse arm failed (stage 0x%02X)",
+               rep.stage);
+    Sleep(100);
+    if (gpu_uuid_query(after) && gpu_uuid_from_text(after, got))
+        sp_log(SP_LOG_INFO, "gpu-uuid: query path now returns %s", after);
+    return ok;
 }

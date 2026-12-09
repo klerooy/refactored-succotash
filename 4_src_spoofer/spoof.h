@@ -96,6 +96,7 @@
 #define SP_OFF_DIAG        0x0088u
 #define SP_OFF_DATA        0x1000u
 #define SP_DUMP_OFF        0x800u    /* last disk reply blob, inside DATA */
+#define SP_NVSTAT_OFF      0x2000u   /* NV control-hook diagnostics, inside DATA */
 #define SP_DATA_MAX        (SP_CHANNEL_BYTES - SP_OFF_DATA)
 
 #define SP_OP_PING         0x00u
@@ -528,6 +529,16 @@ void sp_journal_dump(unsigned vector);
 /* Split a journal record name ("path\x01value") in place. */
 int  sp_journal_parts(char* full, char** path, char** value);
 
+/* ---- persistent reboot gate ------------------------------------------- */
+/* Apply writes this marker when a selected vector (volume serial, hostname)
+ * cannot take effect until the next boot session.  Preflight refuses to call
+ * the machine READY while the marker belongs to the running boot; the first
+ * check after a reboot clears it and lets the normal vector verify decide.
+ * The marker lives next to the journals and stores no identity values. */
+int  sp_reboot_gate_set(const char* reason);
+int  sp_reboot_gate_check(char* reason, size_t cap);
+void sp_reboot_gate_clear(void);
+
 /* ---- vector modules ---------------------------------------------------- */
 int sp_disk_scan(SP_CTX* c, int verbose);
 int sp_disk_apply(SP_CTX* c, int restore);
@@ -655,6 +666,9 @@ int sp_winid_verify(SP_CTX* c);
 
 int sp_volume_apply(SP_CTX* c, int restore);
 int sp_volume_verify(SP_CTX* c);
+/* Count journaled volumes whose mounted serial still differs from the on-disk
+ * one (the live value only catches up on the next mount).  No logging. */
+int sp_volume_reboot_pending(void);
 
 int sp_tpm_scan(SP_CTX* c, int verbose);
 int sp_tpm_apply(SP_CTX* c, int restore);
@@ -713,7 +727,9 @@ void sp_acpi_scan(void);
  * copies with the existing RAM sweep.  Volatile; journaled for restore. */
 int sp_gpu_uuid_apply(SP_CTX* c, int restore);
 int sp_gpu_uuid_verify(SP_CTX* c);
+int sp_gpu_uuid_probe(void);
 void sp_gpu_uuid_scan(void);
+extern unsigned sp_gpu_mode;   /* 1 IRP dispatch, 2 D3DKMTEscape, 3 both */
 
 /* Game-side identity caches (Sentry installation ids, Unity Connect ids in
  * HKCU\Software\Kefir, EOS/DevToDev leftovers).  Reset is one-way: the game
@@ -748,6 +764,8 @@ void sp_unity_id_audit(void);
 
 int sp_hostname_apply(SP_CTX* c, int restore);
 int sp_hostname_verify(SP_CTX* c);
+/* 1 when the configured name differs from the active kernel name. */
+int sp_hostname_reboot_pending(void);
 
 /* ---- channel client ---------------------------------------------------- */
 int  sp_chan_ping(int timeout_ms, SP_REP* out);
@@ -772,6 +790,7 @@ int  sp_chan_stat(SP_REP* rep, int timeout_ms);
 int  sp_chan_unload(const char* service, SP_REP* rep, int timeout_ms);
 int  sp_diag_copy(SP_DIAG* out);
 unsigned sp_chan_dump(unsigned char* out, unsigned cap);
+unsigned sp_chan_nvstat(unsigned char* out, unsigned cap);
 int  sp_chan_stop(void);
 
 /* ---- driver loader ----------------------------------------------------- */

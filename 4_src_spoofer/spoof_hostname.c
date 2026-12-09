@@ -189,3 +189,15 @@ int sp_hostname_verify(SP_CTX* c) {
     }
     return 0;
 }
+
+int sp_hostname_reboot_pending(void) {
+    char active[256] = "", configured[256] = "";
+    DWORD len = sizeof active;
+
+    if (!GetComputerNameA(active, &len) || !active[0]) return 0;
+    if (!sp_reg_get_str(CN_KEY, "ComputerName", configured,
+                        sizeof configured) ||
+        !configured[0])
+        return 0;
+    return _stricmp(active, configured) != 0;
+}

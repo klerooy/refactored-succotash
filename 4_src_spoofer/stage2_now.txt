@@ -1,0 +1,262 @@
+==== stage 2 now 09.12.2026  8:29:51,14 ==== 
+==== status before ==== 
+     admin: yes
+     driver: not loaded (run an elevated `apply` or `driver`; kernel is the default mode)
+OK   drivers: no staged or known-conflict kernel driver
+     journals: disk=1 firmware=1 biosreg=1 nic=1 gpu=0 monitor=1 winid=1 volume=1 tpm=0 extra=1 hostname=1 gpt=0 pnp=0 efi=0 boot=1 acpi=1 gpu-uuid=1
+==== cycle --no-park --allow-resident --verbose ==== 
+     cycle: hostname already applied - keeping the active name
+     driver: channel suffix negotiated (12 chars)
+     driver: image C:\Users\adm\Downloads\RobRunCheat-main\4_src_spoofer\res\spoof_drv.sys
+     driver: vehicle preference auto (first found C:\Users\adm\Downloads\RobRunCheat-main\4_src_spoofer\..\byovd\PSKD64.SYS)
+     driver: ci.dll @ 0xfffff8035a460000 CiPolicy RVA 0x53000 (vsz 0x14)
+     driver: ntoskrnl @ 0xfffff803c8000000
+     driver: borrowed C:\Users\adm\Downloads\RobRunCheat-main\4_src_spoofer\..\byovd\PSKD64.SYS started as pci122586ea
+OK   driver: PSKD64 answers; attempting the load through it
+     driver: image-validation callbacks -> zero-return thunk 0xfffff803c848dcf0 (DSE stays enabled)
+OK   driver: image-validation callbacks restored (DSE never off)
+OK   driver: kernel image loaded and hidden (protocol 0x0001000d)
+     restore: disk kernel hook disarmed
+     restore: tpm kernel hook disarmed
+     restore: boot detour disarmed
+WARN drift SOFTWARE\Microsoft\Windows\CurrentVersion\WindowsUpdate\SusClientId (value changed outside the spoofer)
+WARN drift SOFTWARE\Microsoft\Windows\CurrentVersion\WindowsUpdate\SusClientIdValidation (value changed outside the spoofer)
+OK   extra: restored 52 value(s), drift=2
+OK   volume: restored 1 volume serial(s)
+OK   winid: restored 5 value(s), drift=0
+OK   monitor: restored 6 value(s), drift=0
+OK   nic: restored 1 value(s), drift=0
+OK   bios-registry: restored, drift=0
+     firmware: kernel table reverted (27 field(s), hits=27)
+OK   firmware: mssmbios cache restored
+OK   boot: detour removed
+OK   acpi: 4 table header(s) restored
+OK   gpu-uuid: 1 cached UUID copy set(s) restored
+     disk: kernel hook disarmed (0 rule(s), hits=0)
+OK   disk: cached identity restored in kernel RAM (0 run(s), 610 range(s))
+OK   disk: restored 9 registry value(s), drift=0
+DBG  storage: blanket hr=0x00000000
+DBG  storage: put hr=0x00000000
+DBG  storage: exec hr=0x00000000
+OK   disk: storage cache refreshed; Get-PhysicalDisk is real again
+OK   restore: done
+     driver: channel already answers
+     apply: disk=1 firmware=1 biosreg=1 nic=1 gpu=0 monitor=1 winid=1 volume=1 tpm=1 extra=1 traces=1 gameids=1 hostname=0 gpt=0 pnp=0 efi=1 boot=1 acpi=1 gpu-uuid=1 (kernel)
+DBG  traces: no EAC install state present
+OK   traces: 0 item(s) cleaned total
+     traces: nothing found (clean machine or the game was never run)
+     gameids: Sentry Unity cache absent - it will be created with a fresh id
+     gameids: Sentry native cache absent - it will be created with a fresh id
+     gameids: no cached identity found (clean machine or first run)
+     disk: kernel hook disarmed (0 rule(s), hits=0)
+DBG  disk \\.\PhysicalDrive0: bus=11 model="TOSHIBA-TR200" rev="SBFA13.1" serial="98TB7533K4FP"
+DBG  disk \\.\PhysicalDrive0: NAA 58CE38CE00EE673C
+DBG  disk \\.\PhysicalDrive0: ATA serial="98TB7533K4FP" fw="SBFA13.1" model="TOSHIBA-TR200" WWID=CE58EC38EE003C67
+DBG  disk \\.\PhysicalDrive0: VPD 0x80 "98TB7533K4FP"
+DBG  disk \\.\PhysicalDrive1: bus=17 model="XPG GAMMIX S70 BLADE" rev="3.2.J.M3" serial="0000_0000_0000_0000_707C_18B1_FEF5_25A5."
+DBG  disk \\.\PhysicalDrive1: StorageDeviceId eui.0000000000000000707C18B1FEF525A5
+DBG  disk \\.\PhysicalDrive1: NVMe controller SN="2Q032LAA6ETT        " MN="XPG GAMMIX S70 BLADE                    " FR="3.2.J.M3"
+DBG  disk \\.\PhysicalDrive1: NVMe namespace 1 NGUID=0000000000000000707C18B1FEF525A5 EUI64=707C181D03012BF1
+DBG  disk \\.\PhysicalDrive1: VPD 0x80 "0000_0000_0000_0000_707C_18B1_FEF5_25A5."
+OK   disk: 2 physical drive(s)
+OK   disk: kernel hook armed (2 rule(s), hits=0)
+OK   disk 0: 1 PnP value(s) changed, model "TOSHIBA-TR200" -> "TOSHIBA-TR445"
+OK   disk 0: 3 DEVICEMAP value(s) changed (SerialNumber/Identifier/InquiryData)
+     disk 0: serial "98TB7533K4FP" -> "11XT9724H9ZG" (kernel IOCTL hook)
+OK   disk 1: 1 PnP value(s) changed, model "XPG GAMMIX S70 BLADE" -> "XPG GAMMIX S35 BLADE"
+OK   disk 1: 4 DEVICEMAP value(s) changed (SerialNumber/Identifier/InquiryData)
+     disk 1: serial "0000_0000_0000_0000_707C_18B1_FEF5_25A5." -> "576E_8788_74DF_1D57_5860_D117_EE3B_251D." (kernel IOCTL hook)
+DBG  storage: blanket hr=0x00000000
+DBG  storage: put hr=0x00000000
+DBG  storage: exec hr=0x00000000
+OK   disk: storage cache refreshed; Get-PhysicalDisk now reads the hook
+OK   disk: cached identity patched in kernel RAM (5 run(s), 610 range(s), 20677952 bytes)
+     disk: 199 cached run(s) left untouched (read-only page or unverified pool owner)
+OK   disk: kernel hook armed; IOCTL_STORAGE_QUERY_PROPERTY, WMI and SetupAPI now agree on the replacement identity
+OK   firmware: 27 identifying field(s), table 2608 bytes
+OK   firmware: mssmbios cache updated (27 field(s))
+OK   firmware: kernel table patched (27 field(s), hits=27)
+OK   firmware: physical table and kernel cache patched; GetSystemFirmwareTable returns the replacement identity
+OK   bios-registry: BIOSVersion -> "3.X9"
+OK   bios-registry: BIOSReleaseDate -> "01/18/2023"
+OK   bios-registry: SystemProductName -> "MS-9C43"
+OK   bios-registry: SystemVersion -> "8.8"
+OK   bios-registry: SystemSKU -> "VGXPSYBEKHGCKZPXWHUXAG"
+OK   bios-registry: SystemFamily -> "VMVHMQRCLLMTFZAVQGQFFX"
+OK   bios-registry: BaseBoardProduct -> "B015M PRO-VDH (MS-2C95)"
+OK   bios-registry: BaseBoardVersion -> "7.5"
+OK   bios-registry: SystemBiosVersion -> "3.X9"
+OK   nic Realtek PCIe GbE Family Controller: 345A6057B207 -> 345A60398F7A
+OK   nic: 1 adapter(s) changed
+OK   monitor: 3 EDID block(s) replaced
+OK   winid: MachineGuid -> 76053086-6f3b-48c8-ad27-4414b2444b9e
+OK   winid: SQM MachineId -> {76053086-6F3B-48C8-AD27-4414B2444B9E}
+OK   winid: ProductId -> 00330-27695-06351-AA765
+OK   volume C: serial 5F9B964F -> 5F9B964F (on-disk; active at next mount)
+DBG  tpm: device absent; no cached quote/attestation value
+     tpm: device absent (disabled in firmware) - skipping
+     efi: OfflineUniqueIDRandomSeed is absent (EAC has not provisioned it); nothing to rewrite
+DBG  boot: kernel read returned through no detour (jump not taken)
+     boot: rewrite self-test hits=1 off=72 n=256 named=0 guid=1 armed=1 old_set=1 -> 33CA84B8787D49AF
+OK   boot: Boot0000 GPT GUID 33CA84B8787D49AF... (detour armed, hooks=2, hits=0, read user=1 kernel=1)
+OK   acpi: 4 table header(s) rewritten, checksums valid
+DBG  acpi: detours export(armed=1 stage 0xB0) ntcls4c(armed=1 stage 0xB0)
+WARN acpi: cached copies not found (stage 0x73, scanned=199504 allocs=6)
+OK   acpi: GetSystemFirmwareTable now returns the new ids (the API copy matches the patched tables)
+     acpi: API detour verified in-kernel (NtQuerySystemInformation already returns the new ids)
+OK   acpi: API copy rewritten for 4/4 table(s)
+OK   gpu-uuid: GPU-f37a7da9-d1c4-7265-64fe-0109f382968a -> GPU-01b3294e-357c-4541-88e1-2d32ed377549 (control hook=1, pool copies=4)
+     gpu-uuid: NVML now reports GPU-01b3294e-357c-4541-88e1-2d32ed377549
+OK   extra: HwProfileGuid -> 04a67831-959e-4807-a326-ea1ce683eb61
+OK   extra: BuildGUID -> 9c869aaa-e97b-482b-b82f-c4c368f56530
+OK   extra: SusClientId -> eae986b5-0239-4d54-9b0c-5b549fbce512
+OK   extra: SusClientIdValidation rotated
+OK   extra: SystemInformation\BIOSVersion -> "3.X9"
+OK   extra: SystemInformation\BIOSReleaseDate -> "01/18/2023"
+OK   extra: SystemInformation\SystemProductName -> "MS-9C43"
+OK   extra: ComputerHardwareId -> {0c874057-66ea-469e-a1ca-5dc7c30ad325}
+OK   extra: ComputerHardwareIds -> 10 new GUIDs
+OK   extra: HardwareConfig\Current\SystemProductName -> "MS-9C43"
+OK   extra: HardwareConfig\Current\SystemVersion -> "8.8"
+OK   extra: HardwareConfig\Current\SystemSKU -> "VGXPSYBEKHGCKZPXWHUXAG"
+OK   extra: HardwareConfig\Current\SystemFamily -> "VMVHMQRCLLMTFZAVQGQFFX"
+OK   extra: HardwareConfig\Current\BaseBoardProduct -> "B015M PRO-VDH (MS-2C95)"
+OK   extra: HardwareConfig\Current\BIOSVersion -> "3.X9"
+OK   extra: HardwareConfig\Current\BIOSReleaseDate -> "01/18/2023"
+OK   extra: HardwareConfig\Current\SystemBiosVersion [1] -> "3.X9"
+OK   extra: HardwareConfig\Current\ComputerIds\{1356e9d0-4430-5593-bcf5-b13fd92a2e59} rewritten
+OK   extra: HardwareConfig\Current\ComputerIds\{23dccf07-98d5-55b3-9306-cce51d229e77} rewritten
+OK   extra: HardwareConfig\Current\ComputerIds\{20e99c3c-4098-546b-93d3-9f4ac3ae8f8a} rewritten
+OK   extra: HardwareConfig\Current\ComputerIds\{145ba01f-4c60-5852-94c3-eeaeb815a4e8} rewritten
+OK   extra: HardwareConfig\Current\ComputerIds\{b5011d69-e978-5e7b-a27b-8eda48c135fa} rewritten
+OK   extra: HardwareConfig\Current\ComputerIds\{15e81670-2eca-50f0-822b-545bf16a4c53} rewritten
+OK   extra: HardwareConfig\Current\ComputerIds\{5f8c4b23-3d0d-569a-bba2-8411ad84f480} rewritten
+OK   extra: HardwareConfig\Current\ComputerIds\{e821e0e2-e11a-5e94-bf5d-ffe53c5e5048} rewritten
+OK   extra: HardwareConfig\Current\ComputerIds\{763302fd-6fca-53f7-97d2-ece0fe5f0b9d} rewritten
+OK   extra: HardwareConfig\Current\ComputerIds\{496c0b6d-4c81-59fa-96c1-2205736c4946} rewritten
+OK   extra: HardwareConfig\Current\ComputerIds\{bc32028f-2cb0-5891-a942-e011578a156b} rewritten
+OK   extra: HardwareConfig\profile\SystemManufacturer -> "Micro-Star International Co., Ltd."
+OK   extra: HardwareConfig\profile\SystemProductName -> "MS-9C43"
+OK   extra: HardwareConfig\profile\SystemVersion -> "8.8"
+OK   extra: HardwareConfig\profile\SystemSKU -> "VGXPSYBEKHGCKZPXWHUXAG"
+OK   extra: HardwareConfig\profile\SystemFamily -> "VMVHMQRCLLMTFZAVQGQFFX"
+OK   extra: HardwareConfig\profile\BaseBoardManufacturer -> "Micro-Star International Co., Ltd."
+OK   extra: HardwareConfig\profile\BaseBoardProduct -> "B015M PRO-VDH (MS-2C95)"
+OK   extra: HardwareConfig\profile\BIOSVendor -> "American Megatrends International, LLC."
+OK   extra: HardwareConfig\profile\BIOSVersion -> "3.X9"
+OK   extra: HardwareConfig\profile\BIOSReleaseDate -> "01/18/2023"
+OK   extra: HardwareConfig\profile\SystemBiosVersion [1] -> "3.X9"
+OK   extra: HardwareConfig\profile\ComputerIds\{c377b61f-5d40-5240-b50a-7eee978d746b} rewritten
+OK   extra: HardwareConfig\profile\ComputerIds\{902a3cfe-db5b-55d4-922b-4f84e39a6989} rewritten
+OK   extra: HardwareConfig\profile\ComputerIds\{2cc08ee6-da0a-5ac0-8967-28b441a1bca6} rewritten
+OK   extra: HardwareConfig\profile\ComputerIds\{86c56ed9-7e24-5d39-882f-956bb3844adb} rewritten
+OK   extra: HardwareConfig\profile\ComputerIds\{5c37b92e-b1e4-5588-88b4-764a00539bc1} rewritten
+OK   extra: HardwareConfig\profile\ComputerIds\{43f01d3c-afc3-5f70-b0d7-f33e10f63d38} rewritten
+OK   extra: HardwareConfig\profile\ComputerIds\{3bbedb2d-2c81-511e-a271-ac0e2ee89152} rewritten
+OK   extra: HardwareConfig\profile\ComputerIds\{85901b68-3535-52e2-8bc2-e0bcf902a095} rewritten
+OK   extra: HardwareConfig\profile\ComputerIds\{43e54f95-550c-5e1f-a04f-ff555e5013b4} rewritten
+OK   extra: HardwareConfig\profile\ComputerIds\{8b72b66c-6786-5948-8706-a2f28f3314bd} rewritten
+OK   extra: HardwareConfig\profile\ComputerIds\{76ae82f3-6e64-5e37-865e-aa31a2f10d8b} rewritten
+OK   extra: HardwareConfig\profile\ComputerIds\{1b3dc956-d16c-514e-87a0-8c74a096db62} rewritten
+OK   extra: HardwareConfig\profile\ComputerIds\{7fbc5de5-d280-5d62-8741-11013abaeab2} rewritten
+     extra: stealth - ProcessorNameString mirror skipped (it would disagree with CPUID)
+OK   wmi: restarted 3 provider host(s)
+     consistency: registry view vs raw hardware
+OK   consistency: SMBIOS cache matches raw firmware
+OK   consistency: CPU name matches CPUID
+OK   consistency: DEVICEMAP inquiry mirror matches the spoofed identity
+OK   consistency: WMI identity matches firmware (11 field(s))
+OK   consistency: 0 mismatch(es) - registry and hardware agree
+OK   apply: done
+     preflight: vectors 0xf3eef (kernel)
+OK   drivers: no staged or known-conflict kernel driver
+     preflight: kernel disk calls=372 queries=168 patches=87 armed=1 tpm=0
+OK   preflight: disk descriptor hook is armed
+OK   disk: SPOOFED=9 ORIGINAL=0 CHANGED=0
+OK   firmware: SPOOFED=1 ORIGINAL=0 CHANGED=0
+OK   bios-registry: SPOOFED=9 ORIGINAL=0 CHANGED=0
+OK   nic: SPOOFED=1 ORIGINAL=0 CHANGED=0
+OK   monitor: SPOOFED=6 ORIGINAL=0 CHANGED=0
+OK   winid: SPOOFED=5 ORIGINAL=0 CHANGED=0
+OK   volume: SPOOFED=1 ORIGINAL=0 CHANGED=0 UNREADABLE=0 PENDING=0
+     tpm: absent (disabled in firmware) - skipped
+OK   extra: SPOOFED=52 ORIGINAL=0 CHANGED=0
+OK   traces: RESIDUAL=0
+     gameids: no reset marker (not applied)
+OK   hostname: SPOOFED=3 ORIGINAL=0 CHANGED=0
+     efi: seed absent (EAC has not provisioned it) - skipped
+DBG  boot: probe hooks=2 nt(stage=0xA0 calls=2 patches=1) ex(stage=0xA0 calls=1 patches=1) nt_rva=009E4120
+OK   boot: SPOOFED (Boot0000 GUID, hits=1)
+OK   acpi: SPOOFED=4 ORIGINAL/CHANGED=0 ABSENT=2
+OK   gpu-uuid: SPOOFED (GPU-01b3294e-357c-4541-88e1-2d32ed377549)
+OK   preflight: Unity deviceUniqueIdentifier differs from the pre-apply id
+     residual: identifiers that remain hardware-derived
+WARN residual: firmware BIOS vendor="American Megatrends International, LLC." version="3.X9" date="01/18/2023"
+WARN residual: firmware system mfr="Micro-Star International Co., Ltd." product="MS-9C43" serial="FJBAUAHEWRHUWGTEBPEMZX" uuid="B24EE27D-8D68-AC46-A11B-D8D438799948"
+WARN residual: firmware board mfr="Micro-Star International Co., Ltd." product="B015M PRO-VDH (MS-2C95)" serial="PCDZPGPDKKRFFXWVZDZAUA"
+     residual: mssmbios cache identity matches firmware (Windows may blank placeholders)
+WARN residual: \\.\PhysicalDrive0 model="TOSHIBA-TR445" rev="BEZW01.4" serial="11XT9724H9ZG" (IOCTL_STORAGE_QUERY_PROPERTY)
+WARN residual: \\.\PhysicalDrive1 model="XPG GAMMIX S35 BLADE" rev="0.1.U.U5" serial="576E_8788_74DF_1D57_5860_D117_EE3B_251D." (IOCTL_STORAGE_QUERY_PROPERTY)
+WARN residual: CPUID vendor="AuthenticAMD" brand="AMD Ryzen 7 5700X 8-Core Processor             " registry name="AMD Ryzen 7 5700X 8-Core Processor             " identifier="AMD64 Family 25 Model 33 Stepping 2"
+     residual: report complete (read-only)
+     consistency: registry view vs raw hardware
+OK   consistency: SMBIOS cache matches raw firmware
+OK   consistency: CPU name matches CPUID
+OK   consistency: DEVICEMAP inquiry mirror matches the spoofed identity
+OK   consistency: WMI identity matches firmware (11 field(s))
+OK   consistency: 0 mismatch(es) - registry and hardware agree
+OK   preflight: READY - every selected vector matches its journal
+cycle_exit=0 
+==== preflight --allow-resident ==== 
+     preflight: vectors 0xf3eef (kernel)
+OK   drivers: no staged or known-conflict kernel driver
+     preflight: kernel disk calls=376 queries=172 patches=99 armed=1 tpm=0
+OK   preflight: disk descriptor hook is armed
+OK   disk: SPOOFED=9 ORIGINAL=0 CHANGED=0
+OK   firmware: SPOOFED=1 ORIGINAL=0 CHANGED=0
+OK   bios-registry: SPOOFED=9 ORIGINAL=0 CHANGED=0
+OK   nic: SPOOFED=1 ORIGINAL=0 CHANGED=0
+OK   monitor: SPOOFED=6 ORIGINAL=0 CHANGED=0
+OK   winid: SPOOFED=5 ORIGINAL=0 CHANGED=0
+OK   volume: SPOOFED=1 ORIGINAL=0 CHANGED=0 UNREADABLE=0 PENDING=0
+     tpm: absent (disabled in firmware) - skipped
+OK   extra: SPOOFED=52 ORIGINAL=0 CHANGED=0
+OK   traces: RESIDUAL=0
+     gameids: no reset marker (not applied)
+OK   hostname: SPOOFED=3 ORIGINAL=0 CHANGED=0
+     efi: seed absent (EAC has not provisioned it) - skipped
+DBG  boot: probe hooks=2 nt(stage=0xA0 calls=3 patches=1) ex(stage=0xA0 calls=2 patches=2) nt_rva=009E4120
+OK   boot: SPOOFED (Boot0000 GUID, hits=1)
+OK   acpi: SPOOFED=4 ORIGINAL/CHANGED=0 ABSENT=2
+OK   gpu-uuid: SPOOFED (GPU-01b3294e-357c-4541-88e1-2d32ed377549)
+OK   preflight: Unity deviceUniqueIdentifier differs from the pre-apply id
+     residual: identifiers that remain hardware-derived
+WARN residual: firmware BIOS vendor="American Megatrends International, LLC." version="3.X9" date="01/18/2023"
+WARN residual: firmware system mfr="Micro-Star International Co., Ltd." product="MS-9C43" serial="FJBAUAHEWRHUWGTEBPEMZX" uuid="B24EE27D-8D68-AC46-A11B-D8D438799948"
+WARN residual: firmware board mfr="Micro-Star International Co., Ltd." product="B015M PRO-VDH (MS-2C95)" serial="PCDZPGPDKKRFFXWVZDZAUA"
+     residual: mssmbios cache identity matches firmware (Windows may blank placeholders)
+WARN residual: \\.\PhysicalDrive0 model="TOSHIBA-TR445" rev="BEZW01.4" serial="11XT9724H9ZG" (IOCTL_STORAGE_QUERY_PROPERTY)
+WARN residual: \\.\PhysicalDrive1 model="XPG GAMMIX S35 BLADE" rev="0.1.U.U5" serial="576E_8788_74DF_1D57_5860_D117_EE3B_251D." (IOCTL_STORAGE_QUERY_PROPERTY)
+WARN residual: CPUID vendor="AuthenticAMD" brand="AMD Ryzen 7 5700X 8-Core Processor             " registry name="AMD Ryzen 7 5700X 8-Core Processor             " identifier="AMD64 Family 25 Model 33 Stepping 2"
+     residual: report complete (read-only)
+     consistency: registry view vs raw hardware
+OK   consistency: SMBIOS cache matches raw firmware
+OK   consistency: CPU name matches CPUID
+OK   consistency: DEVICEMAP inquiry mirror matches the spoofed identity
+OK   consistency: WMI identity matches firmware (11 field(s))
+OK   consistency: 0 mismatch(es) - registry and hardware agree
+OK   preflight: READY - every selected vector matches its journal
+preflight_exit=0 
+==== diskcheck ==== 
+OK   diskcheck: 2 drive(s), 0 failure(s)
+diskcheck_exit=0 
+==== nvidia-smi UUID ==== 
+    GPU UUID                                           : GPU-01b3294e-357c-4541-88e1-2d32ed377549
+==== status after ==== 
+     admin: yes
+OK   driver: kernel image loaded and hidden (protocol 0x0001000d)
+     driver: disk armed=1 tpm armed=0 calls=429 queries=205 patches=144
+WARN module: staged ~edccbb05.sys is still mapped; run `park` or Restart (Fast Startup preserves the kernel across Shutdown, so a power cycle will not clear it) before launching
+OK   drivers: no staged or known-conflict kernel driver
+     journals: disk=1 firmware=1 biosreg=1 nic=1 gpu=0 monitor=1 winid=1 volume=1 tpm=0 extra=1 hostname=1 gpt=0 pnp=0 efi=0 boot=1 acpi=1 gpu-uuid=1
+stage2_now_done 
