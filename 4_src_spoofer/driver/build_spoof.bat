@@ -26,12 +26,15 @@ lib /nologo /def:ntoskrnl.def /machine:x64 /out:ntoskrnl.lib || goto fail
 echo [2/5] compile
 cl /nologo /c /O2 /GS- /Gm- /Zl /W3 /D_AMD64_ /DAMD64 ^
    /Fo:spoof_drv.obj spoof_drv.c || goto fail
+cl /nologo /c /O2 /GS- /Gm- /Zl /W3 /D_AMD64_ /DAMD64 ^
+   /Fo:spoof_svm.obj spoof_svm.c || goto fail
+ml64 /nologo /c /Fo spoof_svm_asm.obj spoof_svm_asm.asm || goto fail
 
 echo [3/5] link
 link /nologo /DRIVER /SUBSYSTEM:NATIVE /MACHINE:X64 /ENTRY:DriverEntry ^
      /NODEFAULTLIB /ALIGN:0x1000 /FIXED:NO /BASE:0x140500000 /OPT:NOREF /OPT:NOICF ^
      /INCLUDE:__ImageBase ^
-     /OUT:%OUT% spoof_drv.obj ntoskrnl.lib || goto fail
+     /OUT:%OUT% spoof_drv.obj spoof_svm.obj spoof_svm_asm.obj ntoskrnl.lib || goto fail
 
 echo [4/5] verify imports
 dumpbin /nologo /imports %OUT% | findstr /i "ntoskrnl" >nul || goto fail

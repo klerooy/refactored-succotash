@@ -1,5 +1,23 @@
-     admin: no
-     driver: not loaded (run an elevated `apply` or `driver`; kernel is the default mode)
-WARN module: staged ~ef36ebc3.sys is still mapped; run `park` or Restart (Fast Startup preserves the kernel across Shutdown, so a power cycle will not clear it) before launching
-OK   drivers: no staged or known-conflict kernel driver
-     journals: disk=0 firmware=0 biosreg=0 nic=0 gpu=0 monitor=0 winid=0 volume=0 tpm=0 extra=0 hostname=0 gpt=0 pnp=0 efi=0 boot=0 acpi=0 gpu-uuid=0
+OK   svm: stage=0xD0 flags=0x125 exits=109750 cpuid=109750 hlt=0 msr=0 exc=0 invalid=0x0 last=0x0
+     svm: cr3=0x1AE000 efer=0x4D01 vm_cr=0x8 features=0x101BBCFF00000001
+     svm: stealth credit=1206 avg-comp=2023 cycles/exit
+     svm: calibrate sweeps=13 auto=1 thread=1 locked=0
+     svm: cal cpu=0 credit=1171 resid=0 clk=6154 meas=0 tgt=139 tail=918 tail0=1020
+     svm: cal cpu=1 credit=1171 resid=0 clk=6052 meas=0 tgt=116 tail=918 tail0=1020
+     svm: cal cpu=2 credit=1169 resid=-57 clk=7752 meas=70 tgt=154 tail=952 tail0=1292
+     svm: cal cpu=3 credit=1175 resid=-39 clk=7718 meas=90 tgt=137 tail=1190 tail0=1054
+     svm: cal cpu=4 credit=1217 resid=5 clk=6188 meas=128 tgt=106 tail=918 tail0=1020
+     svm: cal cpu=5 credit=1214 resid=5 clk=6188 meas=134 tgt=108 tail=918 tail0=1020
+     svm: cal cpu=6 credit=1202 resid=41 clk=7718 meas=173 tgt=144 tail=918 tail0=1054
+     svm: cal cpu=7 credit=1230 resid=54 clk=7718 meas=169 tgt=107 tail=1156 tail0=1054
+     svm: cal cpu=8 credit=1220 resid=53 clk=7752 meas=176 tgt=113 tail=918 tail0=1054
+     svm: cal cpu=9 credit=1218 resid=34 clk=7718 meas=157 tgt=99 tail=918 tail0=1054
+     svm: cal cpu=10 credit=1211 resid=33 clk=7718 meas=166 tgt=145 tail=918 tail0=1054
+     svm: cal cpu=11 credit=1226 resid=48 clk=7718 meas=165 tgt=95 tail=918 tail0=1020
+     svm: cal cpu=12 credit=1171 resid=0 clk=6120 meas=0 tgt=128 tail=918 tail0=986
+     svm: cal cpu=13 credit=1171 resid=0 clk=6018 meas=0 tgt=139 tail=918 tail0=1020
+     svm: cal cpu=14 credit=1198 resid=-29 clk=7922 meas=91 tgt=124 tail=918 tail0=1088
+     svm: cal cpu=15 credit=1192 resid=-18 clk=7718 meas=101 tgt=119 tail=952 tail0=1054
+     svm: cpuid leaf=0x0 rax=0x10 rbx=0x68747541 rcx=0x444D4163 rdx=0x69746E65
+     svm: flags: svm npt lock live
+     svm: live cpus=16 running=16 failed=0 mask=0xFFFF vmmcall=0

@@ -1619,6 +1619,36 @@ int sp_driver_load(const char* exe_dir, int verbose, int park) {
                    "was not parked, run `park` and reboot on failure");
         return 1;
     }
+    /* An unelevated caller cannot load the image at all, and its PING comes
+     * back ACCESS_DENIED with no protocol filled in, so the admin test has to
+     * come before the stale-image probe: otherwise every non-elevated run
+     * would be reported as a stale kernel image. */
+    if (!sp_is_admin()) {
+        sp_log(SP_LOG_ERR,
+               "driver: loading the kernel image needs an elevated prompt");
+        return 0;
+    }
+    /* A resident image from an older build answers on the same channel but
+     * reports a different protocol.  Loading a second image on top would leave
+     * two drivers polling one section, so stop here and ask for a reboot: the
+     * old image (and any vehicle it could not unload) cannot be retired.  This
+     * check comes before the staged-module scan below, because a stale image
+     * is mapped from a staging name too and the scan would report it as a
+     * crashed run (the wrong diagnosis, and the wrong fix: the file is gone,
+     * the module is not).  `status >= 0` rules out a reply that never reached
+     * the PING handler. */
+    {
+        SP_REP stale;
+        if (sp_chan_probe(300, &stale) && stale.status >= 0 &&
+            stale.reserved != SP_PROTO) {
+            sp_log(SP_LOG_ERR,
+                   "driver: a stale kernel image (protocol 0x%08x, expected "
+                   "0x%08x, SPOOF_WIRE_PROTO in spoof_proto.h) is resident; "
+                   "reboot before loading this build",
+                   stale.reserved, SP_PROTO);
+            return 0;
+        }
+    }
     /* A module staged from %TEMP% that is still mapped but no longer answers
      * is our own image from a crashed run (or a vehicle that failed to
      * unload).  It cannot be retired without its service key, so refuse before
@@ -1629,25 +1659,6 @@ int sp_driver_load(const char* exe_dir, int verbose, int park) {
             sp_log(SP_LOG_ERR,
                    "driver: staged module %s is still mapped and the channel "
                    "does not answer; reboot before loading again", self);
-            return 0;
-        }
-    }
-    if (!sp_is_admin()) {
-        sp_log(SP_LOG_ERR,
-               "driver: loading the kernel image needs an elevated prompt");
-        return 0;
-    }
-    /* A resident image from an older build answers on the same channel but
-     * reports a different protocol.  Loading a second image on top would leave
-     * two drivers polling one section, so stop here and ask for a reboot: the
-     * old image (and any vehicle it could not unload) cannot be retired. */
-    {
-        SP_REP stale;
-        if (sp_chan_probe(300, &stale) && stale.reserved != SP_PROTO) {
-            sp_log(SP_LOG_ERR,
-                   "driver: a stale kernel image (protocol 0x%08x, expected "
-                   "0x%08x) is resident; reboot before loading this build",
-                   stale.reserved, SP_PROTO);
             return 0;
         }
     }

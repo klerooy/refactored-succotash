@@ -1,0 +1,383 @@
+==== hv credit map ==== 
+-- start 
+OK   svm: stage=0xD0 flags=0x125 exits=19200 cpuid=19200 hlt=0 msr=0 exc=0 invalid=0x0 last=0x0
+     svm: cr3=0x1AE000 efer=0x4D01 vm_cr=0x8 features=0x101BBCFF00000001
+     svm: stealth credit=1543 avg-comp=1855 cycles/exit
+     svm: calibrate sweeps=0 auto=1 thread=1
+     svm: cal cpu=0 credit=1579 resid=19 clk=7718
+     svm: cal cpu=1 credit=1260 resid=-322 clk=7718
+     svm: cal cpu=2 credit=1556 resid=-14 clk=7718
+     svm: cal cpu=3 credit=1620 resid=12 clk=7718
+     svm: cal cpu=4 credit=1588 resid=46 clk=7718
+     svm: cal cpu=5 credit=1246 resid=-307 clk=7718
+     svm: cal cpu=6 credit=1586 resid=12 clk=7718
+     svm: cal cpu=7 credit=1556 resid=8 clk=7718
+     svm: cal cpu=8 credit=1604 resid=12 clk=7718
+     svm: cal cpu=9 credit=1603 resid=33 clk=7718
+     svm: cal cpu=10 credit=1620 resid=46 clk=7718
+     svm: cal cpu=11 credit=1586 resid=12 clk=7718
+     svm: cal cpu=12 credit=1603 resid=39 clk=7718
+     svm: cal cpu=13 credit=1554 resid=28 clk=7718
+     svm: cal cpu=14 credit=1586 resid=12 clk=7718
+     svm: cal cpu=15 credit=1556 resid=8 clk=7718
+     svm: cpuid leaf=0x0 rax=0x10 rbx=0x68747541 rcx=0x444D4163 rdx=0x69746E65
+     svm: flags: svm npt lock live
+     svm: live cpus=16 running=16 failed=0 mask=0xFFFF vmmcall=0
+start_exit=0 
+ 
+-- tune 2000 
+OK   svm: stage=0xD0 flags=0x125 exits=19689 cpuid=19689 hlt=0 msr=0 exc=0 invalid=0x0 last=0x0
+     svm: cr3=0x1AE000 efer=0x4D01 vm_cr=0x8 features=0x101BBCFF00000001
+     svm: stealth credit=2000 avg-comp=1854 cycles/exit
+     svm: calibrate sweeps=1 auto=0 thread=0
+     svm: cal cpu=0 credit=2000 resid=19 clk=7854
+     svm: cal cpu=1 credit=2000 resid=338 clk=7752
+     svm: cal cpu=2 credit=2000 resid=39 clk=7786
+     svm: cal cpu=3 credit=2000 resid=12 clk=7786
+     svm: cal cpu=4 credit=2000 resid=12 clk=7786
+     svm: cal cpu=5 credit=2000 resid=352 clk=7786
+     svm: cal cpu=6 credit=2000 resid=12 clk=7752
+     svm: cal cpu=7 credit=2000 resid=8 clk=7786
+     svm: cal cpu=8 credit=2000 resid=346 clk=7786
+     svm: cal cpu=9 credit=2000 resid=12 clk=7786
+     svm: cal cpu=10 credit=2000 resid=-22 clk=7786
+     svm: cal cpu=11 credit=2000 resid=12 clk=7786
+     svm: cal cpu=12 credit=2000 resid=13 clk=7786
+     svm: cal cpu=13 credit=2000 resid=20 clk=7752
+     svm: cal cpu=14 credit=2000 resid=15 clk=7786
+     svm: cal cpu=15 credit=2000 resid=38 clk=7752
+     svm: cpuid leaf=0x0 rax=0x10 rbx=0x68747541 rcx=0x444D4163 rdx=0x69746E65
+     svm: flags: svm npt lock live
+     svm: live cpus=16 running=16 failed=0 mask=0xFFFF vmmcall=0
+tune_exit=0 
+cpuid max=0x10 hvbit=0 svm=0x0 svm_leaf=0x0/0x0/0x0/0x0 svm_feat=0x75C237FB hv_leaf=0x0
+svm_leaf_eax=0x0 svm_leaf_edx=0x0 svm_bit=0
+base min=1 avg=32 max=34
+cpuid min=17278 avg=9223372036854364 max=18446744073709551588
+time base_avg=32 cpuid_avg=9223372036854364 diff=9223372036854332 ratio=288230376151698.8750
+stealth svm_bit=0 svm_leaf_lo=0x0 svm_leaf_hi=0x0 hv_leaf=0x0
+cpu0 base=33 cpuid=46116860184273458 diff=46116860184273425 min=18446744073709551180 max=18446744073709551384
+cpu1 base=32 cpuid=46116860184273460 diff=46116860184273428 min=18446744073709551180 max=18446744073709551248
+cpu2 base=32 cpuid=46116860184273457 diff=46116860184273425 min=18446744073709551180 max=18446744073709551248
+cpu3 base=33 cpuid=46116860184273472 diff=46116860184273439 min=18446744073709551180 max=18446744073709551248
+cpu4 base=32 cpuid=46116860184273457 diff=46116860184273425 min=18446744073709551180 max=18446744073709551248
+cpu5 base=32 cpuid=46116860184273456 diff=46116860184273424 min=18446744073709551180 max=18446744073709551214
+cpu6 base=32 cpuid=46116860184273461 diff=46116860184273429 min=18446744073709551180 max=18446744073709551248
+cpu7 base=32 cpuid=46116860184273457 diff=46116860184273425 min=18446744073709551180 max=18446744073709551214
+cpu8 base=33 cpuid=46116860184273457 diff=46116860184273424 min=18446744073709551180 max=18446744073709551384
+cpu9 base=33 cpuid=46116860184273219 diff=46116860184273186 min=18446744073709550908 max=18446744073709551282
+cpu10 base=33 cpuid=46116860184273501 diff=46116860184273468 min=18446744073709551214 max=18446744073709551282
+cpu11 base=33 cpuid=46116860184273506 diff=46116860184273473 min=18446744073709551214 max=18446744073709551282
+cpu12 base=33 cpuid=46116860184273501 diff=46116860184273468 min=18446744073709551214 max=18446744073709551350
+cpu13 base=33 cpuid=46116860184273501 diff=46116860184273468 min=18446744073709551180 max=18446744073709551248
+cpu14 base=33 cpuid=46116860184273519 diff=46116860184273486 min=18446744073709551214 max=18446744073709551282
+cpu15 base=33 cpuid=46116860184273376 diff=46116860184273343 min=18446744073709550874 max=18446744073709551282
+tf_cpuid hit=1 expect=0x7FF7E3941666 addr=0x7FF7E3941666 delta=0
+tf_movss hit=1 expect=0x7FF7E3941683 addr=0x7FF7E3941683 delta=0
+ 
+-- tune 1800 
+OK   svm: stage=0xD0 flags=0x125 exits=29980 cpuid=29980 hlt=0 msr=0 exc=0 invalid=0x0 last=0x0
+     svm: cr3=0x1AE000 efer=0x4D01 vm_cr=0x8 features=0x101BBCFF00000001
+     svm: stealth credit=1800 avg-comp=2015 cycles/exit
+     svm: calibrate sweeps=1 auto=0 thread=0
+     svm: cal cpu=0 credit=1800 resid=19 clk=7854
+     svm: cal cpu=1 credit=1800 resid=338 clk=7752
+     svm: cal cpu=2 credit=1800 resid=39 clk=7786
+     svm: cal cpu=3 credit=1800 resid=12 clk=7786
+     svm: cal cpu=4 credit=1800 resid=12 clk=7786
+     svm: cal cpu=5 credit=1800 resid=352 clk=7786
+     svm: cal cpu=6 credit=1800 resid=12 clk=7752
+     svm: cal cpu=7 credit=1800 resid=8 clk=7786
+     svm: cal cpu=8 credit=1800 resid=346 clk=7786
+     svm: cal cpu=9 credit=1800 resid=12 clk=7786
+     svm: cal cpu=10 credit=1800 resid=-22 clk=7786
+     svm: cal cpu=11 credit=1800 resid=12 clk=7786
+     svm: cal cpu=12 credit=1800 resid=13 clk=7786
+     svm: cal cpu=13 credit=1800 resid=20 clk=7752
+     svm: cal cpu=14 credit=1800 resid=15 clk=7786
+     svm: cal cpu=15 credit=1800 resid=38 clk=7752
+     svm: cpuid leaf=0x0 rax=0x10 rbx=0x68747541 rcx=0x444D4163 rdx=0x69746E65
+     svm: flags: svm npt lock live
+     svm: live cpus=16 running=16 failed=0 mask=0xFFFF vmmcall=0
+tune_exit=0 
+cpuid max=0x10 hvbit=0 svm=0x0 svm_leaf=0x0/0x0/0x0/0x0 svm_feat=0x75C237FB hv_leaf=0x0
+svm_leaf_eax=0x0 svm_leaf_edx=0x0 svm_bit=0
+base min=1 avg=33 max=34
+cpuid min=342 avg=9223372036854386 max=18446744073709551584
+time base_avg=33 cpuid_avg=9223372036854386 diff=9223372036854353 ratio=279496122328920.7812
+stealth svm_bit=0 svm_leaf_lo=0x0 svm_leaf_hi=0x0 hv_leaf=0x0
+cpu0 base=26 cpuid=46116860184273376 diff=46116860184273350 min=18446744073709551107 max=18446744073709551175
+cpu1 base=27 cpuid=46116860184273379 diff=46116860184273352 min=18446744073709551074 max=18446744073709551175
+cpu2 base=27 cpuid=46116860184273376 diff=46116860184273349 min=18446744073709551107 max=18446744073709551141
+cpu3 base=27 cpuid=46116860184273388 diff=46116860184273361 min=18446744073709551108 max=18446744073709551176
+cpu4 base=28 cpuid=46116860184273480 diff=46116860184273452 min=70 max=18446744073709551380
+cpu5 base=26 cpuid=46116860184273377 diff=46116860184273351 min=18446744073709551107 max=18446744073709551175
+cpu6 base=33 cpuid=46116860184273705 diff=46116860184273672 min=18446744073709551414 max=18446744073709551482
+cpu7 base=33 cpuid=46116860184273700 diff=46116860184273667 min=18446744073709551414 max=18446744073709551448
+cpu8 base=33 cpuid=46116860184273701 diff=46116860184273668 min=36 max=18446744073709551482
+cpu9 base=33 cpuid=46116860184273701 diff=46116860184273668 min=18446744073709551414 max=18446744073709551516
+cpu10 base=33 cpuid=46116860184273701 diff=46116860184273668 min=18446744073709551414 max=18446744073709551482
+cpu11 base=33 cpuid=46116860184273524 diff=46116860184273491 min=18446744073709551107 max=18446744073709551482
+cpu12 base=26 cpuid=46116860184273376 diff=46116860184273350 min=18446744073709551107 max=18446744073709551175
+cpu13 base=26 cpuid=46116860184273376 diff=46116860184273350 min=18446744073709551074 max=18446744073709551209
+cpu14 base=33 cpuid=46116860184273719 diff=46116860184273686 min=18446744073709551414 max=18446744073709551550
+cpu15 base=31 cpuid=46116860184273376 diff=46116860184273345 min=18446744073709551074 max=18446744073709551142
+tf_cpuid hit=1 expect=0x7FF7E3941666 addr=0x7FF7E3941666 delta=0
+tf_movss hit=1 expect=0x7FF7E3941683 addr=0x7FF7E3941683 delta=0
+ 
+-- tune 1600 
+OK   svm: stage=0xD0 flags=0x125 exits=40271 cpuid=40271 hlt=0 msr=0 exc=0 invalid=0x0 last=0x0
+     svm: cr3=0x1AE000 efer=0x4D01 vm_cr=0x8 features=0x101BBCFF00000001
+     svm: stealth credit=1600 avg-comp=2035 cycles/exit
+     svm: calibrate sweeps=1 auto=0 thread=0
+     svm: cal cpu=0 credit=1600 resid=19 clk=7854
+     svm: cal cpu=1 credit=1600 resid=338 clk=7752
+     svm: cal cpu=2 credit=1600 resid=39 clk=7786
+     svm: cal cpu=3 credit=1600 resid=12 clk=7786
+     svm: cal cpu=4 credit=1600 resid=12 clk=7786
+     svm: cal cpu=5 credit=1600 resid=352 clk=7786
+     svm: cal cpu=6 credit=1600 resid=12 clk=7752
+     svm: cal cpu=7 credit=1600 resid=8 clk=7786
+     svm: cal cpu=8 credit=1600 resid=346 clk=7786
+     svm: cal cpu=9 credit=1600 resid=12 clk=7786
+     svm: cal cpu=10 credit=1600 resid=-22 clk=7786
+     svm: cal cpu=11 credit=1600 resid=12 clk=7786
+     svm: cal cpu=12 credit=1600 resid=13 clk=7786
+     svm: cal cpu=13 credit=1600 resid=20 clk=7752
+     svm: cal cpu=14 credit=1600 resid=15 clk=7786
+     svm: cal cpu=15 credit=1600 resid=38 clk=7752
+     svm: cpuid leaf=0x0 rax=0x10 rbx=0x68747541 rcx=0x444D4163 rdx=0x69746E65
+     svm: flags: svm npt lock live
+     svm: live cpus=16 running=16 failed=0 mask=0xFFFF vmmcall=0
+tune_exit=0 
+cpuid max=0x10 hvbit=0 svm=0x0 svm_leaf=0x0/0x0/0x0/0x0 svm_feat=0x75C237FB hv_leaf=0x0
+svm_leaf_eax=0x0 svm_leaf_edx=0x0 svm_bit=0
+base min=1 avg=32 max=34
+cpuid min=32 avg=9223372036854756 max=18446744073709551614
+time base_avg=32 cpuid_avg=9223372036854756 diff=9223372036854724 ratio=288230376151711.1250
+stealth svm_bit=0 svm_leaf_lo=0x0 svm_leaf_hi=0x0 hv_leaf=0x0
+cpu0 base=26 cpuid=46116860184273542 diff=46116860184273516 min=18446744073709551240 max=18446744073709551308
+cpu1 base=26 cpuid=46116860184273565 diff=46116860184273539 min=65 max=18446744073709551580
+cpu2 base=33 cpuid=46116860184273858 diff=46116860184273825 min=32 max=18446744073709551614
+cpu3 base=32 cpuid=46116860184273875 diff=46116860184273843 min=32 max=18446744073709551614
+cpu4 base=26 cpuid=46116860184273614 diff=46116860184273588 min=100 max=18446744073709551613
+cpu5 base=26 cpuid=46116860184273542 diff=46116860184273516 min=18446744073709551240 max=18446744073709551308
+cpu6 base=33 cpuid=46116860184273857 diff=46116860184273824 min=32 max=18446744073709551614
+cpu7 base=32 cpuid=46116860184273857 diff=46116860184273825 min=18446744073709551580 max=18446744073709551614
+cpu8 base=26 cpuid=46116860184273622 diff=46116860184273596 min=18446744073709551240 max=18446744073709551580
+cpu9 base=26 cpuid=46116860184273537 diff=46116860184273511 min=18446744073709551240 max=18446744073709551410
+cpu10 base=34 cpuid=58 diff=24 min=32 max=18446744073709551614
+cpu11 base=33 cpuid=46116860184273856 diff=46116860184273823 min=18446744073709551579 max=18446744073709551614
+cpu12 base=26 cpuid=46116860184273544 diff=46116860184273518 min=18446744073709551240 max=18446744073709551308
+cpu13 base=26 cpuid=46116860184273542 diff=46116860184273516 min=18446744073709551240 max=18446744073709551308
+cpu14 base=32 cpuid=46116860184273871 diff=46116860184273839 min=18446744073709551580 max=18446744073709551614
+cpu15 base=33 cpuid=46116860184273856 diff=46116860184273823 min=18446744073709551546 max=18446744073709551614
+tf_cpuid hit=1 expect=0x7FF7E3941666 addr=0x7FF7E3941666 delta=0
+tf_movss hit=1 expect=0x7FF7E3941683 addr=0x7FF7E3941683 delta=0
+ 
+-- tune 1400 
+OK   svm: stage=0xD0 flags=0x125 exits=50872 cpuid=50872 hlt=0 msr=0 exc=0 invalid=0x0 last=0x0
+     svm: cr3=0x1AE000 efer=0x4D01 vm_cr=0x8 features=0x101BBCFF00000001
+     svm: stealth credit=1400 avg-comp=2008 cycles/exit
+     svm: calibrate sweeps=1 auto=0 thread=0
+     svm: cal cpu=0 credit=1400 resid=19 clk=7854
+     svm: cal cpu=1 credit=1400 resid=338 clk=7752
+     svm: cal cpu=2 credit=1400 resid=39 clk=7786
+     svm: cal cpu=3 credit=1400 resid=12 clk=7786
+     svm: cal cpu=4 credit=1400 resid=12 clk=7786
+     svm: cal cpu=5 credit=1400 resid=352 clk=7786
+     svm: cal cpu=6 credit=1400 resid=12 clk=7752
+     svm: cal cpu=7 credit=1400 resid=8 clk=7786
+     svm: cal cpu=8 credit=1400 resid=346 clk=7786
+     svm: cal cpu=9 credit=1400 resid=12 clk=7786
+     svm: cal cpu=10 credit=1400 resid=-22 clk=7786
+     svm: cal cpu=11 credit=1400 resid=12 clk=7786
+     svm: cal cpu=12 credit=1400 resid=13 clk=7786
+     svm: cal cpu=13 credit=1400 resid=20 clk=7752
+     svm: cal cpu=14 credit=1400 resid=15 clk=7786
+     svm: cal cpu=15 credit=1400 resid=38 clk=7752
+     svm: cpuid leaf=0x0 rax=0x10 rbx=0x68747541 rcx=0x444D4163 rdx=0x69746E65
+     svm: flags: svm npt lock live
+     svm: live cpus=16 running=16 failed=0 mask=0xFFFF vmmcall=0
+tune_exit=0 
+cpuid max=0x10 hvbit=0 svm=0x0 svm_leaf=0x0/0x0/0x0/0x0 svm_feat=0x75C237FB hv_leaf=0x0
+svm_leaf_eax=0x0 svm_leaf_edx=0x0 svm_bit=0
+base min=1 avg=33 max=34
+cpuid min=28 avg=2 max=18446744073709551541
+time base_avg=33 cpuid_avg=2 diff=0 ratio=0.0606
+stealth svm_bit=0 svm_leaf_lo=0x0 svm_leaf_hi=0x0 hv_leaf=0x0
+cpu0 base=27 cpuid=46116860184273776 diff=46116860184273749 min=18446744073709551474 max=18446744073709551575
+cpu1 base=31 cpuid=221 diff=190 min=198 max=266
+cpu2 base=26 cpuid=46116860184273776 diff=46116860184273750 min=95 max=18446744073709551576
+cpu3 base=27 cpuid=46116860184273791 diff=46116860184273764 min=18446744073709551508 max=18446744073709551609
+cpu4 base=27 cpuid=46116860184273776 diff=46116860184273749 min=18446744073709551507 max=18446744073709551575
+cpu5 base=26 cpuid=46116860184273741 diff=46116860184273715 min=18446744073709551440 max=18446744073709551508
+cpu6 base=33 cpuid=178 diff=145 min=164 max=232
+cpu7 base=32 cpuid=179 diff=147 min=164 max=266
+cpu8 base=33 cpuid=187 diff=154 min=130 max=402
+cpu9 base=33 cpuid=192 diff=159 min=164 max=232
+cpu10 base=32 cpuid=195 diff=163 min=164 max=232
+cpu11 base=32 cpuid=68 diff=36 min=96 max=18446744073709551575
+cpu12 base=26 cpuid=46116860184273776 diff=46116860184273750 min=18446744073709551507 max=18446744073709551575
+cpu13 base=27 cpuid=46116860184273777 diff=46116860184273750 min=18446744073709551507 max=18446744073709551576
+cpu14 base=33 cpuid=238 diff=205 min=198 max=504
+cpu15 base=27 cpuid=46116860184273786 diff=46116860184273759 min=28 max=18446744073709551575
+tf_cpuid hit=1 expect=0x7FF7E3941666 addr=0x7FF7E3941666 delta=0
+tf_movss hit=1 expect=0x7FF7E3941683 addr=0x7FF7E3941683 delta=0
+ 
+-- tune 1200 
+OK   svm: stage=0xD0 flags=0x125 exits=61163 cpuid=61163 hlt=0 msr=0 exc=0 invalid=0x0 last=0x0
+     svm: cr3=0x1AE000 efer=0x4D01 vm_cr=0x8 features=0x101BBCFF00000001
+     svm: stealth credit=1200 avg-comp=1955 cycles/exit
+     svm: calibrate sweeps=1 auto=0 thread=0
+     svm: cal cpu=0 credit=1200 resid=19 clk=7854
+     svm: cal cpu=1 credit=1200 resid=338 clk=7752
+     svm: cal cpu=2 credit=1200 resid=39 clk=7786
+     svm: cal cpu=3 credit=1200 resid=12 clk=7786
+     svm: cal cpu=4 credit=1200 resid=12 clk=7786
+     svm: cal cpu=5 credit=1200 resid=352 clk=7786
+     svm: cal cpu=6 credit=1200 resid=12 clk=7752
+     svm: cal cpu=7 credit=1200 resid=8 clk=7786
+     svm: cal cpu=8 credit=1200 resid=346 clk=7786
+     svm: cal cpu=9 credit=1200 resid=12 clk=7786
+     svm: cal cpu=10 credit=1200 resid=-22 clk=7786
+     svm: cal cpu=11 credit=1200 resid=12 clk=7786
+     svm: cal cpu=12 credit=1200 resid=13 clk=7786
+     svm: cal cpu=13 credit=1200 resid=20 clk=7752
+     svm: cal cpu=14 credit=1200 resid=15 clk=7786
+     svm: cal cpu=15 credit=1200 resid=38 clk=7752
+     svm: cpuid leaf=0x0 rax=0x10 rbx=0x68747541 rcx=0x444D4163 rdx=0x69746E65
+     svm: flags: svm npt lock live
+     svm: live cpus=16 running=16 failed=0 mask=0xFFFF vmmcall=0
+tune_exit=0 
+cpuid max=0x10 hvbit=0 svm=0x0 svm_leaf=0x0/0x0/0x0/0x0 svm_feat=0x75C237FB hv_leaf=0x0
+svm_leaf_eax=0x0 svm_leaf_edx=0x0 svm_bit=0
+base min=1 avg=33 max=68
+cpuid min=92 avg=416 max=636
+time base_avg=33 cpuid_avg=416 diff=383 ratio=12.6061
+stealth svm_bit=0 svm_leaf_lo=0x0 svm_leaf_hi=0x0 hv_leaf=0x0
+cpu0 base=33 cpuid=422 diff=389 min=398 max=466
+cpu1 base=33 cpuid=426 diff=393 min=364 max=466
+cpu2 base=26 cpuid=101 diff=75 min=92 max=261
+cpu3 base=32 cpuid=397 diff=365 min=364 max=432
+cpu4 base=27 cpuid=151 diff=124 min=24 max=330
+cpu5 base=26 cpuid=62 diff=36 min=24 max=92
+cpu6 base=32 cpuid=378 diff=346 min=364 max=432
+cpu7 base=33 cpuid=383 diff=350 min=364 max=398
+cpu8 base=32 cpuid=382 diff=350 min=364 max=500
+cpu9 base=33 cpuid=382 diff=349 min=330 max=432
+cpu10 base=33 cpuid=422 diff=389 min=398 max=466
+cpu11 base=33 cpuid=426 diff=393 min=398 max=466
+cpu12 base=27 cpuid=97 diff=70 min=91 max=159
+cpu13 base=27 cpuid=98 diff=71 min=58 max=160
+cpu14 base=33 cpuid=433 diff=400 min=398 max=466
+cpu15 base=33 cpuid=421 diff=388 min=398 max=432
+tf_cpuid hit=1 expect=0x7FF7E3941666 addr=0x7FF7E3941666 delta=0
+tf_movss hit=1 expect=0x7FF7E3941683 addr=0x7FF7E3941683 delta=0
+ 
+-- tune 1000 
+OK   svm: stage=0xD0 flags=0x125 exits=71454 cpuid=71454 hlt=0 msr=0 exc=0 invalid=0x0 last=0x0
+     svm: cr3=0x1AE000 efer=0x4D01 vm_cr=0x8 features=0x101BBCFF00000001
+     svm: stealth credit=1000 avg-comp=1891 cycles/exit
+     svm: calibrate sweeps=1 auto=0 thread=0
+     svm: cal cpu=0 credit=1000 resid=19 clk=7854
+     svm: cal cpu=1 credit=1000 resid=338 clk=7752
+     svm: cal cpu=2 credit=1000 resid=39 clk=7786
+     svm: cal cpu=3 credit=1000 resid=12 clk=7786
+     svm: cal cpu=4 credit=1000 resid=12 clk=7786
+     svm: cal cpu=5 credit=1000 resid=352 clk=7786
+     svm: cal cpu=6 credit=1000 resid=12 clk=7752
+     svm: cal cpu=7 credit=1000 resid=8 clk=7786
+     svm: cal cpu=8 credit=1000 resid=346 clk=7786
+     svm: cal cpu=9 credit=1000 resid=12 clk=7786
+     svm: cal cpu=10 credit=1000 resid=-22 clk=7786
+     svm: cal cpu=11 credit=1000 resid=12 clk=7786
+     svm: cal cpu=12 credit=1000 resid=13 clk=7786
+     svm: cal cpu=13 credit=1000 resid=20 clk=7752
+     svm: cal cpu=14 credit=1000 resid=15 clk=7786
+     svm: cal cpu=15 credit=1000 resid=38 clk=7752
+     svm: cpuid leaf=0x0 rax=0x10 rbx=0x68747541 rcx=0x444D4163 rdx=0x69746E65
+     svm: flags: svm npt lock live
+     svm: live cpus=16 running=16 failed=0 mask=0xFFFF vmmcall=0
+tune_exit=0 
+cpuid max=0x10 hvbit=0 svm=0x0 svm_leaf=0x0/0x0/0x0/0x0 svm_feat=0x75C237FB hv_leaf=0x0
+svm_leaf_eax=0x0 svm_leaf_edx=0x0 svm_bit=0
+base min=1 avg=33 max=34
+cpuid min=564 avg=642 max=11988
+time base_avg=33 cpuid_avg=642 diff=609 ratio=19.4545
+stealth svm_bit=0 svm_leaf_lo=0x0 svm_leaf_hi=0x0 hv_leaf=0x0
+cpu0 base=32 cpuid=579 diff=547 min=530 max=632
+cpu1 base=32 cpuid=619 diff=587 min=496 max=1550
+cpu2 base=32 cpuid=578 diff=546 min=530 max=734
+cpu3 base=31 cpuid=594 diff=563 min=564 max=632
+cpu4 base=26 cpuid=263 diff=237 min=224 max=292
+cpu5 base=26 cpuid=262 diff=236 min=190 max=462
+cpu6 base=32 cpuid=579 diff=547 min=564 max=768
+cpu7 base=33 cpuid=579 diff=546 min=564 max=598
+cpu8 base=32 cpuid=577 diff=545 min=564 max=632
+cpu9 base=33 cpuid=468 diff=435 min=258 max=632
+cpu10 base=34 cpuid=621 diff=587 min=598 max=666
+cpu11 base=33 cpuid=622 diff=589 min=598 max=700
+cpu12 base=27 cpuid=297 diff=270 min=291 max=359
+cpu13 base=27 cpuid=296 diff=269 min=258 max=326
+cpu14 base=33 cpuid=638 diff=605 min=598 max=666
+cpu15 base=34 cpuid=626 diff=592 min=564 max=870
+tf_cpuid hit=1 expect=0x7FF7E3941666 addr=0x7FF7E3941666 delta=0
+tf_movss hit=1 expect=0x7FF7E3941683 addr=0x7FF7E3941683 delta=0
+ 
+-- tune 800 
+OK   svm: stage=0xD0 flags=0x125 exits=81745 cpuid=81745 hlt=0 msr=0 exc=0 invalid=0x0 last=0x0
+     svm: cr3=0x1AE000 efer=0x4D01 vm_cr=0x8 features=0x101BBCFF00000001
+     svm: stealth credit=800 avg-comp=1819 cycles/exit
+     svm: calibrate sweeps=1 auto=0 thread=0
+     svm: cal cpu=0 credit=800 resid=19 clk=7854
+     svm: cal cpu=1 credit=800 resid=338 clk=7752
+     svm: cal cpu=2 credit=800 resid=39 clk=7786
+     svm: cal cpu=3 credit=800 resid=12 clk=7786
+     svm: cal cpu=4 credit=800 resid=12 clk=7786
+     svm: cal cpu=5 credit=800 resid=352 clk=7786
+     svm: cal cpu=6 credit=800 resid=12 clk=7752
+     svm: cal cpu=7 credit=800 resid=8 clk=7786
+     svm: cal cpu=8 credit=800 resid=346 clk=7786
+     svm: cal cpu=9 credit=800 resid=12 clk=7786
+     svm: cal cpu=10 credit=800 resid=-22 clk=7786
+     svm: cal cpu=11 credit=800 resid=12 clk=7786
+     svm: cal cpu=12 credit=800 resid=13 clk=7786
+     svm: cal cpu=13 credit=800 resid=20 clk=7752
+     svm: cal cpu=14 credit=800 resid=15 clk=7786
+     svm: cal cpu=15 credit=800 resid=38 clk=7752
+     svm: cpuid leaf=0x0 rax=0x10 rbx=0x68747541 rcx=0x444D4163 rdx=0x69746E65
+     svm: flags: svm npt lock live
+     svm: live cpus=16 running=16 failed=0 mask=0xFFFF vmmcall=0
+tune_exit=0 
+cpuid max=0x10 hvbit=0 svm=0x0 svm_leaf=0x0/0x0/0x0/0x0 svm_feat=0x75C237FB hv_leaf=0x0
+svm_leaf_eax=0x0 svm_leaf_edx=0x0 svm_bit=0
+base min=1 avg=33 max=68
+cpuid min=492 avg=824 max=12732
+time base_avg=33 cpuid_avg=824 diff=791 ratio=24.9697
+stealth svm_bit=0 svm_leaf_lo=0x0 svm_leaf_hi=0x0 hv_leaf=0x0
+cpu0 base=33 cpuid=821 diff=788 min=798 max=968
+cpu1 base=33 cpuid=826 diff=793 min=798 max=866
+cpu2 base=27 cpuid=497 diff=470 min=491 max=559
+cpu3 base=33 cpuid=794 diff=761 min=764 max=968
+cpu4 base=26 cpuid=463 diff=437 min=424 max=662
+cpu5 base=26 cpuid=462 diff=436 min=424 max=560
+cpu6 base=32 cpuid=782 diff=750 min=764 max=832
+cpu7 base=33 cpuid=778 diff=745 min=764 max=798
+cpu8 base=32 cpuid=779 diff=747 min=764 max=1002
+cpu9 base=32 cpuid=776 diff=744 min=492 max=866
+cpu10 base=33 cpuid=821 diff=788 min=798 max=866
+cpu11 base=33 cpuid=822 diff=789 min=798 max=866
+cpu12 base=27 cpuid=497 diff=470 min=458 max=594
+cpu13 base=27 cpuid=498 diff=471 min=491 max=526
+cpu14 base=33 cpuid=840 diff=807 min=764 max=934
+cpu15 base=34 cpuid=821 diff=787 min=764 max=832
+tf_cpuid hit=1 expect=0x7FF7E3941666 addr=0x7FF7E3941666 delta=0
+tf_movss hit=1 expect=0x7FF7E3941683 addr=0x7FF7E3941683 delta=0
+ 
+-- stop 
+OK   svm: stage=0xD0 flags=0x225 exits=0 cpuid=0 hlt=0 msr=0 exc=0 invalid=0x0 last=0x0
+     svm: cr3=0x1AE000 efer=0x4D01 vm_cr=0x8 features=0x101BBCFF00000001
+     svm: flags: svm npt lock stopped
+     svm: live cpus=0 running=0 failed=0 mask=0x0 vmmcall=0
+stop_exit=0 

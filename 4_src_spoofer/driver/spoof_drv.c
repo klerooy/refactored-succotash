@@ -84,12 +84,18 @@ static u32 rep_magic(void) { return REP_ENC ^ WIRE_KEY; }
 #define OP_EFI    0x07u
 #define OP_ACPI   0x08u
 #define OP_GPUUUID 0x09u
+#define OP_HV     0x0Au
 #define OP_STOP   0xFEu
 
 /* Reported in REP.reserved on PING.  Defined once in the shared header so the
  * host build and this image cannot disagree; see spoof_proto.h. */
 #include "../spoof_proto.h"
 #define PROTO     SPOOF_WIRE_PROTO
+
+/* The Windows types above are the driver-local aliases; stop spoof_svm.h from
+ * declaring the same names twice. */
+#define SP_TYPES 1
+#include "spoof_svm.h"
 
 #define ST_PING        0x50u
 #define ST_SMBIOS_OK   0x60u
@@ -6199,6 +6205,53 @@ static int worker_step(void) {
         zero(&h, sizeof h);
         for (i = 0; i < sizeof h; ++i) ((u8*)&h)[i] = data[i];
         r.status = do_gpu_uuid(&h, &r);
+    } else if (q.op == OP_HV) {
+        u8* data = (u8*)ch(OFF_DATA);
+        SP_SVM_RESULT res;
+        SP_SVM_CREDIT cred;
+        int ok;
+        if (!data) {
+            r.status = STATUS_INVALID_PARAMETER; r.stage = ST_BAD;
+            goto reply;
+        }
+        zero(&res, sizeof res);
+        zero(&cred, sizeof cred);
+        if (q.a0 == SP_HV_CREDIT) {
+            /* The input block arrives in the data area and is overwritten by
+             * the reply, so copy it out first.  It is shorter than the result
+             * this op publishes, so the generic length check below does not
+             * apply to it. */
+            if (q.a < sizeof cred) {
+                r.status = STATUS_INVALID_PARAMETER; r.stage = ST_BAD;
+                goto reply;
+            }
+            {
+                u32 i;
+                for (i = 0; i < sizeof cred; ++i)
+                    ((u8*)&cred)[i] = data[i];
+            }
+            ok = svm_credit(&cred, &res);
+        } else if (q.a && q.a < sizeof res) {
+            r.status = STATUS_INVALID_PARAMETER; r.stage = ST_BAD;
+            goto reply;
+        } else if (q.a0 == SP_HV_PROBE) ok = svm_probe(&res);
+        else if (q.a0 == SP_HV_SELFTEST) ok = svm_selftest(&res);
+        else if (q.a0 == SP_HV_START) ok = svm_start(&res);
+        else if (q.a0 == SP_HV_STOP) ok = svm_stop(&res);
+        else if (q.a0 == SP_HV_STATUS) ok = svm_status(&res);
+        else if (q.a0 == SP_HV_TUNE) ok = svm_tune(q.a1, &res);
+        else {
+            r.status = STATUS_INVALID_PARAMETER; r.stage = ST_BAD;
+            goto reply;
+        }
+        zero(data, sizeof res);
+        {
+            u32 i;
+            for (i = 0; i < sizeof res; ++i) data[i] = ((u8*)&res)[i];
+        }
+        r.stage = res.stage;
+        r.length = (u32)sizeof res;
+        r.status = ok ? STATUS_SUCCESS : STATUS_UNSUCCESSFUL;
     } else if (q.op == OP_STAT) {
         /* Diagnostics: how much of the disk path the hook actually sees.
          * length = every device control through the hook, physical = the
@@ -6373,6 +6426,18 @@ static void driver_unload(void* driverObject) {
     for (i = 0; i < 100 && g_in_work; ++i) {
         pause = -10000LL;
         KeDelayExecutionThread(0, 0, &pause);
+    }
+    /* A virtualized processor executes its own stack and our handler from the
+     * contiguous block; that block is freed by svm_stop.  If any processor
+     * refuses to devirtualize, never return into unloaded driver code. */
+    {
+        SP_SVM_RESULT hv;
+        zero(&hv, sizeof hv);
+        svm_stop(&hv);
+        if (hv.cpu_mask != 0 || hv.stage == SP_SVM_ST_STOPFAIL) {
+            KeBugCheckEx(0x109, 0x53544F50u /* 'STOP' */, hv.cpu_mask,
+                         hv.stage, 0);
+        }
     }
     KeCancelTimer(g_timer);
     KeFlushQueuedDpcs();

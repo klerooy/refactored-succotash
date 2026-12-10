@@ -1,0 +1,366 @@
+==== hv repro: start, cal, probe, hist ==== 
+ 
+-- status before 
+     svm: stage=0xE2 flags=0x25 exits=0 cpuid=0 hlt=0 msr=0 exc=0 invalid=0x0 last=0x0
+     svm: cr3=0x1AE000 efer=0x4D01 vm_cr=0x8 features=0x101BBCFF00000001
+     svm: flags: svm npt lock
+     svm: live cpus=0 running=0 failed=0 mask=0x0 vmmcall=0
+ 
+-- stop (park the live threads) 
+     svm: stage=0xE2 flags=0x25 exits=0 cpuid=0 hlt=0 msr=0 exc=0 invalid=0x0 last=0x0
+     svm: cr3=0x1AE000 efer=0x4D01 vm_cr=0x8 features=0x101BBCFF00000001
+     svm: flags: svm npt lock
+     svm: live cpus=0 running=0 failed=0 mask=0x0 vmmcall=0
+stop_exit=0 
+ 
+-- start 
+OK   svm: stage=0xD0 flags=0x125 exits=38400 cpuid=38400 hlt=0 msr=0 exc=0 invalid=0x0 last=0x0
+     svm: cr3=0x1AE000 efer=0x4D01 vm_cr=0x8 features=0x101BBCFF00000001
+     svm: stealth credit=1121 avg-comp=2161 cycles/exit
+     svm: calibrate sweeps=0 auto=1 thread=1 locked=0
+     svm: cal cpu=0 credit=1198 pref=0 resid=6 clk=61539 meas=142 tgt=136 tail=0 tail0=1326
+     svm: cal cpu=1 credit=963 pref=0 resid=-267 clk=49216 meas=0 tgt=107 tail=0 tail0=1054
+     svm: cal cpu=2 credit=1232 pref=0 resid=1 clk=49357 meas=107 tgt=106 tail=0 tail0=1054
+     svm: cal cpu=3 credit=958 pref=0 resid=-7 clk=49262 meas=105 tgt=112 tail=0 tail0=1054
+     svm: cal cpu=4 credit=1201 pref=0 resid=-6 clk=61512 meas=127 tgt=133 tail=0 tail0=1326
+     svm: cal cpu=5 credit=1235 pref=0 resid=-6 clk=49257 meas=100 tgt=106 tail=0 tail0=1088
+     svm: cal cpu=6 credit=1195 pref=0 resid=-7 clk=61578 meas=138 tgt=145 tail=0 tail0=1088
+     svm: cal cpu=7 credit=969 pref=0 resid=13 clk=49230 meas=115 tgt=102 tail=0 tail0=1054
+     svm: cal cpu=8 credit=1237 pref=0 resid=2 clk=49234 meas=104 tgt=102 tail=0 tail0=1088
+     svm: cal cpu=9 credit=962 pref=0 resid=-7 clk=49280 meas=101 tgt=108 tail=0 tail0=1054
+     svm: cal cpu=10 credit=1203 pref=0 resid=-1 clk=61585 meas=141 tgt=142 tail=0 tail0=1088
+     svm: cal cpu=11 credit=968 pref=0 resid=-2 clk=49241 meas=102 tgt=104 tail=0 tail0=1054
+     svm: cal cpu=12 credit=1232 pref=0 resid=32 clk=50169 meas=141 tgt=109 tail=0 tail0=1088
+     svm: cal cpu=13 credit=955 pref=0 resid=4 clk=49280 meas=109 tgt=105 tail=0 tail0=1054
+     svm: cal cpu=14 credit=1203 pref=0 resid=231 clk=61527 meas=367 tgt=136 tail=0 tail0=1088
+     svm: cal cpu=15 credit=1228 pref=0 resid=267 clk=49276 meas=375 tgt=108 tail=0 tail0=1054
+     svm: cpuid leaf=0x0 rax=0x10 rbx=0x68747541 rcx=0x444D4163 rdx=0x69746E65
+     svm: flags: svm npt lock live
+     svm: live cpus=16 running=16 failed=0 mask=0xFFFF vmmcall=0
+start_exit=0 
+ 
+-- cal 
+     cal: native floor 68, band 68..136 ticks
+WARN cal hot r=0 cpu=0 med=21 min=-46 max=396 -> -81
+     cal hot r=0 cpu=0 credit=883 pref=102 clk=49185 knots=1 uhi=49185 ahi=985
+WARN cal hot r=0 cpu=1 med=22 min=-45 max=159 -> -80
+     cal hot r=0 cpu=1 credit=883 pref=102 clk=49264 knots=1 uhi=49264 ahi=985
+WARN cal hot r=0 cpu=2 med=-217 min=-251 max=-46 -> -319
+     cal hot r=0 cpu=2 credit=883 pref=102 clk=49223 knots=1 uhi=49223 ahi=985
+WARN cal hot r=0 cpu=3 med=2 min=-32 max=240 -> -100
+     cal hot r=0 cpu=3 credit=1088 pref=102 clk=59928 knots=1 uhi=59928 ahi=1190
+WARN cal hot r=0 cpu=4 med=-250 min=-284 max=91 -> -352
+     cal hot r=0 cpu=4 credit=849 pref=102 clk=47968 knots=1 uhi=47968 ahi=951
+WARN cal hot r=0 cpu=5 med=-21 min=-55 max=1101 -> -123
+     cal hot r=0 cpu=5 credit=1088 pref=102 clk=59917 knots=1 uhi=59917 ahi=1190
+WARN cal hot r=0 cpu=6 med=-229 min=-297 max=587 -> -331
+     cal hot r=0 cpu=6 credit=884 pref=102 clk=60554 knots=1 uhi=60554 ahi=986
+WARN cal hot r=0 cpu=7 med=-46 min=-46 max=770 -> -148
+     cal hot r=0 cpu=7 credit=1054 pref=102 clk=60194 knots=1 uhi=60194 ahi=1156
+WARN cal hot r=0 cpu=8 med=-224 min=-257 max=525 -> -326
+     cal hot r=0 cpu=8 credit=883 pref=102 clk=49222 knots=1 uhi=49222 ahi=985
+WARN cal hot r=0 cpu=9 med=-257 min=-257 max=-87 -> -359
+     cal hot r=0 cpu=9 credit=850 pref=102 clk=49199 knots=1 uhi=49199 ahi=952
+WARN cal hot r=0 cpu=10 med=-245 min=-246 max=-75 -> -347
+     cal hot r=0 cpu=10 credit=850 pref=102 clk=49188 knots=1 uhi=49188 ahi=952
+WARN cal hot r=0 cpu=11 med=-227 min=-261 max=-90 -> -329
+     cal hot r=0 cpu=11 credit=883 pref=102 clk=49254 knots=1 uhi=49254 ahi=985
+WARN cal hot r=0 cpu=12 med=-250 min=-251 max=-80 -> -352
+     cal hot r=0 cpu=12 credit=850 pref=102 clk=49262 knots=1 uhi=49262 ahi=952
+WARN cal hot r=0 cpu=13 med=-223 min=-257 max=-222 -> -325
+     cal hot r=0 cpu=13 credit=883 pref=102 clk=49240 knots=1 uhi=49240 ahi=985
+WARN cal hot r=0 cpu=14 med=-212 min=-246 max=-8 -> -314
+     cal hot r=0 cpu=14 credit=884 pref=102 clk=49224 knots=1 uhi=49224 ahi=986
+WARN cal hot r=0 cpu=15 med=-255 min=-255 max=323 -> -357
+     cal hot r=0 cpu=15 credit=850 pref=102 clk=49225 knots=1 uhi=49225 ahi=952
+     cal hot r=1 cpu=0 med=101 min=66 max=237 -> -1
+     cal hot r=1 cpu=0 credit=884 pref=102 clk=49307 knots=1 uhi=49185 ahi=985
+     cal hot r=1 cpu=1 med=95 min=61 max=232 -> -7
+     cal hot r=1 cpu=1 credit=850 pref=102 clk=47940 knots=1 uhi=49264 ahi=985
+     cal hot r=1 cpu=2 med=102 min=34 max=239 -> +0
+     cal hot r=1 cpu=2 credit=883 pref=102 clk=49229 knots=1 uhi=49223 ahi=985
+     cal hot r=1 cpu=3 med=109 min=75 max=245 -> +7
+     cal hot r=1 cpu=3 credit=882 pref=102 clk=49207 knots=1 uhi=49207 ahi=984
+     cal hot r=1 cpu=4 med=111 min=43 max=894 -> +9
+     cal hot r=1 cpu=4 credit=882 pref=102 clk=49194 knots=1 uhi=47968 ahi=951
+     cal hot r=1 cpu=5 med=109 min=74 max=112 -> +7
+     cal hot r=1 cpu=5 credit=882 pref=102 clk=49205 knots=1 uhi=49205 ahi=984
+WARN cal hot r=1 cpu=6 med=285 min=251 max=423 -> +183
+     cal hot r=1 cpu=6 credit=883 pref=102 clk=49272 knots=1 uhi=49272 ahi=985
+WARN cal hot r=1 cpu=7 med=142 min=74 max=143 -> +40
+     cal hot r=1 cpu=7 credit=884 pref=102 clk=49268 knots=1 uhi=49268 ahi=986
+     cal hot r=1 cpu=8 med=102 min=67 max=104 -> +0
+     cal hot r=1 cpu=8 credit=884 pref=102 clk=49248 knots=1 uhi=49222 ahi=985
+WARN cal hot r=1 cpu=9 med=135 min=66 max=136 -> +33
+     cal hot r=1 cpu=9 credit=884 pref=102 clk=49267 knots=1 uhi=49199 ahi=952
+WARN cal hot r=1 cpu=10 med=134 min=99 max=135 -> +32
+     cal hot r=1 cpu=10 credit=883 pref=102 clk=49231 knots=1 uhi=49188 ahi=952
+WARN cal hot r=1 cpu=11 med=70 min=68 max=105 -> -32
+     cal hot r=1 cpu=11 credit=851 pref=102 clk=49235 knots=1 uhi=49254 ahi=985
+WARN cal hot r=1 cpu=12 med=103 min=101 max=239 -> +1
+     cal hot r=1 cpu=12 credit=852 pref=102 clk=49301 knots=1 uhi=49262 ahi=952
+     cal hot r=1 cpu=13 med=102 min=68 max=103 -> +0
+     cal hot r=1 cpu=13 credit=884 pref=102 clk=49277 knots=1 uhi=49240 ahi=985
+WARN cal hot r=1 cpu=14 med=101 min=67 max=271 -> -1
+     cal hot r=1 cpu=14 credit=884 pref=102 clk=49289 knots=1 uhi=49224 ahi=986
+WARN cal hot r=1 cpu=15 med=135 min=67 max=136 -> +33
+     cal hot r=1 cpu=15 credit=884 pref=102 clk=49262 knots=1 uhi=49225 ahi=952
+     cal hot r=2 cpu=0 med=100 min=66 max=170 -> -2
+     cal hot r=2 cpu=0 credit=882 pref=102 clk=49219 knots=1 uhi=49185 ahi=985
+     cal hot r=2 cpu=1 med=102 min=68 max=954 -> +0
+     cal hot r=2 cpu=1 credit=883 pref=102 clk=49250 knots=1 uhi=49264 ahi=985
+WARN cal hot r=2 cpu=2 med=60 min=58 max=1351 -> -42
+     cal hot r=2 cpu=2 credit=1055 pref=102 clk=59912 knots=1 uhi=49223 ahi=985
+     cal hot r=2 cpu=3 med=102 min=68 max=1328 -> +0
+     cal hot r=2 cpu=3 credit=883 pref=102 clk=49254 knots=1 uhi=49207 ahi=984
+WARN cal hot r=2 cpu=4 med=71 min=69 max=273 -> -31
+     cal hot r=2 cpu=4 credit=1055 pref=102 clk=59923 knots=1 uhi=47968 ahi=951
+     cal hot r=2 cpu=5 med=102 min=35 max=273 -> +0
+     cal hot r=2 cpu=5 credit=883 pref=102 clk=49263 knots=1 uhi=49205 ahi=984
+WARN cal hot r=2 cpu=6 med=71 min=68 max=272 -> -31
+     cal hot r=2 cpu=6 credit=852 pref=102 clk=49260 knots=1 uhi=49272 ahi=985
+     cal hot r=2 cpu=7 med=102 min=34 max=103 -> +0
+     cal hot r=2 cpu=7 credit=884 pref=102 clk=49263 knots=1 uhi=49268 ahi=986
+WARN cal hot r=2 cpu=8 med=60 min=58 max=196 -> -42
+     cal hot r=2 cpu=8 credit=1055 pref=102 clk=59924 knots=1 uhi=49222 ahi=985
+WARN cal hot r=2 cpu=9 med=99 min=98 max=270 -> -3
+     cal hot r=2 cpu=9 credit=1055 pref=102 clk=59948 knots=1 uhi=49199 ahi=952
+WARN cal hot r=2 cpu=10 med=131 min=98 max=234 -> +29
+     cal hot r=2 cpu=10 credit=1086 pref=102 clk=59886 knots=1 uhi=49188 ahi=952
+     cal hot r=2 cpu=11 med=102 min=68 max=240 -> +0
+     cal hot r=2 cpu=11 credit=882 pref=102 clk=49223 knots=1 uhi=49254 ahi=985
+WARN cal hot r=2 cpu=12 med=135 min=101 max=238 -> +33
+     cal hot r=2 cpu=12 credit=883 pref=102 clk=49267 knots=1 uhi=49262 ahi=952
+WARN cal hot r=2 cpu=13 med=70 min=67 max=885 -> -32
+     cal hot r=2 cpu=13 credit=851 pref=102 clk=49262 knots=1 uhi=49240 ahi=985
+WARN cal hot r=2 cpu=14 med=101 min=67 max=135 -> -1
+     cal hot r=2 cpu=14 credit=884 pref=102 clk=49284 knots=1 uhi=49224 ahi=986
+WARN cal hot r=2 cpu=15 med=135 min=67 max=136 -> +33
+     cal hot r=2 cpu=15 credit=883 pref=102 clk=49226 knots=1 uhi=49225 ahi=952
+WARN cal base r=0 cpu=0 med=87 min=51 max=1107 -> -15
+     cal base r=0 cpu=0 credit=1123 pref=102 clk=61935 knots=3 ulo=61935 alo=1225
+WARN cal base r=1 cpu=0 med=103 min=67 max=1394 -> +1
+     cal base r=1 cpu=0 credit=1124 pref=102 clk=61935 knots=3 ulo=61935 alo=1226
+WARN cal base r=0 cpu=1 med=89 min=53 max=1415 -> -13
+     cal base r=0 cpu=1 credit=1123 pref=102 clk=61902 knots=3 ulo=61902 alo=1225
+     cal base r=1 cpu=1 med=102 min=67 max=986 -> +0
+     cal base r=1 cpu=1 credit=1122 pref=102 clk=61887 knots=3 ulo=61887 alo=1224
+WARN cal base r=0 cpu=2 med=87 min=53 max=563 -> -15
+     cal base r=0 cpu=2 credit=1122 pref=102 clk=61932 knots=3 ulo=61932 alo=1224
+WARN cal base r=1 cpu=2 med=110 min=75 max=585 -> +8
+     cal base r=1 cpu=2 credit=1123 pref=102 clk=61566 knots=3 ulo=61566 alo=1225
+WARN cal base r=0 cpu=3 med=89 min=54 max=972 -> -13
+     cal base r=0 cpu=3 credit=1400 pref=102 clk=75743 knots=3 ulo=75743 alo=1502
+WARN cal base r=1 cpu=3 med=95 min=60 max=1251 -> -7
+     cal base r=1 cpu=3 credit=1122 pref=102 clk=61873 knots=3 ulo=61873 alo=1224
+WARN cal base r=0 cpu=4 med=99 min=64 max=847 -> -3
+     cal base r=0 cpu=4 credit=1123 pref=102 clk=61925 knots=3 ulo=61925 alo=1225
+     cal base r=1 cpu=4 med=102 min=67 max=850 -> +0
+     cal base r=1 cpu=4 credit=1122 pref=102 clk=61921 knots=3 ulo=61921 alo=1224
+WARN cal base r=0 cpu=5 med=88 min=53 max=1347 -> -14
+     cal base r=0 cpu=5 credit=1122 pref=102 clk=61916 knots=3 ulo=61916 alo=1224
+WARN cal base r=1 cpu=5 med=109 min=-85 max=1027 -> +7
+     cal base r=1 cpu=5 credit=1121 pref=102 clk=61511 knots=3 ulo=61511 alo=1223
+WARN cal base r=0 cpu=6 med=89 min=54 max=1380 -> -13
+     cal base r=0 cpu=6 credit=1123 pref=102 clk=61918 knots=3 ulo=61918 alo=1225
+     cal base r=1 cpu=6 med=102 min=67 max=816 -> +0
+     cal base r=1 cpu=6 credit=1122 pref=102 clk=61915 knots=3 ulo=61915 alo=1224
+WARN cal base r=0 cpu=7 med=94 min=59 max=231 -> -8
+     cal base r=0 cpu=7 credit=1122 pref=102 clk=61583 knots=3 ulo=61583 alo=1224
+WARN cal base r=1 cpu=7 med=96 min=62 max=233 -> -6
+     cal base r=1 cpu=7 credit=1122 pref=102 clk=61945 knots=3 ulo=61945 alo=1224
+WARN cal base r=0 cpu=8 med=88 min=53 max=1040 -> -14
+     cal base r=0 cpu=8 credit=1124 pref=102 clk=61941 knots=3 ulo=61941 alo=1226
+WARN cal base r=1 cpu=8 med=101 min=67 max=1053 -> -1
+     cal base r=1 cpu=8 credit=1121 pref=102 clk=61874 knots=3 ulo=61874 alo=1223
+WARN cal base r=0 cpu=9 med=128 min=93 max=366 -> +26
+     cal base r=0 cpu=9 credit=1122 pref=102 clk=61903 knots=3 ulo=61903 alo=1224
+     cal base r=1 cpu=9 med=102 min=67 max=1292 -> +0
+     cal base r=1 cpu=9 credit=1122 pref=102 clk=61916 knots=3 ulo=61916 alo=1224
+WARN cal base r=0 cpu=10 med=128 min=93 max=299 -> +26
+     cal base r=0 cpu=10 credit=1122 pref=102 clk=61899 knots=3 ulo=61899 alo=1224
+     cal base r=1 cpu=10 med=102 min=67 max=272 -> +0
+     cal base r=1 cpu=10 credit=1121 pref=102 clk=61872 knots=3 ulo=61872 alo=1223
+WARN cal base r=0 cpu=11 med=94 min=60 max=401 -> -8
+     cal base r=0 cpu=11 credit=1121 pref=102 clk=61548 knots=3 ulo=61548 alo=1223
+WARN cal base r=1 cpu=11 med=97 min=-61 max=375 -> -5
+     cal base r=1 cpu=11 credit=1115 pref=102 clk=61526 knots=3 ulo=61526 alo=1217
+WARN cal base r=0 cpu=12 med=130 min=95 max=878 -> +28
+     cal base r=0 cpu=12 credit=1122 pref=102 clk=61886 knots=3 ulo=61886 alo=1224
+     cal base r=1 cpu=12 med=102 min=67 max=680 -> +0
+     cal base r=1 cpu=12 credit=1123 pref=102 clk=61912 knots=3 ulo=61912 alo=1225
+WARN cal base r=0 cpu=13 med=88 min=53 max=1720 -> -14
+     cal base r=0 cpu=13 credit=1121 pref=102 clk=61848 knots=3 ulo=61848 alo=1223
+WARN cal base r=1 cpu=13 med=103 min=68 max=1021 -> +1
+     cal base r=1 cpu=13 credit=1122 pref=102 clk=61864 knots=3 ulo=61864 alo=1224
+WARN cal base r=0 cpu=14 med=93 min=57 max=365 -> -9
+     cal base r=0 cpu=14 credit=1089 pref=102 clk=59917 knots=3 ulo=59917 alo=1191
+WARN cal base r=1 cpu=14 med=131 min=63 max=1492 -> +29
+     cal base r=1 cpu=14 credit=1155 pref=102 clk=61855 knots=3 ulo=61855 alo=1257
+WARN cal base r=0 cpu=15 med=129 min=95 max=368 -> +27
+     cal base r=0 cpu=15 credit=1122 pref=102 clk=61919 knots=3 ulo=61919 alo=1224
+     cal base r=1 cpu=15 med=102 min=68 max=273 -> +0
+     cal base r=1 cpu=15 credit=1121 pref=102 clk=61846 knots=3 ulo=61846 alo=1223
+     cal base cpu=0 med=69 min=67 max=239 (2 of 2 in band) ok
+     cal base cpu=1 med=70 min=68 max=103 (2 of 2 in band) ok
+     cal base cpu=2 med=102 min=34 max=239 (2 of 2 in band) ok
+     cal base cpu=3 med=70 min=68 max=273 (2 of 2 in band) ok
+     cal base cpu=4 med=76 min=-110 max=144 (2 of 2 in band) ok
+     cal base cpu=5 med=102 min=35 max=104 (2 of 2 in band) ok
+     cal base cpu=6 med=70 min=-106 max=110 (2 of 2 in band) ok
+     cal base cpu=7 med=69 min=34 max=204 (2 of 2 in band) ok
+     cal base cpu=8 med=69 min=34 max=103 (2 of 2 in band) ok
+     cal base cpu=9 med=102 min=66 max=136 (2 of 2 in band) ok
+     cal base cpu=10 med=76 min=-123 max=134 (2 of 2 in band) ok
+     cal base cpu=11 med=69 min=35 max=104 (2 of 2 in band) ok
+     cal base cpu=12 med=103 min=-109 max=137 (2 of 2 in band) ok
+     cal base cpu=13 med=70 min=68 max=103 (2 of 2 in band) ok
+     cal base cpu=14 med=68 min=67 max=136 (2 of 2 in band) ok
+     cal base cpu=15 med=103 min=67 max=136 (2 of 2 in band) ok
+     cal state cpu=0 clk=49288 credit=884 pref=102 knots=3 uhi=49185 ahi=985 ulo=61935 alo=1226
+     cal state cpu=1 clk=49219 credit=883 pref=102 knots=3 uhi=49264 ahi=985 ulo=61887 alo=1224
+     cal state cpu=2 clk=49211 credit=883 pref=102 knots=3 uhi=49223 ahi=985 ulo=61566 alo=1225
+     cal state cpu=3 clk=49282 credit=883 pref=102 knots=3 uhi=49207 ahi=984 ulo=61873 alo=1224
+     cal state cpu=4 clk=49250 credit=874 pref=102 knots=3 uhi=47968 ahi=951 ulo=61921 alo=1224
+     cal state cpu=5 clk=49257 credit=883 pref=102 knots=3 uhi=49205 ahi=984 ulo=61511 alo=1223
+     cal state cpu=6 clk=49232 credit=883 pref=102 knots=3 uhi=49272 ahi=985 ulo=61915 alo=1224
+     cal state cpu=7 clk=49263 credit=884 pref=102 knots=3 uhi=49268 ahi=986 ulo=61945 alo=1224
+     cal state cpu=8 clk=49228 credit=883 pref=102 knots=3 uhi=49222 ahi=985 ulo=61874 alo=1223
+     cal state cpu=9 clk=49244 credit=851 pref=102 knots=3 uhi=49199 ahi=952 ulo=61916 alo=1224
+     cal state cpu=10 clk=49249 credit=851 pref=102 knots=3 uhi=49188 ahi=952 ulo=61872 alo=1223
+     cal state cpu=11 clk=49201 credit=882 pref=102 knots=3 uhi=49254 ahi=985 ulo=61526 alo=1217
+     cal state cpu=12 clk=49305 credit=851 pref=102 knots=3 uhi=49262 ahi=952 ulo=61912 alo=1225
+     cal state cpu=13 clk=49254 credit=883 pref=102 knots=3 uhi=49240 ahi=985 ulo=61864 alo=1224
+     cal state cpu=14 clk=49207 credit=884 pref=102 knots=3 uhi=49224 ahi=986 ulo=61855 alo=1257
+     cal state cpu=15 clk=49196 credit=849 pref=102 knots=3 uhi=49225 ahi=952 ulo=61846 alo=1223
+OK   cal: every processor inside 68..136 ticks
+cal_exit=0 
+ 
+-- probe (hot) 
+cpuid max=0x10 hvbit=0 svm=0x0 svm_leaf=0x0/0x0/0x0/0x0 svm_feat=0x75C237FB hv_leaf=0x0
+svm_leaf_eax=0x0 svm_leaf_edx=0x0 svm_bit=0
+base min=1 avg=33 max=68
+cpuid min=67 avg=98 max=237
+time base_avg=33 cpuid_avg=98 diff=65 ratio=2.9697
+stealth svm_bit=0 svm_leaf_lo=0x0 svm_leaf_hi=0x0 hv_leaf=0x0
+cpu0 base=29 cpuid=112 diff=83 min=67 max=544
+cpu1 base=26 cpuid=89 diff=63 min=69 max=103
+cpu2 base=27 cpuid=93 diff=66 min=68 max=103
+cpu3 base=32 cpuid=99 diff=67 min=71 max=141
+cpu4 base=33 cpuid=194 diff=161 min=74 max=380
+cpu5 base=32 cpuid=120 diff=88 min=-114 max=10097
+cpu6 base=32 cpuid=99 diff=67 min=70 max=142
+cpu7 base=32 cpuid=110 diff=78 min=72 max=143
+cpu8 base=33 cpuid=100 diff=67 min=53 max=142
+cpu9 base=33 cpuid=109 diff=76 min=54 max=123
+cpu10 base=33 cpuid=104 diff=71 min=55 max=123
+cpu11 base=27 cpuid=100 diff=73 min=66 max=137
+cpu12 base=27 cpuid=129 diff=102 min=101 max=170
+cpu13 base=26 cpuid=93 diff=67 min=69 max=104
+cpu14 base=33 cpuid=73 diff=40 min=41 max=77
+cpu15 base=33 cpuid=104 diff=71 min=75 max=110
+tf_cpuid hit=1 expect=0x7FF760EF16A6 addr=0x7FF760EF16A6 delta=0
+tf_movss hit=1 expect=0x7FF760EF16C3 addr=0x7FF760EF16C3 delta=0
+ 
+-- probe (repeat) 
+cpuid max=0x10 hvbit=0 svm=0x0 svm_leaf=0x0/0x0/0x0/0x0 svm_feat=0x75C237FB hv_leaf=0x0
+svm_leaf_eax=0x0 svm_leaf_edx=0x0 svm_bit=0
+base min=1 avg=32 max=34
+cpuid min=65 avg=98 max=135
+time base_avg=32 cpuid_avg=98 diff=66 ratio=3.0625
+stealth svm_bit=0 svm_leaf_lo=0x0 svm_leaf_hi=0x0 hv_leaf=0x0
+cpu0 base=33 cpuid=97 diff=64 min=70 max=140
+cpu1 base=32 cpuid=104 diff=72 min=71 max=141
+cpu2 base=32 cpuid=97 diff=65 min=64 max=135
+cpu3 base=33 cpuid=99 diff=66 min=70 max=141
+cpu4 base=27 cpuid=165 diff=138 min=103 max=308
+cpu5 base=26 cpuid=98 diff=72 min=60 max=128
+cpu6 base=33 cpuid=104 diff=71 min=71 max=142
+cpu7 base=32 cpuid=109 diff=77 min=72 max=142
+cpu8 base=32 cpuid=104 diff=72 min=59 max=142
+cpu9 base=33 cpuid=108 diff=75 min=61 max=130
+cpu10 base=33 cpuid=103 diff=70 min=62 max=130
+cpu11 base=27 cpuid=93 diff=66 min=69 max=104
+cpu12 base=33 cpuid=103 diff=70 min=73 max=109
+cpu13 base=33 cpuid=95 diff=62 min=-106 max=110
+cpu14 base=33 cpuid=325 diff=292 min=7 max=46248
+cpu15 base=33 cpuid=100 diff=67 min=41 max=110
+tf_cpuid hit=1 expect=0x7FF760EF16A6 addr=0x7FF760EF16A6 delta=0
+tf_movss hit=1 expect=0x7FF760EF16C3 addr=0x7FF760EF16C3 delta=0
+ 
+-- idle 6 s 
+-- probe (after idle) 
+cpuid max=0x10 hvbit=0 svm=0x0 svm_leaf=0x0/0x0/0x0/0x0 svm_feat=0x75C237FB hv_leaf=0x0
+svm_leaf_eax=0x0 svm_leaf_edx=0x0 svm_bit=0
+base min=1 avg=33 max=68
+cpuid min=-147 avg=104 max=18292
+time base_avg=33 cpuid_avg=104 diff=71 ratio=3.1515
+stealth svm_bit=0 svm_leaf_lo=0x0 svm_leaf_hi=0x0 hv_leaf=0x0
+cpu0 base=33 cpuid=104 diff=71 min=73 max=141
+cpu1 base=34 cpuid=89 diff=55 min=-145 max=110
+cpu2 base=27 cpuid=89 diff=62 min=34 max=103
+cpu3 base=26 cpuid=91 diff=65 min=69 max=104
+cpu4 base=33 cpuid=101 diff=68 min=74 max=111
+cpu5 base=33 cpuid=99 diff=66 min=35 max=104
+cpu6 base=34 cpuid=100 diff=66 min=43 max=110
+cpu7 base=33 cpuid=105 diff=72 min=52 max=142
+cpu8 base=33 cpuid=99 diff=66 min=72 max=142
+cpu9 base=32 cpuid=103 diff=71 min=73 max=143
+cpu10 base=32 cpuid=105 diff=73 min=73 max=143
+cpu11 base=32 cpuid=231 diff=199 min=71 max=51004
+cpu12 base=26 cpuid=125 diff=99 min=89 max=162
+cpu13 base=26 cpuid=92 diff=66 min=44 max=115
+cpu14 base=33 cpuid=73 diff=40 min=23 max=91
+cpu15 base=33 cpuid=108 diff=75 min=54 max=135
+tf_cpuid hit=1 expect=0x7FF760EF16A6 addr=0x7FF760EF16A6 delta=0
+tf_movss hit=1 expect=0x7FF760EF16C3 addr=0x7FF760EF16C3 delta=0
+ 
+-- hist 
+cpu0  base=27 bmin=1 bmax=34 n=2000 min=58 p01=68 p10=69 p50=71 avg=329 p90=139 p99=275 max=458696 fast=18 slow=273
+cpu1  base=33 bmin=1 bmax=34 n=2000 min=71 p01=71 p10=71 p50=72 avg=95 p90=141 p99=141 max=243 fast=0 slow=577
+cpu2  base=33 bmin=1 bmax=34 n=2000 min=65 p01=65 p10=65 p50=66 avg=95 p90=135 p99=135 max=11795 fast=1035 slow=6
+cpu3  base=33 bmin=1 bmax=34 n=2000 min=-119 p01=63 p10=70 p50=72 avg=95 p90=140 p99=141 max=15339 fast=22 slow=226
+cpu4  base=34 bmin=34 bmax=34 n=2000 min=-126 p01=44 p10=77 p50=80 avg=98 p90=113 p99=144 max=6161 fast=30 slow=35
+cpu5  base=27 bmin=1 bmax=34 n=2000 min=35 p01=35 p10=69 p50=102 avg=90 p90=104 p99=104 max=104 fast=37 slow=0
+cpu6  base=34 bmin=34 bmax=34 n=2000 min=-122 p01=68 p10=69 p50=103 avg=105 p90=110 p99=110 max=24112 fast=16 slow=9
+cpu7  base=27 bmin=1 bmax=34 n=2000 min=34 p01=34 p10=68 p50=102 avg=93 p90=102 p99=102 max=13464 fast=96 slow=8
+cpu8  base=34 bmin=34 bmax=34 n=2000 min=-133 p01=35 p10=68 p50=102 avg=90 p90=110 p99=110 max=111 fast=57 slow=0
+cpu9  base=27 bmin=1 bmax=34 n=2000 min=66 p01=67 p10=100 p50=135 avg=119 p90=136 p99=136 max=136 fast=47 slow=0
+cpu10 base=34 bmin=1 bmax=68 n=2000 min=-140 p01=74 p10=74 p50=109 avg=101 p90=111 p99=134 max=236 fast=14 slow=5
+cpu11 base=27 bmin=1 bmax=34 n=2000 min=69 p01=69 p10=69 p50=102 avg=89 p90=104 p99=137 max=307 fast=0 slow=61
+cpu12 base=34 bmin=1 bmax=68 n=2000 min=-119 p01=73 p10=73 p50=108 avg=97 p90=109 p99=136 max=1095 fast=10 slow=16
+cpu13 base=27 bmin=1 bmax=34 n=2000 min=68 p01=68 p10=69 p50=70 avg=85 p90=103 p99=103 max=103 fast=0 slow=0
+cpu14 base=34 bmin=1 bmax=68 n=2000 min=-152 p01=40 p10=68 p50=76 avg=89 p90=101 p99=102 max=15401 fast=174 slow=6
+cpu15 base=27 bmin=1 bmax=34 n=2000 min=67 p01=67 p10=101 p50=135 avg=143 p90=136 p99=136 max=41310 fast=124 slow=17
+ 
+-- status after 
+OK   svm: stage=0xD0 flags=0x125 exits=188061 cpuid=188061 hlt=0 msr=0 exc=0 invalid=0x0 last=0x0
+     svm: cr3=0x1AE000 efer=0x4D01 vm_cr=0x8 features=0x101BBCFF00000001
+     svm: stealth credit=1174 avg-comp=2030 cycles/exit
+     svm: calibrate sweeps=0 auto=1 thread=1 locked=1
+     svm: cal cpu=0 credit=1084 pref=102 resid=-234 clk=59860 meas=0 tgt=131 tail=952 tail0=1088
+     svm: cal cpu=1 credit=1083 pref=102 resid=0 clk=59838 meas=109 tgt=133 tail=918 tail0=1054
+     svm: cal cpu=2 credit=1091 pref=102 resid=-30 clk=59922 meas=101 tgt=122 tail=952 tail0=1054
+     svm: cal cpu=3 credit=882 pref=102 resid=230 clk=49252 meas=375 tgt=102 tail=952 tail0=1054
+     svm: cal cpu=4 credit=875 pref=102 resid=3 clk=49297 meas=136 tgt=102 tail=918 tail0=1326
+     svm: cal cpu=5 credit=882 pref=102 resid=-24 clk=49232 meas=109 tgt=107 tail=952 tail0=1088
+     svm: cal cpu=6 credit=882 pref=102 resid=20 clk=49201 meas=153 tgt=105 tail=952 tail0=1088
+     svm: cal cpu=7 credit=884 pref=102 resid=233 clk=49285 meas=366 tgt=110 tail=952 tail0=1054
+     svm: cal cpu=8 credit=883 pref=102 resid=-28 clk=49195 meas=97 tgt=102 tail=952 tail0=1088
+     svm: cal cpu=9 credit=851 pref=102 resid=247 clk=49261 meas=372 tgt=102 tail=952 tail0=1054
+     svm: cal cpu=10 credit=850 pref=102 resid=-6 clk=49207 meas=130 tgt=102 tail=952 tail0=1088
+     svm: cal cpu=11 credit=883 pref=102 resid=244 clk=49257 meas=369 tgt=102 tail=952 tail0=1054
+     svm: cal cpu=12 credit=1037 pref=102 resid=-30 clk=57581 meas=106 tgt=125 tail=918 tail0=1088
+     svm: cal cpu=13 credit=883 pref=102 resid=253 clk=49191 meas=389 tgt=104 tail=952 tail0=1054
+     svm: cal cpu=14 credit=884 pref=102 resid=-5 clk=49212 meas=131 tgt=104 tail=952 tail0=1088
+     svm: cal cpu=15 credit=850 pref=102 resid=-21 clk=49228 meas=109 tgt=102 tail=952 tail0=1054
+     svm: cpuid leaf=0x0 rax=0x10 rbx=0x68747541 rcx=0x444D4163 rdx=0x69746E65
+     svm: flags: svm npt lock live
+     svm: live cpus=16 running=16 failed=0 mask=0xFFFF vmmcall=0
+ 
+-- stop 
+OK   svm: stage=0xD0 flags=0x225 exits=0 cpuid=0 hlt=0 msr=0 exc=0 invalid=0x0 last=0x0
+     svm: cr3=0x1AE000 efer=0x4D01 vm_cr=0x8 features=0x101BBCFF00000001
+     svm: flags: svm npt lock stopped
+     svm: live cpus=0 running=0 failed=0 mask=0x0 vmmcall=0
+stop_exit=0 

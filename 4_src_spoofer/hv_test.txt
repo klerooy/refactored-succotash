@@ -1,0 +1,61 @@
+==== HV B1 test 09.12.2026  9:38:12,36 ==== 
+
+9 декабря 2026 г. 8:52:21
+AMD Ryzen 7 5700X 8-Core Processor             
+
+
+==== status before ==== 
+     admin: yes
+     driver: not loaded (run an elevated `apply` or `driver`; kernel is the default mode)
+OK   drivers: no staged or known-conflict kernel driver
+     journals: disk=1 firmware=1 biosreg=1 nic=1 gpu=0 monitor=1 winid=1 volume=1 tpm=0 extra=1 hostname=1 gpt=0 pnp=0 efi=0 boot=1 acpi=1 gpu-uuid=1
+==== revert active journals (RAM patches die with the reboot) ==== 
+OK   driver: PSKD64 answers; attempting the load through it
+OK   driver: kernel image loaded and hidden (protocol 0x0001000e)
+     restore: disk kernel hook disarmed
+     restore: tpm kernel hook disarmed
+     restore: boot detour disarmed
+OK   extra: restored 52 value(s), drift=0
+OK   hostname: restored 3 value(s), drift=0
+WARN hostname: reboot required for full effect
+OK   volume: restored 1 volume serial(s)
+OK   winid: restored 5 value(s), drift=0
+OK   monitor: restored 6 value(s), drift=0
+OK   nic: restored 1 value(s), drift=0
+OK   bios-registry: restored, drift=0
+     firmware: kernel table reverted (27 field(s), hits=27)
+OK   firmware: mssmbios cache restored
+OK   boot: detour removed
+OK   acpi: 4 table header(s) restored
+OK   gpu-uuid: 1 cached UUID copy set(s) restored
+     disk: kernel hook disarmed (0 rule(s), hits=0)
+OK   disk: cached identity restored in kernel RAM (6 run(s), 611 range(s))
+OK   disk: restored 9 registry value(s), drift=0
+DBG  storage: blanket hr=0x00000000
+DBG  storage: put hr=0x00000000
+DBG  storage: exec hr=0x00000000
+OK   disk: storage cache refreshed; Get-PhysicalDisk is real again
+OK   restore: done
+restore_exit=0 
+==== load image (no park, keep resident) ==== 
+     driver: channel already answers
+driver_exit=0 
+==== hv probe (CPUID/VM_CR/EFER, no VMRUN) ==== 
+OK   svm: stage=0xD0 flags=0x25 exits=0 cpuid=0 hlt=0 msr=0 exc=0 invalid=0x0 last=0x0
+     svm: cr3=0x1AE000 efer=0x4D01 vm_cr=0x8 features=0x101BBCFF00000001
+     svm: flags: svm npt lock
+probe_exit=0 
+==== hv sandbox (VMRUN, CPUID, HLT) ==== 
+OK   svm: stage=0xD0 flags=0x65 exits=2 cpuid=1 hlt=1 msr=0 exc=0 invalid=0x0 last=0x78
+     svm: cr3=0x1AE000 efer=0x4D01 vm_cr=0x8 features=0x101BBCFF00000001
+     svm: cpuid leaf=0x12345678 rax=0x0 rbx=0x0 rcx=0x0 rdx=0x0
+     svm: flags: svm npt lock ran
+test_exit=0 
+==== status after (image stays resident for B2) ==== 
+     admin: yes
+OK   driver: kernel image loaded and hidden (protocol 0x0001000e)
+     driver: disk armed=0 tpm armed=0 calls=0 queries=0 patches=0
+WARN module: staged ~d60a6982.sys is still mapped; run `park` or Restart (Fast Startup preserves the kernel across Shutdown, so a power cycle will not clear it) before launching
+OK   drivers: no staged or known-conflict kernel driver
+     journals: disk=0 firmware=0 biosreg=0 nic=0 gpu=0 monitor=0 winid=0 volume=0 tpm=0 extra=0 hostname=0 gpt=0 pnp=0 efi=0 boot=0 acpi=0 gpu-uuid=0
+hv_test_done 

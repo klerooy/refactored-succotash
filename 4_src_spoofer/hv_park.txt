@@ -1,0 +1,5 @@
+==== hv park probe ==== 
+ERR  park: ~39beb50f.sys is resident but no parked service key matches - it was loaded without --park and cannot be unloaded; use Restart (Fast Startup preserves the kernel across Shutdown)
+park_exit=1 
+     driver: channel already answers
+driver_exit=0 

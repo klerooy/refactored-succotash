@@ -1,0 +1,204 @@
+==== hv stealth ==== 
+ 
+-- driver 
+     driver: channel suffix negotiated (12 chars)
+     driver: image C:\Users\adm\Downloads\RobRunCheat-main\4_src_spoofer\res\spoof_drv.sys
+     driver: vehicle preference auto (first found C:\Users\adm\Downloads\RobRunCheat-main\4_src_spoofer\..\byovd\PSKD64.SYS)
+     driver: ci.dll @ 0xfffff8030f7c0000 CiPolicy RVA 0x53000 (vsz 0x14)
+     driver: ntoskrnl @ 0xfffff8037d400000
+     driver: borrowed C:\Users\adm\Downloads\RobRunCheat-main\4_src_spoofer\..\byovd\PSKD64.SYS started as pci4500174d
+OK   driver: PSKD64 answers; attempting the load through it
+WARN driver: SeCiCallbacks layout does not match this build (hdr=0x0 dat=0x0 ci=0xfffff8030f7c0000); using g_CiOptions path
+     driver: stock g_CiOptions = 0x00000016
+OK   driver: g_CiOptions restored to 0x00000016
+OK   driver: kernel image loaded and hidden (protocol 0x00010015)
+driver_exit=0 
+ 
+-- baseline (hypervisor stopped) 
+cpuid max=0x10 hvbit=0 svm=0x1 svm_leaf=0x1/0x8000/0x0/0x101BBCFF svm_feat=0x75C237FF hv_leaf=0x0
+svm_leaf_eax=0x1 svm_leaf_edx=0x101BBCFF svm_bit=1
+base min=1 avg=32 max=34
+cpuid min=102 avg=118 max=136
+time base_avg=32 cpuid_avg=118 diff=86 ratio=3.6875
+stealth svm_bit=1 svm_leaf_lo=0x1 svm_leaf_hi=0x101BBCFF hv_leaf=0x0
+cpu0 base=33 cpuid=119 diff=86 min=102 max=204
+cpu1 base=32 cpuid=118 diff=86 min=102 max=136
+cpu2 base=33 cpuid=119 diff=86 min=102 max=136
+cpu3 base=32 cpuid=118 diff=86 min=102 max=136
+cpu4 base=27 cpuid=112 diff=85 min=101 max=136
+cpu5 base=26 cpuid=94 diff=68 min=68 max=102
+cpu6 base=32 cpuid=118 diff=86 min=102 max=136
+cpu7 base=33 cpuid=118 diff=85 min=102 max=136
+cpu8 base=32 cpuid=118 diff=86 min=102 max=136
+cpu9 base=33 cpuid=118 diff=85 min=102 max=136
+cpu10 base=32 cpuid=118 diff=86 min=102 max=136
+cpu11 base=32 cpuid=118 diff=86 min=102 max=136
+cpu12 base=34 cpuid=140 diff=106 min=102 max=170
+cpu13 base=33 cpuid=118 diff=85 min=102 max=136
+cpu14 base=32 cpuid=118 diff=86 min=102 max=136
+cpu15 base=32 cpuid=118 diff=86 min=102 max=136
+tf_cpuid hit=1 expect=0x7FF787D31666 addr=0x7FF787D31666 delta=0
+tf_movss hit=1 expect=0x7FF787D31683 addr=0x7FF787D31683 delta=0
+ 
+-- start 
+OK   svm: stage=0xD0 flags=0x125 exits=19200 cpuid=19200 hlt=0 msr=0 exc=0 invalid=0x0 last=0x0
+     svm: cr3=0x1AE000 efer=0x4D01 vm_cr=0x8 features=0x101BBCFF00000001
+     svm: stealth credit=957 avg-comp=1728 cycles/exit
+     svm: calibrate sweeps=0 auto=1 thread=1
+     svm: cal cpu=0 credit=994 resid=113 clk=7718 meas=264 tgt=151 tail=0 tail0=1326
+     svm: cal cpu=1 credit=1045 resid=114 clk=7718 meas=247 tgt=133 tail=0 tail0=1394
+     svm: cal cpu=2 credit=994 resid=99 clk=7752 meas=260 tgt=161 tail=0 tail0=1326
+     svm: cal cpu=3 credit=1020 resid=71 clk=7718 meas=238 tgt=167 tail=0 tail0=1360
+     svm: cal cpu=4 credit=790 resid=335 clk=7718 meas=468 tgt=133 tail=0 tail0=1054
+     svm: cal cpu=5 credit=841 resid=324 clk=7718 meas=451 tgt=127 tail=0 tail0=1122
+     svm: cal cpu=6 credit=1020 resid=119 clk=7718 meas=272 tgt=153 tail=0 tail0=1360
+     svm: cal cpu=7 credit=994 resid=105 clk=7718 meas=238 tgt=133 tail=0 tail0=1326
+     svm: cal cpu=8 credit=994 resid=156 clk=7718 meas=298 tgt=142 tail=0 tail0=1326
+     svm: cal cpu=9 credit=816 resid=83 clk=7718 meas=238 tgt=155 tail=0 tail0=1088
+     svm: cal cpu=10 credit=994 resid=131 clk=7718 meas=264 tgt=133 tail=0 tail0=1326
+     svm: cal cpu=11 credit=969 resid=156 clk=7718 meas=289 tgt=133 tail=0 tail0=1292
+     svm: cal cpu=12 credit=1020 resid=93 clk=7718 meas=238 tgt=145 tail=0 tail0=1360
+     svm: cal cpu=13 credit=816 resid=108 clk=7718 meas=238 tgt=130 tail=0 tail0=1088
+     svm: cal cpu=14 credit=994 resid=165 clk=7718 meas=298 tgt=133 tail=0 tail0=1326
+     svm: cal cpu=15 credit=1020 resid=105 clk=7718 meas=238 tgt=133 tail=0 tail0=1326
+     svm: cpuid leaf=0x0 rax=0x10 rbx=0x68747541 rcx=0x444D4163 rdx=0x69746E65
+     svm: flags: svm npt lock live
+     svm: live cpus=16 running=16 failed=0 mask=0xFFFF vmmcall=0
+start_exit=0 
+ 
+-- live, credit as configured 
+cpuid max=0x10 hvbit=0 svm=0x0 svm_leaf=0x0/0x0/0x0/0x0 svm_feat=0x75C237FB hv_leaf=0x0
+svm_leaf_eax=0x0 svm_leaf_edx=0x0 svm_bit=0
+base min=1 avg=32 max=34
+cpuid min=158 avg=110 max=18446744073709551604
+time base_avg=32 cpuid_avg=110 diff=78 ratio=3.4375
+stealth svm_bit=0 svm_leaf_lo=0x0 svm_leaf_hi=0x0 hv_leaf=0x0
+cpu0 base=27 cpuid=46116860184273849 diff=46116860184273822 min=18446744073709551536 max=18446744073709551604
+cpu1 base=27 cpuid=46116860184273830 diff=46116860184273803 min=4 max=18446744073709551587
+cpu2 base=27 cpuid=63 diff=36 min=21 max=18446744073709551604
+cpu3 base=27 cpuid=46116860184273849 diff=46116860184273822 min=60 max=18446744073709551574
+cpu4 base=34 cpuid=525 diff=491 min=428 max=734
+cpu5 base=33 cpuid=399 diff=366 min=346 max=448
+cpu6 base=33 cpuid=181 diff=148 min=128 max=230
+cpu7 base=33 cpuid=203 diff=170 min=162 max=230
+cpu8 base=33 cpuid=184 diff=151 min=158 max=226
+cpu9 base=32 cpuid=354 diff=322 min=337 max=405
+cpu10 base=32 cpuid=218 diff=186 min=188 max=256
+cpu11 base=33 cpuid=196 diff=163 min=179 max=247
+cpu12 base=27 cpuid=46116860184273534 diff=46116860184273507 min=18446744073709551244 max=18446744073709551516
+cpu13 base=26 cpuid=46116860184273798 diff=46116860184273772 min=18446744073709551512 max=18446744073709551579
+cpu14 base=32 cpuid=46116860184273806 diff=46116860184273774 min=18446744073709551522 max=18446744073709551590
+cpu15 base=32 cpuid=46116860184273819 diff=46116860184273787 min=81 max=18446744073709551595
+tf_cpuid hit=1 expect=0x7FF787D31666 addr=0x7FF787D31666 delta=0
+tf_movss hit=1 expect=0x7FF787D31683 addr=0x7FF787D31683 delta=0
+ 
+-- live, repeat (stability) 
+cpuid max=0x10 hvbit=0 svm=0x0 svm_leaf=0x0/0x0/0x0/0x0 svm_feat=0x75C237FB hv_leaf=0x0
+svm_leaf_eax=0x0 svm_leaf_edx=0x0 svm_bit=0
+base min=1 avg=33 max=34
+cpuid min=124 avg=151 max=18446744073709551604
+time base_avg=33 cpuid_avg=151 diff=118 ratio=4.5758
+stealth svm_bit=0 svm_leaf_lo=0x0 svm_leaf_hi=0x0 hv_leaf=0x0
+cpu0 base=27 cpuid=46116860184273849 diff=46116860184273822 min=18446744073709551536 max=18446744073709551604
+cpu1 base=27 cpuid=46116860184273866 diff=46116860184273839 min=4 max=18446744073709551587
+cpu2 base=27 cpuid=46116860184273845 diff=46116860184273818 min=18446744073709551536 max=18446744073709551604
+cpu3 base=27 cpuid=46116860184273814 diff=46116860184273787 min=18446744073709551506 max=18446744073709551574
+cpu4 base=27 cpuid=172 diff=145 min=156 max=190
+cpu5 base=26 cpuid=155 diff=129 min=108 max=176
+cpu6 base=33 cpuid=194 diff=161 min=162 max=230
+cpu7 base=33 cpuid=216 diff=183 min=162 max=230
+cpu8 base=33 cpuid=211 diff=178 min=158 max=226
+cpu9 base=33 cpuid=369 diff=336 min=99 max=405
+cpu10 base=33 cpuid=244 diff=211 min=188 max=256
+cpu11 base=33 cpuid=229 diff=196 min=179 max=247
+cpu12 base=27 cpuid=46116860184273556 diff=46116860184273529 min=18446744073709551244 max=18446744073709551312
+cpu13 base=26 cpuid=46116860184273810 diff=46116860184273784 min=18446744073709551512 max=18446744073709551580
+cpu14 base=32 cpuid=46116860184273807 diff=46116860184273775 min=18446744073709551522 max=18446744073709551590
+cpu15 base=33 cpuid=46116860184273807 diff=46116860184273774 min=18446744073709551527 max=18446744073709551595
+tf_cpuid hit=1 expect=0x7FF787D31666 addr=0x7FF787D31666 delta=0
+tf_movss hit=1 expect=0x7FF787D31683 addr=0x7FF787D31683 delta=0
+ 
+-- live, after 6 s idle (clock settled) 
+cpuid max=0x10 hvbit=0 svm=0x0 svm_leaf=0x0/0x0/0x0/0x0 svm_feat=0x75C237FB hv_leaf=0x0
+svm_leaf_eax=0x0 svm_leaf_edx=0x0 svm_bit=0
+base min=1 avg=33 max=34
+cpuid min=182 avg=231 max=20208
+time base_avg=33 cpuid_avg=231 diff=198 ratio=7.0000
+stealth svm_bit=0 svm_leaf_lo=0x0 svm_leaf_hi=0x0 hv_leaf=0x0
+cpu0 base=32 cpuid=268 diff=236 min=248 max=316
+cpu1 base=32 cpuid=286 diff=254 min=249 max=11299
+cpu2 base=32 cpuid=199 diff=167 min=182 max=250
+cpu3 base=32 cpuid=232 diff=200 min=215 max=283
+cpu4 base=27 cpuid=138 diff=111 min=45 max=317
+cpu5 base=26 cpuid=46116860184273656 diff=46116860184273630 min=18446744073709551381 max=18446744073709551448
+cpu6 base=33 cpuid=12 diff=-21 min=9 max=18446744073709551592
+cpu7 base=32 cpuid=46116860184273877 diff=46116860184273845 min=14 max=18446744073709551597
+cpu8 base=33 cpuid=74 diff=41 min=47 max=115
+cpu9 base=33 cpuid=242 diff=209 min=215 max=283
+cpu10 base=32 cpuid=30 diff=-2 min=29 max=18446744073709551611
+cpu11 base=33 cpuid=46116860184273814 diff=46116860184273781 min=14 max=18446744073709551460
+cpu12 base=35 cpuid=421 diff=386 min=314 max=552
+cpu13 base=33 cpuid=302 diff=269 min=277 max=311
+cpu14 base=33 cpuid=58 diff=25 min=4 max=72
+cpu15 base=34 cpuid=70 diff=36 min=14 max=1102
+tf_cpuid hit=1 expect=0x7FF787D31666 addr=0x7FF787D31666 delta=0
+tf_movss hit=1 expect=0x7FF787D31683 addr=0x7FF787D31683 delta=0
+ 
+-- status 
+OK   svm: stage=0xD0 flags=0x125 exits=51256 cpuid=51256 hlt=0 msr=0 exc=0 invalid=0x0 last=0x0
+     svm: cr3=0x1AE000 efer=0x4D01 vm_cr=0x8 features=0x101BBCFF00000001
+     svm: stealth credit=1042 avg-comp=1698 cycles/exit
+     svm: calibrate sweeps=3 auto=1 thread=1
+     svm: cal cpu=0 credit=908 resid=234 clk=7718 meas=384 tgt=149 tail=952 tail0=1326
+     svm: cal cpu=1 credit=941 resid=244 clk=7718 meas=380 tgt=129 tail=986 tail0=1360
+     svm: cal cpu=2 credit=974 resid=188 clk=8024 meas=346 tgt=144 tail=986 tail0=1326
+     svm: cal cpu=3 credit=941 resid=161 clk=7718 meas=312 tgt=149 tail=986 tail0=1360
+     svm: cal cpu=4 credit=873 resid=278 clk=7718 meas=411 tgt=113 tail=918 tail0=1054
+     svm: cal cpu=5 credit=1221 resid=130 clk=7718 meas=242 tgt=110 tail=986 tail0=1122
+     svm: cal cpu=6 credit=1180 resid=-59 clk=7752 meas=94 tgt=151 tail=1224 tail0=1360
+     svm: cal cpu=7 credit=1175 resid=-42 clk=7718 meas=94 tgt=133 tail=1190 tail0=1326
+     svm: cal cpu=8 credit=1109 resid=52 clk=7752 meas=188 tgt=149 tail=1156 tail0=1326
+     svm: cal cpu=9 credit=941 resid=165 clk=7718 meas=317 tgt=151 tail=986 tail0=1088
+     svm: cal cpu=10 credit=1195 resid=-49 clk=7888 meas=83 tgt=133 tail=1224 tail0=1326
+     svm: cal cpu=11 credit=1142 resid=-14 clk=7718 meas=122 tgt=103 tail=986 tail0=1292
+     svm: cal cpu=12 credit=876 resid=215 clk=6154 meas=317 tgt=156 tail=918 tail0=1054
+     svm: cal cpu=13 credit=913 resid=186 clk=6188 meas=292 tgt=132 tail=952 tail0=1088
+     svm: cal cpu=14 credit=1152 resid=-10 clk=7786 meas=126 tgt=132 tail=1190 tail0=1122
+     svm: cal cpu=15 credit=1142 resid=-17 clk=7718 meas=116 tgt=133 tail=1190 tail0=1088
+     svm: cpuid leaf=0x0 rax=0x10 rbx=0x68747541 rcx=0x444D4163 rdx=0x69746E65
+     svm: flags: svm npt lock live
+     svm: live cpus=16 running=16 failed=0 mask=0xFFFF vmmcall=0
+status_exit=0 
+ 
+-- stop 
+OK   svm: stage=0xD0 flags=0x225 exits=0 cpuid=0 hlt=0 msr=0 exc=0 invalid=0x0 last=0x0
+     svm: cr3=0x1AE000 efer=0x4D01 vm_cr=0x8 features=0x101BBCFF00000001
+     svm: flags: svm npt lock stopped
+     svm: live cpus=0 running=0 failed=0 mask=0x0 vmmcall=0
+stop_exit=0 
+ 
+-- after stop (identity restored) 
+cpuid max=0x10 hvbit=0 svm=0x1 svm_leaf=0x1/0x8000/0x0/0x101BBCFF svm_feat=0x75C237FF hv_leaf=0x0
+svm_leaf_eax=0x1 svm_leaf_edx=0x101BBCFF svm_bit=1
+base min=1 avg=33 max=34
+cpuid min=102 avg=122 max=136
+time base_avg=33 cpuid_avg=122 diff=89 ratio=3.6970
+stealth svm_bit=1 svm_leaf_lo=0x1 svm_leaf_hi=0x101BBCFF hv_leaf=0x0
+cpu0 base=27 cpuid=96 diff=69 min=68 max=135
+cpu1 base=27 cpuid=98 diff=71 min=68 max=136
+cpu2 base=33 cpuid=122 diff=89 min=102 max=136
+cpu3 base=33 cpuid=122 diff=89 min=102 max=136
+cpu4 base=28 cpuid=111 diff=83 min=68 max=136
+cpu5 base=26 cpuid=97 diff=71 min=68 max=136
+cpu6 base=33 cpuid=122 diff=89 min=102 max=136
+cpu7 base=33 cpuid=122 diff=89 min=102 max=136
+cpu8 base=26 cpuid=97 diff=71 min=68 max=102
+cpu9 base=27 cpuid=103 diff=76 min=68 max=136
+cpu10 base=32 cpuid=118 diff=86 min=102 max=136
+cpu11 base=32 cpuid=119 diff=87 min=102 max=136
+cpu12 base=34 cpuid=132 diff=98 min=102 max=170
+cpu13 base=32 cpuid=118 diff=86 min=102 max=136
+cpu14 base=33 cpuid=118 diff=85 min=102 max=136
+cpu15 base=33 cpuid=118 diff=85 min=102 max=136
+tf_cpuid hit=1 expect=0x7FF787D31666 addr=0x7FF787D31666 delta=0
+tf_movss hit=1 expect=0x7FF787D31683 addr=0x7FF787D31683 delta=0

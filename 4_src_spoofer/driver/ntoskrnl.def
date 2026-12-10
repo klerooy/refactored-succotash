@@ -994,6 +994,7 @@ EXPORTS
     IoQueryVolumeInformation
     IoQueueThreadIrp
     IoQueueWorkItem
+    IoQueueWorkItem2
     IoQueueWorkItemEx
     IoQueueWorkItemToNode
     IoRaiseHardError

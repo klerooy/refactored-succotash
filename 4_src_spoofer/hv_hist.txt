@@ -1,0 +1,174 @@
+==== hv histogram ==== 
+ 
+-- driver 
+     driver: channel already answers
+driver_exit=0 
+ 
+-- bare 
+cpu0  base=33 bmin=1 bmax=67 n=2000 min=102 p01=102 p10=102 p50=136 avg=133 p90=136 p99=340 max=1428 fast=0 slow=111
+cpu1  base=33 bmin=1 bmax=34 n=2000 min=102 p01=102 p10=102 p50=135 avg=121 p90=136 p99=136 max=986 fast=0 slow=14
+cpu2  base=33 bmin=1 bmax=67 n=2000 min=102 p01=102 p10=102 p50=136 avg=120 p90=136 p99=136 max=204 fast=0 slow=7
+cpu3  base=33 bmin=1 bmax=68 n=2000 min=102 p01=102 p10=102 p50=136 avg=119 p90=136 p99=136 max=136 fast=0 slow=0
+cpu4  base=33 bmin=1 bmax=34 n=2000 min=102 p01=102 p10=102 p50=136 avg=120 p90=136 p99=136 max=204 fast=0 slow=9
+cpu5  base=33 bmin=1 bmax=34 n=2000 min=102 p01=102 p10=102 p50=135 avg=120 p90=136 p99=136 max=646 fast=0 slow=3
+cpu6  base=33 bmin=1 bmax=34 n=2000 min=102 p01=102 p10=102 p50=136 avg=120 p90=136 p99=136 max=170 fast=0 slow=5
+cpu7  base=33 bmin=1 bmax=34 n=2000 min=102 p01=102 p10=102 p50=136 avg=119 p90=136 p99=136 max=136 fast=0 slow=0
+cpu8  base=33 bmin=1 bmax=34 n=2000 min=102 p01=102 p10=102 p50=136 avg=123 p90=136 p99=170 max=1122 fast=0 slow=32
+cpu9  base=33 bmin=1 bmax=34 n=2000 min=102 p01=102 p10=102 p50=135 avg=119 p90=136 p99=136 max=136 fast=0 slow=0
+cpu10 base=33 bmin=1 bmax=34 n=2000 min=102 p01=102 p10=102 p50=136 avg=120 p90=136 p99=136 max=306 fast=0 slow=5
+cpu11 base=33 bmin=1 bmax=67 n=2000 min=102 p01=102 p10=102 p50=136 avg=119 p90=136 p99=136 max=136 fast=0 slow=0
+cpu12 base=27 bmin=1 bmax=34 n=2000 min=68 p01=101 p10=102 p50=102 avg=109 p90=136 p99=136 max=170 fast=0 slow=8
+cpu13 base=26 bmin=1 bmax=34 n=2000 min=68 p01=68 p10=68 p50=102 avg=95 p90=102 p99=102 max=135 fast=0 slow=0
+cpu14 base=34 bmin=33 bmax=67 n=2000 min=102 p01=102 p10=102 p50=136 avg=120 p90=136 p99=136 max=170 fast=0 slow=9
+cpu15 base=33 bmin=1 bmax=34 n=2000 min=102 p01=102 p10=102 p50=136 avg=119 p90=136 p99=136 max=136 fast=0 slow=0
+ 
+-- start 
+OK   svm: stage=0xD0 flags=0x125 exits=6400 cpuid=6400 hlt=0 msr=0 exc=0 invalid=0x0 last=0x0
+     svm: cr3=0x1AE000 efer=0x4D01 vm_cr=0x8 features=0x101BBCFF00000001
+     svm: stealth credit=1207 avg-comp=1901 cycles/exit
+     svm: calibrate sweeps=0 auto=1 thread=1 locked=0
+     svm: cal cpu=0 credit=1224 resid=-139 clk=7752 meas=18446744073709551610 tgt=133 tail=0 tail0=1360
+     svm: cal cpu=1 credit=1247 resid=-65 clk=7718 meas=68 tgt=133 tail=0 tail0=1360
+     svm: cal cpu=2 credit=963 resid=-82 clk=6188 meas=28 tgt=110 tail=0 tail0=1088
+     svm: cal cpu=3 credit=959 resid=-99 clk=6154 meas=28 tgt=127 tail=0 tail0=1088
+     svm: cal cpu=4 credit=1256 resid=-101 clk=6188 meas=31 tgt=132 tail=0 tail0=1088
+     svm: cal cpu=5 credit=1257 resid=-86 clk=7718 meas=47 tgt=133 tail=0 tail0=1360
+     svm: cal cpu=6 credit=1237 resid=-93 clk=7718 meas=39 tgt=132 tail=0 tail0=1326
+     svm: cal cpu=7 credit=1240 resid=-76 clk=7718 meas=69 tgt=145 tail=0 tail0=1360
+     svm: cal cpu=8 credit=1226 resid=-88 clk=7752 meas=45 tgt=133 tail=0 tail0=1360
+     svm: cal cpu=9 credit=1232 resid=-85 clk=7718 meas=48 tgt=133 tail=0 tail0=1326
+     svm: cal cpu=10 credit=1256 resid=-108 clk=7718 meas=22 tgt=130 tail=0 tail0=1360
+     svm: cal cpu=11 credit=1255 resid=-74 clk=7718 meas=59 tgt=133 tail=0 tail0=1326
+     svm: cal cpu=12 credit=1249 resid=-100 clk=7718 meas=29 tgt=129 tail=0 tail0=1326
+     svm: cal cpu=13 credit=1228 resid=-158 clk=7752 meas=18446744073709551591 tgt=133 tail=0 tail0=1360
+     svm: cal cpu=14 credit=1241 resid=-133 clk=7752 meas=12 tgt=145 tail=0 tail0=1360
+     svm: cal cpu=15 credit=1256 resid=-111 clk=7718 meas=22 tgt=133 tail=0 tail0=1326
+     svm: cpuid leaf=0x0 rax=0x10 rbx=0x68747541 rcx=0x444D4163 rdx=0x69746E65
+     svm: flags: svm npt lock live
+     svm: live cpus=16 running=16 failed=0 mask=0xFFFF vmmcall=0
+start_exit=0 
+-- live warm 
+cpu0  base=34 bmin=1 bmax=68 n=2000 min=37 p01=73 p10=95 p50=103 avg=119 p90=131 p99=264 max=18446744073709551583 fast=7 slow=141
+cpu1  base=27 bmin=1 bmax=34 n=2000 min=54 p01=54 p10=88 p50=109 avg=109 p90=121 p99=129 max=275 fast=20 slow=9
+cpu2  base=34 bmin=1 bmax=68 n=2000 min=52 p01=68 p10=86 p50=103 avg=110 p90=120 p99=136 max=14147 fast=6 slow=6
+cpu3  base=33 bmin=1 bmax=67 n=2000 min=65 p01=66 p10=68 p50=102 avg=103 p90=136 p99=136 max=140 fast=183 slow=2
+cpu4  base=27 bmin=1 bmax=34 n=2000 min=68 p01=86 p10=102 p50=103 avg=109 p90=135 p99=136 max=259 fast=0 slow=7
+cpu5  base=28 bmin=1 bmax=34 n=2000 min=66 p01=69 p10=69 p50=110 avg=110 p90=137 p99=141 max=169 fast=1 slow=445
+cpu6  base=33 bmin=1 bmax=67 n=2000 min=31 p01=67 p10=69 p50=104 avg=114 p90=137 p99=138 max=18446744073709551610 fast=70 slow=251
+cpu7  base=27 bmin=1 bmax=34 n=2000 min=62 p01=77 p10=80 p50=111 avg=116 p90=124 p99=125 max=14029 fast=1 slow=6
+cpu8  base=34 bmin=34 bmax=68 n=2000 min=56 p01=57 p10=90 p50=102 avg=106 p90=135 p99=136 max=18446744073709551573 fast=113 slow=2
+cpu9  base=27 bmin=1 bmax=34 n=2000 min=85 p01=85 p10=93 p50=109 avg=108 p90=128 p99=132 max=137 fast=0 slow=1
+cpu10 base=34 bmin=33 bmax=68 n=2000 min=60 p01=60 p10=68 p50=103 avg=115 p90=134 p99=136 max=18446744073709551542 fast=98 slow=7
+cpu11 base=27 bmin=1 bmax=34 n=2000 min=44 p01=86 p10=93 p50=106 avg=109 p90=132 p99=134 max=155 fast=1 slow=3
+cpu12 base=34 bmin=33 bmax=68 n=2000 min=59 p01=67 p10=93 p50=104 avg=111 p90=132 p99=136 max=18446744073709551582 fast=30 slow=7
+cpu13 base=27 bmin=1 bmax=34 n=2000 min=55 p01=86 p10=93 p50=106 avg=109 p90=129 p99=134 max=138 fast=3 slow=1
+cpu14 base=34 bmin=34 bmax=68 n=2000 min=59 p01=60 p10=86 p50=102 avg=105 p90=133 p99=136 max=18446744073709551582 fast=64 slow=6
+cpu15 base=27 bmin=1 bmax=34 n=2000 min=27 p01=86 p10=97 p50=104 avg=123 p90=128 p99=150 max=18446744073709551614 fast=3 slow=51
+ 
+-- live idle 
+cpu0  base=27 bmin=1 bmax=34 n=2000 min=15 p01=54 p10=87 p50=109 avg=126 p90=130 p99=853 max=1419 fast=66 slow=121
+cpu1  base=27 bmin=1 bmax=34 n=2000 min=45 p01=59 p10=85 p50=112 avg=114 p90=131 p99=132 max=11533 fast=187 slow=5
+cpu2  base=34 bmin=33 bmax=68 n=2000 min=60 p01=67 p10=93 p50=102 avg=111 p90=119 p99=136 max=17424 fast=20 slow=7
+cpu3  base=33 bmin=1 bmax=68 n=2000 min=63 p01=63 p10=64 p50=102 avg=109 p90=135 p99=136 max=10961 fast=376 slow=3
+cpu4  base=25 bmin=1 bmax=34 n=2000 min=69 p01=69 p10=69 p50=107 avg=110 p90=137 p99=141 max=145 fast=0 slow=461
+cpu5  base=27 bmin=1 bmax=34 n=2000 min=94 p01=94 p10=98 p50=102 avg=110 p90=136 p99=136 max=145 fast=0 slow=1
+cpu6  base=33 bmin=1 bmax=34 n=2000 min=51 p01=59 p10=67 p50=102 avg=111 p90=136 p99=136 max=14924 fast=244 slow=9
+cpu7  base=33 bmin=1 bmax=34 n=2000 min=66 p01=68 p10=86 p50=111 avg=116 p90=124 p99=136 max=18446744073709551544 fast=13 slow=8
+cpu8  base=34 bmin=1 bmax=68 n=2000 min=28 p01=66 p10=93 p50=102 avg=115 p90=119 p99=136 max=15640 fast=27 slow=10
+cpu9  base=27 bmin=1 bmax=34 n=2000 min=69 p01=94 p10=103 p50=103 avg=114 p90=135 p99=135 max=9895 fast=0 slow=18
+cpu10 base=34 bmin=33 bmax=68 n=2000 min=60 p01=67 p10=94 p50=103 avg=116 p90=132 p99=136 max=18446744073709551580 fast=43 slow=8
+cpu11 base=27 bmin=1 bmax=34 n=2000 min=54 p01=55 p10=88 p50=109 avg=114 p90=130 p99=134 max=10242 fast=65 slow=4
+cpu12 base=34 bmin=34 bmax=68 n=2000 min=58 p01=60 p10=68 p50=102 avg=103 p90=136 p99=136 max=18446744073709551542 fast=128 slow=4
+cpu13 base=27 bmin=1 bmax=34 n=2000 min=61 p01=86 p10=102 p50=103 avg=115 p90=132 p99=135 max=13635 fast=1 slow=4
+cpu14 base=34 bmin=1 bmax=68 n=2000 min=65 p01=79 p10=95 p50=107 avg=115 p90=121 p99=127 max=18446744073709551542 fast=1 slow=8
+cpu15 base=27 bmin=1 bmax=34 n=2000 min=68 p01=78 p10=98 p50=103 avg=113 p90=132 p99=135 max=10099 fast=0 slow=2
+ 
+-- cal 
+     cal: native floor 68, band 68..136 ticks
+     cal cpu=0 avg=109 min=68 max=162 ok
+     cal cpu=1 avg=108 min=59 max=138 ok
+     cal cpu=2 avg=109 min=60 max=150 ok
+     cal cpu=3 avg=110 min=37 max=272 ok
+     cal cpu=4 avg=103 min=68 max=151 ok
+     cal cpu=5 avg=108 min=59 max=163 ok
+     cal cpu=6 avg=109 min=69 max=153 ok
+     cal cpu=7 avg=109 min=64 max=141 ok
+     cal cpu=8 avg=108 min=78 max=154 ok
+     cal cpu=9 avg=110 min=68 max=164 ok
+     cal cpu=10 avg=109 min=68 max=152 ok
+     cal cpu=11 avg=109 min=64 max=155 ok
+     cal cpu=12 avg=109 min=69 max=153 ok
+     cal cpu=13 avg=109 min=68 max=163 ok
+     cal cpu=14 avg=109 min=56 max=140 ok
+     cal cpu=15 avg=109 min=66 max=155 ok
+OK   cal: every processor inside 68..136 ticks
+cal_exit=0 
+ 
+-- live after cal 
+cpu0  base=27 bmin=1 bmax=34 n=2000 min=47 p01=53 p10=87 p50=109 avg=128 p90=130 p99=862 max=1331 fast=61 slow=148
+cpu1  base=33 bmin=1 bmax=68 n=2000 min=64 p01=66 p10=68 p50=102 avg=103 p90=136 p99=136 max=166 fast=28 slow=4
+cpu2  base=33 bmin=1 bmax=34 n=2000 min=71 p01=73 p10=95 p50=102 avg=103 p90=120 p99=136 max=290 fast=0 slow=6
+cpu3  base=33 bmin=1 bmax=34 n=2000 min=64 p01=66 p10=68 p50=102 avg=103 p90=136 p99=136 max=168 fast=72 slow=4
+cpu4  base=33 bmin=1 bmax=34 n=2000 min=61 p01=73 p10=94 p50=103 avg=106 p90=120 p99=136 max=18446744073709551576 fast=3 slow=9
+cpu5  base=27 bmin=1 bmax=34 n=2000 min=69 p01=86 p10=102 p50=103 avg=109 p90=135 p99=135 max=153 fast=0 slow=3
+cpu6  base=34 bmin=34 bmax=68 n=2000 min=0 p01=67 p10=68 p50=102 avg=103 p90=136 p99=136 max=256 fast=25 slow=5
+cpu7  base=27 bmin=1 bmax=34 n=2000 min=69 p01=80 p10=80 p50=111 avg=109 p90=125 p99=125 max=142 fast=0 slow=2
+cpu8  base=34 bmin=34 bmax=68 n=2000 min=0 p01=64 p10=93 p50=103 avg=106 p90=132 p99=136 max=138 fast=57 slow=9
+cpu9  base=27 bmin=1 bmax=34 n=2000 min=69 p01=86 p10=102 p50=103 avg=108 p90=135 p99=135 max=172 fast=0 slow=5
+cpu10 base=34 bmin=33 bmax=68 n=2000 min=52 p01=60 p10=68 p50=102 avg=103 p90=136 p99=136 max=18446744073709551563 fast=162 slow=6
+cpu11 base=27 bmin=1 bmax=34 n=2000 min=85 p01=86 p10=93 p50=106 avg=109 p90=132 p99=134 max=137 fast=0 slow=1
+cpu12 base=34 bmin=34 bmax=68 n=2000 min=60 p01=67 p10=93 p50=103 avg=106 p90=132 p99=136 max=18446744073709551548 fast=63 slow=2
+cpu13 base=27 bmin=1 bmax=34 n=2000 min=55 p01=86 p10=93 p50=106 avg=114 p90=130 p99=134 max=11665 fast=8 slow=7
+cpu14 base=34 bmin=34 bmax=68 n=2000 min=59 p01=60 p10=69 p50=102 avg=103 p90=134 p99=137 max=18446744073709551549 fast=71 slow=47
+cpu15 base=27 bmin=1 bmax=34 n=2000 min=69 p01=93 p10=98 p50=104 avg=109 p90=127 p99=135 max=148 fast=0 slow=9
+ 
+-- status 
+OK   svm: stage=0xD0 flags=0x125 exits=128106 cpuid=128106 hlt=0 msr=0 exc=0 invalid=0x0 last=0x0
+     svm: cr3=0x1AE000 efer=0x4D01 vm_cr=0x8 features=0x101BBCFF00000001
+     svm: stealth credit=889 avg-comp=1594 cycles/exit
+     svm: calibrate sweeps=3 auto=1 thread=1 locked=0
+     svm: cal cpu=0 credit=1090 resid=-96 clk=7616 meas=40 tgt=132 tail=952 tail0=1326
+     svm: cal cpu=1 credit=1088 resid=-76 clk=7582 meas=60 tgt=133 tail=918 tail0=1088
+     svm: cal cpu=2 credit=1094 resid=-75 clk=6052 meas=61 tgt=131 tail=952 tail0=1088
+     svm: cal cpu=3 credit=1088 resid=-123 clk=6052 meas=27 tgt=145 tail=918 tail0=1088
+     svm: cal cpu=4 credit=858 resid=-104 clk=7820 meas=32 tgt=110 tail=952 tail0=1088
+     svm: cal cpu=5 credit=883 resid=-108 clk=6018 meas=28 tgt=102 tail=918 tail0=1326
+     svm: cal cpu=6 credit=873 resid=-110 clk=6324 meas=26 tgt=106 tail=952 tail0=1326
+     svm: cal cpu=7 credit=861 resid=-115 clk=5984 meas=33 tgt=120 tail=952 tail0=1360
+     svm: cal cpu=8 credit=883 resid=-128 clk=6324 meas=8 tgt=145 tail=952 tail0=1326
+     svm: cal cpu=9 credit=854 resid=-102 clk=6018 meas=34 tgt=127 tail=918 tail0=1326
+     svm: cal cpu=10 credit=883 resid=-146 clk=6188 meas=18446744073709551606 tgt=104 tail=952 tail0=1326
+     svm: cal cpu=11 credit=876 resid=-124 clk=6630 meas=12 tgt=107 tail=918 tail0=1326
+     svm: cal cpu=12 credit=901 resid=-69 clk=7752 meas=67 tgt=119 tail=918 tail0=1054
+     svm: cal cpu=13 credit=863 resid=-114 clk=7718 meas=22 tgt=104 tail=918 tail0=1088
+     svm: cal cpu=14 credit=852 resid=-118 clk=7718 meas=30 tgt=130 tail=952 tail0=1088
+     svm: cal cpu=15 credit=869 resid=-119 clk=7718 meas=17 tgt=112 tail=918 tail0=1054
+     svm: cpuid leaf=0x0 rax=0x10 rbx=0x68747541 rcx=0x444D4163 rdx=0x69746E65
+     svm: flags: svm npt lock live
+     svm: live cpus=16 running=16 failed=0 mask=0xFFFF vmmcall=0
+ 
+-- stop 
+OK   svm: stage=0xD0 flags=0x225 exits=0 cpuid=0 hlt=0 msr=0 exc=0 invalid=0x0 last=0x0
+     svm: cr3=0x1AE000 efer=0x4D01 vm_cr=0x8 features=0x101BBCFF00000001
+     svm: flags: svm npt lock stopped
+     svm: live cpus=0 running=0 failed=0 mask=0x0 vmmcall=0
+stop_exit=0 
+ 
+-- bare again 
+cpu0  base=27 bmin=1 bmax=34 n=2000 min=68 p01=68 p10=101 p50=102 avg=111 p90=102 p99=306 max=1394 fast=0 slow=114
+cpu1  base=27 bmin=1 bmax=34 n=2000 min=68 p01=68 p10=68 p50=102 avg=98 p90=102 p99=102 max=272 fast=0 slow=3
+cpu2  base=34 bmin=1 bmax=68 n=2000 min=102 p01=102 p10=102 p50=136 avg=123 p90=136 p99=136 max=306 fast=0 slow=12
+cpu3  base=33 bmin=1 bmax=34 n=2000 min=102 p01=102 p10=102 p50=136 avg=123 p90=136 p99=136 max=136 fast=0 slow=0
+cpu4  base=27 bmin=1 bmax=34 n=2000 min=68 p01=101 p10=102 p50=102 avg=114 p90=136 p99=169 max=204 fast=0 slow=23
+cpu5  base=27 bmin=1 bmax=34 n=2000 min=68 p01=68 p10=68 p50=102 avg=98 p90=102 p99=102 max=135 fast=0 slow=0
+cpu6  base=34 bmin=1 bmax=68 n=2000 min=102 p01=102 p10=102 p50=136 avg=121 p90=136 p99=136 max=204 fast=0 slow=6
+cpu7  base=33 bmin=1 bmax=34 n=2000 min=102 p01=102 p10=102 p50=136 avg=121 p90=136 p99=136 max=136 fast=0 slow=0
+cpu8  base=33 bmin=1 bmax=34 n=2000 min=102 p01=102 p10=102 p50=136 avg=121 p90=136 p99=136 max=204 fast=0 slow=5
+cpu9  base=34 bmin=1 bmax=68 n=2000 min=102 p01=102 p10=102 p50=136 avg=120 p90=136 p99=136 max=136 fast=0 slow=0
+cpu10 base=33 bmin=1 bmax=67 n=2000 min=102 p01=102 p10=102 p50=136 avg=121 p90=136 p99=136 max=306 fast=0 slow=6
+cpu11 base=33 bmin=1 bmax=67 n=2000 min=102 p01=102 p10=102 p50=136 avg=122 p90=136 p99=136 max=136 fast=0 slow=0
+cpu12 base=34 bmin=1 bmax=68 n=2000 min=102 p01=102 p10=102 p50=136 avg=123 p90=136 p99=136 max=204 fast=0 slow=14
+cpu13 base=34 bmin=34 bmax=68 n=2000 min=102 p01=102 p10=102 p50=136 avg=123 p90=136 p99=136 max=136 fast=0 slow=0
+cpu14 base=35 bmin=34 bmax=68 n=2000 min=102 p01=102 p10=102 p50=136 avg=124 p90=136 p99=136 max=204 fast=0 slow=15
+cpu15 base=34 bmin=34 bmax=68 n=2000 min=102 p01=102 p10=102 p50=136 avg=123 p90=136 p99=136 max=136 fast=0 slow=0
+ 

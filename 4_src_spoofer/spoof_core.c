@@ -2201,6 +2201,56 @@ int sp_chan_gpu_uuid(const SP_GPU_HDR* hdr, SP_REP* rep, int timeout_ms) {
                     1, sizeof local, 0, timeout_ms, rep);
 }
 
+/* OP_HV: the driver runs the probe/test synchronously in its worker and
+ * publishes SP_SVM_RESULT at SP_OFF_DATA.  The reply body is copied out even
+ * when rep->status is an error, because stage/exit counters explain it. */
+int sp_chan_hv(uint32_t sub, SP_SVM_RESULT* res, SP_REP* rep, int timeout_ms) {
+    SP_REP local;
+    unsigned char* data;
+    if (!ch_open() || !res) return 0;
+    data = (unsigned char*)g_view + SP_OFF_DATA;
+    memset(data, 0, sizeof *res);
+    if (!send_req(SP_OP_HV, sub, 0, sizeof *res, 0, timeout_ms, &local))
+        return 0;
+    memcpy(res, data, sizeof *res);
+    if (rep) *rep = local;
+    return 1;
+}
+
+/* Same request with a1 carrying the TSC compensation credit for SP_HV_TUNE. */
+int sp_chan_hv_tune(uint32_t credit, SP_SVM_RESULT* res, SP_REP* rep,
+                    int timeout_ms) {
+    SP_REP local;
+    unsigned char* data;
+    if (!ch_open() || !res) return 0;
+    data = (unsigned char*)g_view + SP_OFF_DATA;
+    memset(data, 0, sizeof *res);
+    if (!send_req(SP_OP_HV, SP_HV_TUNE, credit, sizeof *res, 0, timeout_ms,
+                  &local))
+        return 0;
+    memcpy(res, data, sizeof *res);
+    if (rep) *rep = local;
+    return 1;
+}
+
+/* OP_HV / SP_HV_CREDIT: the input block travels in the data area and the reply
+ * (an SP_SVM_RESULT) overwrites it, exactly like the other OP_HV sub-ops. */
+int sp_chan_hv_credit(const SP_SVM_CREDIT* in, SP_SVM_RESULT* res, SP_REP* rep,
+                      int timeout_ms) {
+    SP_REP local;
+    unsigned char* data;
+    if (!ch_open() || !in || !res) return 0;
+    if (sizeof *in > SP_DATA_MAX) return 0;
+    data = (unsigned char*)g_view + SP_OFF_DATA;
+    memcpy(data, in, sizeof *in);
+    if (!send_req(SP_OP_HV, SP_HV_CREDIT, 0, (uint32_t)sizeof *in, 0,
+                  timeout_ms, &local))
+        return 0;
+    memcpy(res, data, sizeof *res);
+    if (rep) *rep = local;
+    return local.status >= 0;
+}
+
 /* Same rule set as sp_chan_disk, but the driver patches the storage stack's
  * cached copies instead of arming the IRP hook.  This is the vector that keeps
  * the descriptor spoofed after park unloads the image. */

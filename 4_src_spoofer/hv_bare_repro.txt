@@ -1,0 +1,24 @@
+cpuid max=0x10 hvbit=0 svm=0x1 svm_leaf=0x1/0x8000/0x0/0x101BBCFF svm_feat=0x75C237FF hv_leaf=0x0
+svm_leaf_eax=0x1 svm_leaf_edx=0x101BBCFF svm_bit=1
+base min=1 avg=32 max=34
+cpuid min=102 avg=118 max=136
+time base_avg=32 cpuid_avg=118 diff=86 ratio=3.6875
+stealth svm_bit=1 svm_leaf_lo=0x1 svm_leaf_hi=0x101BBCFF hv_leaf=0x0
+cpu0 base=26 cpuid=109 diff=83 min=68 max=170
+cpu1 base=26 cpuid=94 diff=68 min=68 max=136
+cpu2 base=32 cpuid=118 diff=86 min=102 max=136
+cpu3 base=32 cpuid=119 diff=87 min=102 max=136
+cpu4 base=26 cpuid=94 diff=68 min=68 max=102
+cpu5 base=26 cpuid=94 diff=68 min=68 max=102
+cpu6 base=33 cpuid=119 diff=86 min=102 max=136
+cpu7 base=33 cpuid=119 diff=86 min=102 max=136
+cpu8 base=27 cpuid=106 diff=79 min=68 max=136
+cpu9 base=26 cpuid=94 diff=68 min=68 max=102
+cpu10 base=33 cpuid=119 diff=86 min=102 max=136
+cpu11 base=32 cpuid=118 diff=86 min=102 max=136
+cpu12 base=26 cpuid=95 diff=69 min=68 max=102
+cpu13 base=26 cpuid=95 diff=69 min=68 max=102
+cpu14 base=32 cpuid=118 diff=86 min=102 max=136
+cpu15 base=33 cpuid=119 diff=86 min=102 max=136
+tf_cpuid hit=1 expect=0x7FF760EF16A6 addr=0x7FF760EF16A6 delta=0
+tf_movss hit=1 expect=0x7FF760EF16C3 addr=0x7FF760EF16C3 delta=0

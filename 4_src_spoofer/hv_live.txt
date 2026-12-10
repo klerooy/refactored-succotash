@@ -1,0 +1,53 @@
+==== HV B2 live test 09.12.2026 12:23:48,84 ==== 
+
+9 декабря 2026 г. 12:21:53
+AMD Ryzen 7 5700X 8-Core Processor             
+16
+
+
+==== status before ==== 
+     admin: yes
+     driver: not loaded (run an elevated `apply` or `driver`; kernel is the default mode)
+OK   drivers: no staged or known-conflict kernel driver
+     journals: disk=0 firmware=0 biosreg=0 nic=0 gpu=0 monitor=0 winid=0 volume=0 tpm=0 extra=0 hostname=0 gpt=0 pnp=0 efi=0 boot=0 acpi=0 gpu-uuid=0
+==== revert active journals ==== 
+OK   restore: done
+restore_exit=0 
+==== load image (no park, keep resident) ==== 
+     driver: channel suffix negotiated (12 chars)
+     driver: image C:\Users\adm\Downloads\RobRunCheat-main\4_src_spoofer\res\spoof_drv.sys
+     driver: vehicle preference auto (first found C:\Users\adm\Downloads\RobRunCheat-main\4_src_spoofer\..\byovd\PSKD64.SYS)
+     driver: ci.dll @ 0xfffff8057ce30000 CiPolicy RVA 0x53000 (vsz 0x14)
+     driver: ntoskrnl @ 0xfffff805eaa00000
+     driver: borrowed C:\Users\adm\Downloads\RobRunCheat-main\4_src_spoofer\..\byovd\PSKD64.SYS started as pcie038e5c6
+OK   driver: PSKD64 answers; attempting the load through it
+     driver: image-validation callbacks -> zero-return thunk 0xfffff805eae8dcf0 (DSE stays enabled)
+OK   driver: image-validation callbacks restored (DSE never off)
+OK   driver: kernel image loaded and hidden (protocol 0x0001000f)
+driver_exit=0 
+==== hv probe ==== 
+OK   svm: stage=0xD0 flags=0x25 exits=0 cpuid=0 hlt=0 msr=0 exc=0 invalid=0x0 last=0x0
+     svm: cr3=0x1AE000 efer=0x4D01 vm_cr=0x8 features=0x101BBCFF00000001
+     svm: flags: svm npt lock
+probe_exit=0 
+==== hv sandbox selftest ==== 
+OK   svm: stage=0xD0 flags=0x65 exits=2 cpuid=1 hlt=1 msr=0 exc=0 invalid=0x0 last=0x78
+     svm: cr3=0x1AE000 efer=0x4D01 vm_cr=0x8 features=0x101BBCFF00000001
+     svm: cpuid leaf=0x12345678 rax=0x0 rbx=0x0 rcx=0x0 rdx=0x0
+     svm: flags: svm npt lock ran
+test_exit=0 
+==== live start (all processors) ==== 
+WARN svm: stage=0xDE flags=0x25 exits=0 cpuid=0 hlt=0 msr=0 exc=0 invalid=0x0 last=0x0
+     svm: cr3=0x1AE000 efer=0x4D01 vm_cr=0x8 features=0x101BBCFF00000001
+     svm: flags: svm npt lock
+     svm: live cpus=0 running=0 failed=0 mask=0x0 vmmcall=0
+     svm: driver status=0xC0000001
+start_exit=1 
+==== live status 1 ==== 
+WARN svm: stage=0xE2 flags=0x0 exits=0 cpuid=0 hlt=0 msr=0 exc=0 invalid=0x0 last=0x0
+     svm: cr3=0x1AE000 efer=0x0 vm_cr=0x0 features=0x0
+     svm: flags:
+     svm: live cpus=0 running=0 failed=0 mask=0x0 vmmcall=0
+     svm: driver status=0xC0000001
+status1_exit=1 
+==== workload: 4s of parallel CPU churn + more status ==== 

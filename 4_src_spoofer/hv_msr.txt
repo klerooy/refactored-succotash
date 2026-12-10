@@ -1,0 +1,110 @@
+==== hv msr probe 10.12.2026 13:04:44,94 ==== 
+
+10 декабря 2026 г. 13:01:22
+
+
+==== load image (keep resident) ==== 
+     driver: channel already answers
+driver_exit=0 
+==== hv start ==== 
+OK   svm: stage=0xD0 flags=0x125 exits=38400 cpuid=38400 hlt=0 msr=0 exc=0 invalid=0x0 last=0x0
+     svm: cr3=0x1AE000 efer=0x4D01 vm_cr=0x8 features=0x101BBCFF00000001
+     svm: stealth credit=1089 avg-comp=2150 cycles/exit
+     svm: calibrate sweeps=0 auto=1 thread=1 locked=0
+     svm: cal cpu=0 credit=962 pref=0 resid=-1 clk=49199 meas=106 tgt=107 tail=0 tail0=1054
+     svm: cal cpu=1 credit=966 pref=0 resid=1 clk=49227 meas=107 tgt=106 tail=0 tail0=1054
+     svm: cal cpu=2 credit=1209 pref=0 resid=-2 clk=61603 meas=125 tgt=127 tail=0 tail0=1326
+     svm: cal cpu=3 credit=957 pref=0 resid=-7 clk=49271 meas=109 tgt=116 tail=0 tail0=1054
+     svm: cal cpu=4 credit=967 pref=0 resid=-266 clk=49227 meas=0 tgt=105 tail=0 tail0=1054
+     svm: cal cpu=5 credit=968 pref=0 resid=9 clk=49201 meas=118 tgt=109 tail=0 tail0=1054
+     svm: cal cpu=6 credit=1218 pref=0 resid=-3 clk=61461 meas=133 tgt=136 tail=0 tail0=1360
+     svm: cal cpu=7 credit=1237 pref=0 resid=-2 clk=49195 meas=100 tgt=102 tail=0 tail0=1088
+     svm: cal cpu=8 credit=1202 pref=0 resid=2 clk=61523 meas=138 tgt=136 tail=0 tail0=1326
+     svm: cal cpu=9 credit=961 pref=0 resid=-2 clk=49278 meas=109 tgt=111 tail=0 tail0=1054
+     svm: cal cpu=10 credit=1227 pref=0 resid=-3 clk=49265 meas=112 tgt=115 tail=0 tail0=1088
+     svm: cal cpu=11 credit=965 pref=0 resid=-1 clk=49228 meas=102 tgt=103 tail=0 tail0=1054
+     svm: cal cpu=12 credit=1196 pref=0 resid=5 clk=61581 meas=143 tgt=138 tail=0 tail0=1326
+     svm: cal cpu=13 credit=1217 pref=0 resid=254 clk=49197 meas=363 tgt=109 tail=0 tail0=1088
+     svm: cal cpu=14 credit=1199 pref=0 resid=-1 clk=61495 meas=135 tgt=136 tail=0 tail0=1326
+     svm: cal cpu=15 credit=974 pref=0 resid=10 clk=49215 meas=112 tgt=102 tail=0 tail0=1054
+     svm: cpuid leaf=0x0 rax=0x10 rbx=0x68747541 rcx=0x444D4163 rdx=0x69746E65
+     svm: flags: svm npt lock live
+     svm: live cpus=16 running=16 failed=0 mask=0xFFFF vmmcall=0
+start_exit=0 
+==== status while guest ==== 
+OK   svm: stage=0xD0 flags=0x125 exits=39239 cpuid=39239 hlt=0 msr=0 exc=0 invalid=0x0 last=0x0
+     svm: cr3=0x1AE000 efer=0x4D01 vm_cr=0x8 features=0x101BBCFF00000001
+     svm: stealth credit=1203 avg-comp=2152 cycles/exit
+     svm: calibrate sweeps=1 auto=1 thread=1 locked=0
+     svm: cal cpu=0 credit=1205 pref=0 resid=243 clk=59182 meas=379 tgt=125 tail=952 tail0=1054
+     svm: cal cpu=1 credit=1197 pref=0 resid=231 clk=61528 meas=364 tgt=133 tail=0 tail0=1054
+     svm: cal cpu=2 credit=1214 pref=0 resid=5 clk=61594 meas=134 tgt=129 tail=0 tail0=1326
+     svm: cal cpu=3 credit=1204 pref=0 resid=247 clk=61569 meas=383 tgt=136 tail=0 tail0=1054
+     svm: cal cpu=4 credit=1193 pref=0 resid=226 clk=61536 meas=370 tgt=144 tail=0 tail0=1054
+     svm: cal cpu=5 credit=1206 pref=0 resid=238 clk=61607 meas=377 tgt=139 tail=0 tail0=1054
+     svm: cal cpu=6 credit=1218 pref=0 resid=3 clk=61547 meas=136 tgt=133 tail=0 tail0=1360
+     svm: cal cpu=7 credit=1209 pref=0 resid=-28 clk=61539 meas=97 tgt=125 tail=0 tail0=1088
+     svm: cal cpu=8 credit=1202 pref=0 resid=-4 clk=61540 meas=132 tgt=136 tail=0 tail0=1326
+     svm: cal cpu=9 credit=1207 pref=0 resid=246 clk=61525 meas=382 tgt=136 tail=0 tail0=1054
+     svm: cal cpu=10 credit=1202 pref=0 resid=-25 clk=61551 meas=108 tgt=133 tail=0 tail0=1088
+     svm: cal cpu=11 credit=1195 pref=0 resid=230 clk=61522 meas=363 tgt=133 tail=0 tail0=1054
+     svm: cal cpu=12 credit=1196 pref=0 resid=3 clk=58760 meas=139 tgt=133 tail=952 tail0=1326
+     svm: cal cpu=13 credit=1208 pref=0 resid=-9 clk=61505 meas=127 tgt=136 tail=0 tail0=1088
+     svm: cal cpu=14 credit=1199 pref=0 resid=0 clk=61509 meas=136 tgt=136 tail=0 tail0=1326
+     svm: cal cpu=15 credit=1208 pref=0 resid=234 clk=61603 meas=367 tgt=133 tail=0 tail0=1054
+     svm: cpuid leaf=0x0 rax=0x10 rbx=0x68747541 rcx=0x444D4163 rdx=0x69746E65
+     svm: flags: svm npt lock live
+     svm: live cpus=16 running=16 failed=0 mask=0xFFFF vmmcall=0
+status1_exit=0 
+==== probe while guest ==== 
+OK   svm: stage=0xD0 flags=0x125 exits=0 cpuid=0 hlt=0 msr=0 exc=0 invalid=0x0 last=0x0
+     svm: cr3=0x1AE000 efer=0x4D01 vm_cr=0x8 features=0x101BBCFF00000001
+     svm: stealth credit=1203 avg-comp=0 cycles/exit
+     svm: calibrate sweeps=0 auto=0 thread=0 locked=0
+     svm: flags: svm npt lock live
+probe_exit=0 
+==== status while guest (again) ==== 
+OK   svm: stage=0xD0 flags=0x125 exits=39381 cpuid=39381 hlt=0 msr=0 exc=0 invalid=0x0 last=0x0
+     svm: cr3=0x1AE000 efer=0x4D01 vm_cr=0x8 features=0x101BBCFF00000001
+     svm: stealth credit=1203 avg-comp=2152 cycles/exit
+     svm: calibrate sweeps=1 auto=1 thread=1 locked=0
+     svm: cal cpu=0 credit=1205 pref=0 resid=243 clk=59182 meas=379 tgt=125 tail=952 tail0=1054
+     svm: cal cpu=1 credit=1197 pref=0 resid=231 clk=61528 meas=364 tgt=133 tail=0 tail0=1054
+     svm: cal cpu=2 credit=1214 pref=0 resid=5 clk=61594 meas=134 tgt=129 tail=0 tail0=1326
+     svm: cal cpu=3 credit=1204 pref=0 resid=247 clk=61569 meas=383 tgt=136 tail=0 tail0=1054
+     svm: cal cpu=4 credit=1193 pref=0 resid=226 clk=61536 meas=370 tgt=144 tail=0 tail0=1054
+     svm: cal cpu=5 credit=1206 pref=0 resid=238 clk=61607 meas=377 tgt=139 tail=0 tail0=1054
+     svm: cal cpu=6 credit=1218 pref=0 resid=3 clk=61547 meas=136 tgt=133 tail=0 tail0=1360
+     svm: cal cpu=7 credit=1209 pref=0 resid=-28 clk=61539 meas=97 tgt=125 tail=0 tail0=1088
+     svm: cal cpu=8 credit=1202 pref=0 resid=-4 clk=55457 meas=132 tgt=131 tail=952 tail0=1326
+     svm: cal cpu=9 credit=1207 pref=0 resid=246 clk=61525 meas=382 tgt=136 tail=0 tail0=1054
+     svm: cal cpu=10 credit=1202 pref=0 resid=-25 clk=61551 meas=108 tgt=133 tail=0 tail0=1088
+     svm: cal cpu=11 credit=1195 pref=0 resid=230 clk=61522 meas=363 tgt=133 tail=0 tail0=1054
+     svm: cal cpu=12 credit=1196 pref=0 resid=3 clk=54312 meas=139 tgt=115 tail=952 tail0=1326
+     svm: cal cpu=13 credit=1208 pref=0 resid=-9 clk=61505 meas=127 tgt=136 tail=0 tail0=1088
+     svm: cal cpu=14 credit=1199 pref=0 resid=0 clk=61509 meas=136 tgt=136 tail=0 tail0=1326
+     svm: cal cpu=15 credit=1208 pref=0 resid=234 clk=61603 meas=367 tgt=133 tail=0 tail0=1054
+     svm: cpuid leaf=0x0 rax=0x10 rbx=0x68747541 rcx=0x444D4163 rdx=0x69746E65
+     svm: flags: svm npt lock live
+     svm: live cpus=16 running=16 failed=0 mask=0xFFFF vmmcall=0
+status2_exit=0 
+==== selftest while live (must refuse) ==== 
+WARN svm: stage=0xE0 flags=0x0 exits=0 cpuid=0 hlt=0 msr=0 exc=0 invalid=0x0 last=0x0
+WARN svm: the sandbox test needs all processors - run --hv-stop first
+     svm: cr3=0x1AE000 efer=0x0 vm_cr=0x0 features=0x0
+     svm: flags:
+     svm: driver status=0xC0000001
+test_exit=1 
+==== hv stop ==== 
+OK   svm: stage=0xD0 flags=0x225 exits=0 cpuid=0 hlt=0 msr=0 exc=0 invalid=0x0 last=0x0
+     svm: cr3=0x1AE000 efer=0x4D01 vm_cr=0x8 features=0x101BBCFF00000001
+     svm: flags: svm npt lock stopped
+     svm: live cpus=0 running=0 failed=0 mask=0x0 vmmcall=0
+stop_exit=0 
+==== status after stop ==== 
+     svm: stage=0xE2 flags=0x25 exits=0 cpuid=0 hlt=0 msr=0 exc=0 invalid=0x0 last=0x0
+     svm: cr3=0x1AE000 efer=0x4D01 vm_cr=0x8 features=0x101BBCFF00000001
+     svm: flags: svm npt lock
+     svm: live cpus=0 running=0 failed=0 mask=0x0 vmmcall=0
+status3_exit=0 
+msr_done 

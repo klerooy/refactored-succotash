@@ -109,6 +109,7 @@
 #define SP_OP_EFI          0x07u   /* G5: arm/remove the Boot0000 detour       */
 #define SP_OP_ACPI         0x08u   /* G7: rewrite ACPI OEM ids, checksum fixup */
 #define SP_OP_GPUUUID      0x09u   /* G6: patch nvlddmkm's 16-byte GPU UUID    */
+#define SP_OP_HV           0x0Au   /* B1: AMD SVM probe / sandbox self-test    */
 #define SP_OP_STOP         0xFEu
 
 #define SP_WIRE_KEY        0x5A5A5A6Bu
@@ -786,6 +787,15 @@ int  sp_chan_efi(const SP_EFI_HDR* hdr, SP_REP* rep, int timeout_ms);
 int  sp_chan_acpi(const SP_ACPI_HDR* hdr, const SP_ACPI_ENT* ents,
                   uint32_t count, int check_only, SP_REP* rep, int timeout_ms);
 int  sp_chan_gpu_uuid(const SP_GPU_HDR* hdr, SP_REP* rep, int timeout_ms);
+/* OP_HV: sub is SP_HV_PROBE / SP_HV_SELFTEST / SP_HV_START / SP_HV_STOP.
+ * Returns 1 when a reply arrived; the outcome is in res->stage and rep->status. */
+int  sp_chan_hv(uint32_t sub, SP_SVM_RESULT* res, SP_REP* rep, int timeout_ms);
+int  sp_chan_hv_tune(uint32_t credit, SP_SVM_RESULT* res, SP_REP* rep,
+                     int timeout_ms);
+/* OP_HV / SP_HV_CREDIT: send the per-processor credit corrections the caller
+ * measured from ring 3. */
+int  sp_chan_hv_credit(const SP_SVM_CREDIT* in, SP_SVM_RESULT* res, SP_REP* rep,
+                       int timeout_ms);
 int  sp_chan_stat(SP_REP* rep, int timeout_ms);
 int  sp_chan_unload(const char* service, SP_REP* rep, int timeout_ms);
 int  sp_diag_copy(SP_DIAG* out);
